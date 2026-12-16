@@ -13,5 +13,3 @@ Asterisk Desktop helps you run local development projects on macOS, Windows and 
 | Linux x64 | AppImage or DEB |
 
 Choose the package for your operating system and processor. The automatic source archives contain only this README.
-
-Developed by Rully Arifiandi.
