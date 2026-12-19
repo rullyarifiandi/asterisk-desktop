@@ -1,4 +1,4 @@
-import { DICT } from "./language.js?v=076";
+import { DICT } from "./language.js?v=076&setup=1";
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [
   ...parent.querySelectorAll(selector),

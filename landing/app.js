@@ -3,10 +3,10 @@
    Scroll Choreography, Interactive Workbenches, i18n & ⌘K
    ========================================================================== */
 
-import { DICT } from './language.js?v=076';
+import { DICT } from './language.js?v=076&setup=1';
 import { initMarks } from './mark.js';
-import { initMedia, mediaLabels, syncMotion, syncThemeMedia } from './media.js?v=076';
-import { renderRelease } from './release.js?v=076';
+import { initMedia, mediaLabels, syncMotion, syncThemeMedia } from './media.js?v=076&setup=1';
+import { renderRelease } from './release.js?v=076&setup=1';
 import { collections, dataTools, enhancePanels } from './workbench.js';
 import { serversState, getSftpView, getTerminalOpsView, renderWorkbenchMarkup } from './sections/servers.js?v=076';
 import { archState, getLaravelArchView, getBrowserStudioView, getAgentsMcpMarkup, getPlatformView, renderArchMarkup } from './sections/architecture.js?v=076';

@@ -8,6 +8,10 @@ Run local HTTPS sites, test APIs, explore databases and manage SSH and SFTP sess
 
 ## What's new
 
+**Start an existing project.** Choose **Sites → Link site**, select a trusted folder and review the suggested runtime versions, services and configuration changes. Click **Start** and follow downloads, setup and site checks in one timeline.
+
+**Bahasa Indonesia** · Buka **Situs → Tautkan situs**, pilih folder proyek, tinjau versi yang disarankan, lalu klik **Mulai**. Asterisk memasang komponen yang kurang dan memeriksa apakah situs sudah siap.
+
 Open a server in **Servers**, verify its SSH fingerprint and connect. Use two SFTP panes to compare local files with the remote deployment. Review conflicts and follow progress in **Transfers**.
 
 Split your terminal to keep logs visible while you work. Press **Ctrl+Space** for path suggestions. Choose a suggestion with **↑** or **↓** and press **Enter** to fill it, or press **Tab** for the selected or first suggestion. Review the command before running it. **Esc** closes the list.
@@ -16,12 +20,14 @@ Split your terminal to keep logs visible while you work. Press **Ctrl+Space** fo
 
 ## Download 0.76.0
 
+If you installed the earlier 0.76 preview, download the updated installer below to get automatic project setup. The version number is unchanged.
+
 | Platform | Installer | Size |
 | --- | --- | ---: |
 | macOS · Apple silicon | [Asterisk-0.76.0-arm64.dmg](https://github.com/rullyarifiandi/asterisk-desktop/releases/download/v0.76.0/Asterisk-0.76.0-arm64.dmg) | 144 MB |
 | Windows · x64 | [Asterisk-Setup-0.76.0-win-x64.exe](https://github.com/rullyarifiandi/asterisk-desktop/releases/download/v0.76.0/Asterisk-Setup-0.76.0-win-x64.exe) | 128 MB |
 | Linux · x64 | [Asterisk-0.76.0.AppImage](https://github.com/rullyarifiandi/asterisk-desktop/releases/download/v0.76.0/Asterisk-0.76.0.AppImage) | 157 MB |
-| Debian / Ubuntu · amd64 | [asterisk-desktop_0.76.0_amd64.deb](https://github.com/rullyarifiandi/asterisk-desktop/releases/download/v0.76.0/asterisk-desktop_0.76.0_amd64.deb) | 156 MB |
+| Debian / Ubuntu · amd64 | [asterisk-desktop_0.76.0_amd64.deb](https://github.com/rullyarifiandi/asterisk-desktop/releases/download/v0.76.0/asterisk-desktop_0.76.0_amd64.deb) | 157 MB |
 
 Updates are manual during the preview. Back up projects, profiles and databases before upgrading. Review the [installation notes and checksums](https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.76.0) before installing.
 

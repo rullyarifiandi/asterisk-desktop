@@ -14,29 +14,29 @@ export const build = {
       "platform": "macOS",
       "arch": "arm64",
       "file": "Asterisk-0.76.0-arm64.dmg",
-      "sha256": "ef16731d639e0329a83dca3e032da0b41fa8610fbe163aca40bb94630aa71dc0",
-      "bytes": 143921059
+      "sha256": "a342dd4ca0ecd3863fa4ff9cd5fbee048645550c122058b714af1e1bde91c81e",
+      "bytes": 143962191
     },
     {
       "platform": "Windows",
       "arch": "x64",
       "file": "Asterisk-Setup-0.76.0-win-x64.exe",
-      "sha256": "7284238e32689f75d32eeff055935229de22ed3101465be636faa17f040703bd",
-      "bytes": 127933266
+      "sha256": "343a41ee0be23322b382de3bba84a021e09652dad69a1973204efc27a8a026e7",
+      "bytes": 127956550
     },
     {
       "platform": "Linux",
       "arch": "x64",
       "file": "Asterisk-0.76.0.AppImage",
-      "sha256": "3e8b1df8ca2df8142e74027156e8a502d9c36b76225066710bbb52c1d9c7bac0",
-      "bytes": 157148564
+      "sha256": "e58226c7e8f70cc645ddfa296f1e2c991682e7516f2a6c44d9ae9f9a35a67830",
+      "bytes": 157169067
     },
     {
       "platform": "Linux",
       "arch": "x64",
       "file": "asterisk-desktop_0.76.0_amd64.deb",
-      "sha256": "c30b539ffd20c19bd730e29dfd435554b0ef16fe56240ea56d2eae372cd9ff9a",
-      "bytes": 156493078
+      "sha256": "1798073ea3b9a2e0be6f036cca5472b630ba12a5ae90261c0e851c17eb2cb147",
+      "bytes": 156516344
     }
   ]
 };
