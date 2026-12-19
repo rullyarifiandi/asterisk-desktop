@@ -1,4 +1,4 @@
-import { DICT } from "./language.js?v=050";
+import { DICT } from "./language.js?v=076";
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [
   ...parent.querySelectorAll(selector),
@@ -7,6 +7,31 @@ const html = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 export const syncMotion = () =>
   reduced.matches || html.dataset.paused === "true";
+
+function resolveScreenshotPath(name) {
+  if (!name) return "";
+  if (name === "servers") {
+    return html.getAttribute("data-theme") === "amber-light"
+      ? "./images/servers-sftp-light.webp"
+      : "./images/servers-sftp-dark.webp";
+  }
+  if (/\.(webp|png|jpe?g)$/i.test(name)) return "./images/" + name;
+  return "./images/" + name + ".webp";
+}
+
+export function syncThemeMedia() {
+  const isLight = html.getAttribute("data-theme") === "amber-light";
+  for (const img of $$("[data-theme-shot]")) {
+    const next = isLight ? img.dataset.lightSrc : img.dataset.darkSrc;
+    if (next && img.getAttribute("src") !== next) img.src = next;
+  }
+  const activeCapture = $("#capture [data-capture][aria-pressed='true']");
+  if (activeCapture?.dataset.capture === "servers") {
+    const photo = $("#app-capture");
+    const next = resolveScreenshotPath("servers");
+    if (photo && photo.getAttribute("src") !== next) photo.src = next;
+  }
+}
 
 export function showScreenshot(img, label, trigger) {
   const box = $("#lightbox"),
@@ -67,7 +92,6 @@ function initFilm() {
     dialog.showModal();
     video.src = "./media/asterisk.mp4";
     video.play().catch((err) => {
-      // On phones that disallow inline playback the native play control is still available.
       if (!["AbortError", "NotAllowedError"].includes(err.name)) fallback();
     });
   }
@@ -126,23 +150,34 @@ export function initMedia() {
       for (const item of captures)
         item.setAttribute("aria-pressed", String(btn === item));
       photo.alt = "Asterisk Desktop — " + btn.textContent;
-      photo.src = "./images/" + btn.dataset.capture + ".webp";
+      photo.src = resolveScreenshotPath(btn.dataset.capture);
       if (!syncMotion())
-        photo.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 250 });
+        photo.animate(
+          [
+            { opacity: 0.45, filter: "blur(3px)" },
+            { opacity: 1, filter: "blur(0)" },
+          ],
+          { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+        );
     };
   for (const btn of $$("[data-enlarge]"))
     btn.onclick = () => showScreenshot(photo, photo.alt, btn);
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-screenshot]");
-    if (trigger)
+    if (trigger) {
+      const label =
+        trigger.dataset.screenshotLabel ||
+        trigger.getAttribute("aria-label") ||
+        trigger.textContent.trim();
       showScreenshot(
         {
-          src: "./images/" + trigger.dataset.screenshot + ".webp",
-          alt: trigger.textContent,
+          src: resolveScreenshotPath(trigger.dataset.screenshot),
+          alt: label,
         },
-        trigger.textContent,
+        label,
         trigger,
       );
+    }
   });
 
   // Load each clip only on first view. Keep a still underneath for blocked playback.
@@ -201,6 +236,7 @@ export function initMedia() {
   } catch {}
   reduced.addEventListener("change", motion);
   motion();
+  syncThemeMedia();
   photo
     .decode()
     .catch(() => {})

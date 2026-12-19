@@ -1,0 +1,1019 @@
+/* ==========================================================================
+   Asterisk Desktop 0.76 "APEL ROYAL" — Luxury Motion System & Feature Sections
+   Weighted Exponential Deceleration, Blur-Bridged Morphs & Bespoke Showcases
+   ========================================================================== */
+
+:root {
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --royal-gold: oklch(0.875 0.112 78);
+  --royal-copper: oklch(0.62 0.175 40);
+}
+
+/* ==================== EXPANDED ATMOSPHERIC MOODS ==================== */
+.ambient-canvas[data-mood="sftp"] {
+  --amber-glow-a: color-mix(in oklab, var(--amber-copper) 16%, transparent);
+  --amber-glow-b: color-mix(in oklab, #2dd4bf 13%, transparent);
+}
+
+.ambient-canvas[data-mood="terminal"] {
+  --amber-glow-a: color-mix(in oklab, #34d399 13%, transparent);
+  --amber-glow-b: color-mix(in oklab, var(--amber-gold) 14%, transparent);
+}
+
+.ambient-canvas[data-mood="browser"] {
+  --amber-glow-a: color-mix(in oklab, #38bdf8 14%, transparent);
+  --amber-glow-b: color-mix(in oklab, var(--amber-honey) 13%, transparent);
+}
+
+.ambient-canvas[data-mood="agents"] {
+  --amber-glow-a: color-mix(in oklab, var(--amber-gold) 16%, transparent);
+  --amber-glow-b: color-mix(in oklab, #34d399 12%, transparent);
+}
+
+.ambient-canvas[data-mood="royal"] {
+  --amber-glow-a: color-mix(in oklab, var(--royal-gold) 20%, transparent);
+  --amber-glow-b: color-mix(in oklab, var(--amber-orange) 15%, transparent);
+}
+
+.ambient-glow {
+  transition: background 850ms ease, opacity 850ms ease;
+}
+
+/* ==================== LUXURY MOTION & REVEAL CHOREOGRAPHY ==================== */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.992);
+  transition:
+    opacity 660ms var(--ease-luxury),
+    transform 740ms var(--ease-luxury);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.stagger-group > * {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 540ms var(--ease-luxury),
+    transform 620ms var(--ease-luxury);
+}
+
+.reveal-block.is-revealed .stagger-group > *,
+.stagger-group.is-revealed > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-block.is-revealed .stagger-group > :nth-child(2),
+.stagger-group.is-revealed > :nth-child(2) { transition-delay: 45ms; }
+.reveal-block.is-revealed .stagger-group > :nth-child(3),
+.stagger-group.is-revealed > :nth-child(3) { transition-delay: 90ms; }
+.reveal-block.is-revealed .stagger-group > :nth-child(4),
+.stagger-group.is-revealed > :nth-child(4) { transition-delay: 135ms; }
+.reveal-block.is-revealed .stagger-group > :nth-child(5),
+.stagger-group.is-revealed > :nth-child(5) { transition-delay: 180ms; }
+.reveal-block.is-revealed .stagger-group > :nth-child(6),
+.stagger-group.is-revealed > :nth-child(6) { transition-delay: 225ms; }
+
+/* Blur-bridged panel transitions (Emil Kowalski principle) */
+.workbench-stage,
+.app-pane,
+.stage-body {
+  transition:
+    opacity 260ms var(--ease-luxury),
+    filter 240ms var(--ease-luxury),
+    transform 280ms var(--ease-luxury);
+}
+
+.workbench-stage.is-swapping,
+.app-pane.is-swapping,
+.stage-body.is-swapping {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 6px, 0) scale(0.992);
+  transition-duration: 130ms;
+}
+
+/* Specular rim glow on spotlight cards */
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--amber-gold) 58%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Tactile press micro-interaction */
+.btn:active,
+.wb-tab:active,
+.filter-pill:active,
+.swatch-btn:active,
+.topo-node:active,
+.sftp-action-btn:active,
+.arch-node:active,
+.scenario-chip:active,
+.scope-pill:active,
+.tunnel-pill:active {
+  transform: scale(0.972);
+}
+
+/* ==================== GILDED 0.76 "APEL ROYAL" EDITION PILL ==================== */
+.edition-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--amber-gold) 38%, var(--border));
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--amber-gold) 14%, var(--surface)),
+    color-mix(in oklab, var(--amber-orange) 10%, var(--surface))
+  );
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.24),
+    0 10px 26px -14px color-mix(in oklab, var(--amber-orange) 60%, transparent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--foreground);
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease-snappy),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.edition-pill::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    108deg,
+    transparent 38%,
+    color-mix(in oklab, var(--royal-gold) 36%, #fff) 50%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  animation: royal-sheen 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes royal-sheen {
+  0%, 62% { transform: translateX(-115%); }
+  100% { transform: translateX(115%); }
+}
+
+.edition-pill-ver {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(155deg, var(--amber-gold), var(--amber-orange));
+  color: var(--amber-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.edition-pill-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .edition-pill:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--amber-gold) 65%, transparent);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.32),
+      0 14px 32px -12px color-mix(in oklab, var(--amber-orange) 70%, transparent);
+  }
+}
+
+.edition-pill:active {
+  transform: scale(0.975);
+}
+
+/* ==================== UNIVERSAL GPU SLIDING PILL TABS ==================== */
+.sliding-tabs {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+
+.sliding-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  background: linear-gradient(155deg, var(--amber-honey), var(--amber-orange));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.4),
+    0 8px 20px -8px color-mix(in oklab, var(--amber-orange) 65%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 340ms var(--ease-spring-soft),
+    width 320ms var(--ease-luxury),
+    height 320ms var(--ease-luxury),
+    opacity 200ms ease;
+  will-change: transform, width, height;
+}
+
+.sliding-tabs .wb-tab {
+  position: relative;
+  z-index: 1;
+  border-color: transparent;
+  background: transparent;
+  padding: 8px 12px;
+  gap: 7px;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  transition: color 200ms ease, transform 140ms var(--ease-snappy);
+}
+
+.workbench-stage .state-chip,
+.workbench-stage .sftp-action-btn,
+.sftp-file > .mono {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sliding-tabs .wb-tab:hover {
+  color: var(--foreground);
+}
+
+.sliding-tabs .wb-tab.is-active {
+  background: transparent;
+  box-shadow: none;
+  color: var(--amber-ink);
+}
+
+/* Fallback if pill hasn't measured yet */
+.sliding-tabs:not(.has-pill) .wb-tab.is-active {
+  background: linear-gradient(155deg, var(--amber-honey), var(--amber-orange));
+  color: var(--amber-ink);
+}
+
+/* ==================== EDITORIAL SCREENSHOT CURTAIN FRAMES ==================== */
+.editorial-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--background-elevated);
+  cursor: zoom-in;
+  box-shadow:
+    inset 0 1px 0 var(--amber-rim),
+    0 24px 56px -28px var(--amber-depth);
+  clip-path: inset(0 0 8% 0 round var(--radius-lg));
+  transition:
+    clip-path 820ms var(--ease-luxury),
+    border-color 240ms ease,
+    box-shadow 300ms ease;
+}
+
+.reveal-block.is-revealed .editorial-frame,
+.editorial-frame.is-open {
+  clip-path: inset(0 0 0 0 round var(--radius-lg));
+}
+
+.editorial-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1.035);
+  transition: transform 820ms var(--ease-luxury);
+}
+
+.reveal-block.is-revealed .editorial-frame img,
+.editorial-frame.is-open img {
+  transform: scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-frame:hover {
+    border-color: color-mix(in oklab, var(--amber-gold) 45%, var(--border-strong));
+  }
+  .editorial-frame:hover img {
+    transform: scale(1.022);
+    transition-duration: 420ms;
+  }
+}
+
+.editorial-frame-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--overlay);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--foreground);
+  font-size: 0.76rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: transform 200ms var(--ease-snappy), border-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-frame:hover .editorial-frame-badge {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--amber-gold) 55%, var(--border));
+  }
+}
+
+/* ==================== SECTION 02: SERVERS & DUAL-PANE SFTP ==================== */
+.sftp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(22px, 3.6vw, 44px);
+  align-items: center;
+}
+
+.sftp-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sftp-pane {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background-elevated) 86%, transparent);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sftp-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--separator);
+  font-size: 0.72rem;
+}
+
+.sftp-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-snappy);
+}
+
+.sftp-file:hover {
+  background: color-mix(in oklab, var(--surface-secondary) 70%, transparent);
+}
+
+.sftp-file.is-selected {
+  background: color-mix(in oklab, var(--accent) 13%, transparent);
+  border-color: color-mix(in oklab, var(--accent) 36%, transparent);
+}
+
+.sftp-file-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-ext {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--ext-tone, var(--accent)) 20%, transparent);
+  color: var(--ext-tone, var(--accent-text));
+}
+
+.sftp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sftp-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-secondary);
+  color: var(--foreground);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 140ms var(--ease-snappy);
+}
+
+.sftp-action-btn--primary {
+  background: linear-gradient(155deg, var(--amber-honey), var(--amber-orange));
+  border-color: transparent;
+  color: var(--amber-ink);
+}
+
+.transfer-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  overflow: hidden;
+}
+
+.transfer-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--amber-gold), var(--amber-orange), var(--success));
+  transition: transform 520ms var(--ease-luxury);
+}
+
+.hash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--success);
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--success) 13%, transparent);
+}
+
+/* ==================== SECTION 03: TERMINAL, TUNNELS, VPS & DEPLOY ==================== */
+.terminal-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.term-pane {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--term-bg, oklch(0.155 0.006 80));
+  color: var(--term-fg, oklch(0.93 0.01 80));
+  padding: 11px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  line-height: 1.55;
+  min-width: 0;
+  transition:
+    border-color 240ms ease,
+    box-shadow 260ms ease,
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+.term-pane.is-broadcast {
+  border-color: color-mix(in oklab, var(--amber-orange) 75%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--amber-orange) 40%, transparent),
+    0 10px 24px -14px color-mix(in oklab, var(--amber-orange) 75%, transparent);
+}
+
+.term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  font-size: 0.68rem;
+  opacity: 0.82;
+}
+
+.term-suggest {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--amber-gold) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--amber-gold) 32%, transparent);
+  color: var(--amber-gold);
+  font-size: 0.69rem;
+}
+
+.term-theme-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.term-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 150ms var(--ease-snappy), border-color 180ms ease;
+}
+
+.term-swatch.is-active {
+  border-color: var(--amber-gold);
+  transform: scale(1.12);
+}
+
+.tunnel-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--background-elevated);
+  border: 1px solid var(--border);
+}
+
+.tunnel-hop {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.74rem;
+}
+
+.tunnel-arrow {
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.tunnel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tunnel-pill {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-snappy);
+}
+
+.tunnel-pill.is-active {
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  color: var(--accent-text);
+}
+
+/* ==================== SECTION 04: LARAVEL VISUAL ARCHITECTURE ==================== */
+.arch-canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.arch-node {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--background-elevated);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 160ms var(--ease-snappy),
+    box-shadow 220ms ease;
+}
+
+.arch-node.is-focus {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 11%, var(--background-elevated));
+  box-shadow: 0 10px 26px -14px color-mix(in oklab, var(--accent) 65%, transparent);
+}
+
+.arch-node.is-linked {
+  border-color: color-mix(in oklab, var(--amber-gold) 48%, var(--border));
+}
+
+.arch-node-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.84rem;
+}
+
+.arch-node-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.route-flow-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--background-elevated);
+  font-size: 0.77rem;
+}
+
+.route-flow-row.is-dim {
+  opacity: 0.34;
+}
+
+/* ==================== SECTION 07: DB STUDIO 3M-ROW SCRUBBER ==================== */
+.scrubber-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scrubber-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.scrubber-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.scrubber-metric {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--separator);
+  background: var(--background-elevated);
+}
+
+.scrubber-metric span {
+  display: block;
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+
+.scrubber-metric strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent-text);
+}
+
+/* ==================== SECTION 08: BROWSER & LAYOUT DOCTOR ==================== */
+.doctor-viewport {
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: var(--background-elevated);
+  padding: 12px;
+  overflow: hidden;
+}
+
+.doctor-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.73rem;
+}
+
+.doctor-frame {
+  position: relative;
+  border-radius: 9px;
+  border: 1px dashed var(--border-strong);
+  padding: 12px;
+  background: var(--surface-solid);
+  overflow: hidden;
+}
+
+.doctor-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--danger);
+  background: color-mix(in oklab, var(--danger) 12%, transparent);
+  width: 122%;
+  transition:
+    width 460ms var(--ease-luxury),
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+
+.doctor-box.is-fixed {
+  width: 100%;
+  border-color: var(--success);
+  background: color-mix(in oklab, var(--success) 12%, transparent);
+}
+
+.scenario-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scenario-chip {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-snappy);
+}
+
+.scenario-chip.is-active {
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  color: var(--accent-text);
+}
+
+/* ==================== SECTION 09: AGENTS & 95-TOOL MCP ==================== */
+.scope-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scope-pill {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms var(--ease-snappy);
+}
+
+.scope-pill.is-active {
+  background: linear-gradient(155deg, var(--amber-honey), var(--amber-orange));
+  border-color: transparent;
+  color: var(--amber-ink);
+}
+
+.mcp-client-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* ==================== ECOSYSTEM FILTER STAGGER ==================== */
+.eco-tile.is-entering {
+  animation: eco-enter 380ms var(--ease-luxury) both;
+}
+
+@keyframes eco-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ==================== RELEASE GUIDANCE & OS ACTIONS (FROM RELEASE.CSS) ==================== */
+.release-guidance {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  margin: 24px auto 0;
+  max-width: 72ch;
+  line-height: 1.65;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+.release-guidance p {
+  margin: 0;
+}
+
+.release-guidance a {
+  font-weight: 650;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.os-card {
+  gap: 5px;
+}
+
+.os-card .os-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  gap: 6px;
+  padding-block: 10px;
+  min-height: 44px;
+  border-top: 1px solid var(--separator);
+  flex-wrap: wrap;
+  line-height: 1.4;
+  transition: color 160ms ease;
+}
+
+.os-action:hover {
+  color: var(--foreground);
+}
+
+.os-action span {
+  font: 0.75rem var(--font-mono);
+  color: var(--muted);
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+@media (max-width: 1024px) {
+  .sftp-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sftp-dual,
+  .terminal-split,
+  .arch-canvas-grid,
+  .scrubber-metrics {
+    grid-template-columns: 1fr;
+  }
+  .sliding-tabs {
+    display: flex;
+    width: 100%;
+  }
+  .sliding-tabs .wb-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.78rem;
+    padding: 8px 10px;
+  }
+  .edition-pill {
+    font-size: 0.73rem;
+    padding: 5px 11px 5px 7px;
+    gap: 7px;
+  }
+  .release-guidance {
+    text-align: left;
+    align-items: start;
+  }
+}
+
+@media (max-width: 420px) {
+  .route-flow-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* ==================== REDUCED MOTION & PAUSED STILLNESS ==================== */
+[data-still="true"] .reveal-block,
+[data-still="true"] .stagger-group > *,
+[data-still="true"] .editorial-frame,
+[data-still="true"] .editorial-frame img,
+[data-still="true"] .eco-tile.is-entering {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-still="true"] .edition-pill::before {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block,
+  .stagger-group > *,
+  .editorial-frame,
+  .editorial-frame img,
+  .edition-pill::before,
+  .eco-tile.is-entering,
+  .sliding-pill,
+  .doctor-box,
+  .transfer-fill {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .edition-pill::before {
+    display: none;
+  }
+}

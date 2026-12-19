@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { appendFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { build } from "../../landing/version.mjs";
+import { build, edition } from "../../landing/version.mjs";
 
 const formats = {
   macOS: ["dmg", "pkg", "zip"],
@@ -21,7 +21,7 @@ async function lookupRelease(url) {
     headers: token ? { Authorization: "Bearer " + token } : {},
   });
 }
-export async function verify(candidate, lookup = lookupRelease) {
+export async function verify(candidate, lookup = lookupRelease, display = edition) {
   if (candidate === null) return false;
   const { tag, assets } = candidate;
   assert.match(tag, /^v\d+\.\d+\.\d+(?:[-+][a-z0-9.+-]+)?$/i);
@@ -29,6 +29,11 @@ export async function verify(candidate, lookup = lookupRelease) {
   assert(
     major > 0 || minor > 3 || (minor === 3 && patch > 25),
     "This page needs a release newer than v0.3.25",
+  );
+  assert(
+    display.tag === "v" + display.version &&
+      [major + "." + minor, [major, minor, patch].join(".")].includes(display.version),
+    "Installer version does not match the landing page",
   );
   assert(Array.isArray(assets) && assets.length > 0, "Missing installers");
   const repo = "rullyarifiandi/asterisk-desktop";

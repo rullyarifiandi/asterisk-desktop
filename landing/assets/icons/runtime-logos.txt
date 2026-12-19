@@ -1,0 +1,153 @@
+Asterisk Desktop | Runtime and tool logos
+
+Product names and logos identify the projects supported by Asterisk.
+Rights belong to the respective owners. Inclusion does not imply endorsement.
+
+These are Asterisk's small duotone interpretations of the referenced marks.
+The simplified outlines and lettering use the interface color and an 18%
+tint. All shapes are stored locally as SVG paths and circles. The mkcert,
+SFTP and PIE symbols are original Asterisk drawings.
+
+Credits
+
+PHP logo by Colin Viebrock, copyright 1997. Duotone adaptation, CC BY-SA 4.0.
+https://www.php.net/download-logos.php
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Git logo by Jason Long. Duotone adaptation, CC BY 3.0.
+https://git-scm.com/community/logos
+https://creativecommons.org/licenses/by/3.0/
+
+Rust logo by the Rust project. Duotone adaptation, CC BY 4.0.
+https://github.com/rust-lang/rust-artwork/tree/main/logo
+https://creativecommons.org/licenses/by/4.0/
+
+GitHub Invertocat reference from GitHub Logos, SVG/GitHub_Invertocat_Black.svg.
+The Python logo is a trademark of the Python Software Foundation.
+Go and the Go logo are trademarks of Google.
+Apache and the Apache logo are trademarks of the Apache Software Foundation.
+
+Vector sources include Devicon (MIT notice below), SVG Logos by Gil Barbara
+(https://github.com/gilbarbara/logos) and Simple Icons (MinIO, CC0 1.0,
+https://creativecommons.org/publicdomain/zero/1.0/).
+
+Project artwork used as visual references
+
+Adminer
+  https://raw.githubusercontent.com/vrana/adminer/master/adminer/static/logo.svg
+Apache HTTP Server
+  https://www.apache.org/foundation/press/kit/feather.svg
+Bun
+  https://bun.com/logo.svg
+Caddy
+  https://caddyserver.com/resources/images/logo-light.svg
+Cloudflare
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/cloudflare/cloudflare-original.svg
+Codex
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/codex/codex-original.svg
+Composer
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/composer/composer-original.svg
+Deno
+  https://deno.com/logos/icon-light.svg
+FrankenPHP
+  https://frankenphp.dev/icon.svg
+Git
+  https://git-scm.com/images/logos/downloads/Git-Icon-1788C.svg
+GitHub
+  https://brand.github.com/GitHub_Logos.zip
+Go
+  https://go.dev/images/go-logo-blue.svg
+Mailpit
+  https://raw.githubusercontent.com/axllent/mailpit/develop/server/ui/favicon.svg
+MariaDB
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/mariadb-icon.svg
+Meilisearch
+  https://www.meilisearch.com/logo.svg
+Memcached
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/memcached.svg
+Mercure
+  https://mercure.rocks/icon.svg
+MinIO
+  https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/minio.svg
+Mongo Express
+  https://raw.githubusercontent.com/mongo-express/mongo-express/master/public/images/mongo-express-logo.svg
+MongoDB
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/mongodb-icon.svg
+MySQL
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg
+NGINX
+  https://nginx.org/img/nginx_logo.svg
+Node.js
+  https://nodejs.org/static/logos/jsIconGreen.svg
+npm
+  https://raw.githubusercontent.com/npm/logos/master/npm%20square/n.svg
+Ollama
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/ollama/ollama-original.svg
+OpenCode
+  https://opencode.ai/brand/files/opencode-logo-transparent-light.svg
+OpenSearch
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/opensearch-icon.svg
+OpenSSH
+  https://www.openssh.org/favicon.ico
+pgAdmin 4
+  https://raw.githubusercontent.com/pgadmin-org/pgadmin4/master/web/pgadmin/static/img/logo-128.png
+PHP
+  https://www.php.net/images/logos/new-php-logo.svg
+phpMyAdmin
+  https://raw.githubusercontent.com/phpmyadmin/data/master/brand/phpMyAdmin-Logo-Symbol.svg
+PHPUnit
+  https://phpunit.de/img/phpunit.svg
+pnpm
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/pnpm/pnpm-original.svg
+PostgreSQL
+  https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg
+Python
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/python.svg
+RabbitMQ
+  https://www.rabbitmq.com/img/rabbitmq-logo.svg
+rclone (FTP)
+  https://raw.githubusercontent.com/rclone/rclone/master/graphics/logo/svg/logo_symbol_color.svg
+Redis
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg
+Rust
+  https://raw.githubusercontent.com/rust-lang/rust-artwork/main/logo/rust-logo-single-path.svg
+RustFS
+  https://raw.githubusercontent.com/rustfs/console/main/app/icon.svg
+SILO
+  https://raw.githubusercontent.com/pgsty/silo/main/.github/silo-logo.svg
+SQLite
+  https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg
+Typesense
+  https://typesense.org/favicon.png
+Valkey
+  https://valkey.io/img/valkey-horizontal.svg
+WordPress
+  https://raw.githubusercontent.com/gilbarbara/logos/main/logos/wordpress-icon.svg
+WP-CLI
+  https://raw.githubusercontent.com/wp-cli/wp-cli.github.com/main/assets/img/wp-cli-logo.png
+Yarn
+  https://raw.githubusercontent.com/yarnpkg/assets/master/yarn-kitten-circle.svg
+
+Devicon
+https://github.com/devicons/devicon
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

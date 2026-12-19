@@ -2,13 +2,15 @@
 <html lang="en" data-theme="amber-dark" data-theme-family="amber">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zqDutBlrcsLwCdMHKSMzNCk5Nh+V+9pgLLDO2sTVPYM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'">
+  <link rel="canonical" href="https://rullyarifiandi.github.io/asterisk-desktop/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asterisk Desktop 0.5 | Laravel, API Studio &amp; DB Studio</title>
-  <meta name="description" content="Draw Laravel relationships, explore SQL diagrams and run API collections. Download Asterisk Desktop 0.5 for macOS, Windows or Linux.">
+  <title>Asterisk Desktop 0.76 "APEL ROYAL" | Local Stack, SFTP Servers, Laravel, API &amp; DB Studio</title>
+  <meta name="description" content="Manage local HTTPS sites, dual-pane SFTP servers, split PTY terminals, Eloquent diagrams, API collections, 3M-row databases, Layout Doctor, and 95-tool AI MCP agents in Asterisk Desktop 0.76 APEL ROYAL.">
   <meta name="theme-color" content="#151412">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Asterisk Desktop 0.5 | From Laravel models to database diagrams">
-  <meta property="og:description" content="Connect Eloquent models, trace routes, run API collections and explore your database on an interactive canvas.">
+  <meta property="og:title" content='Asterisk Desktop 0.76 "APEL ROYAL" | Local Stack to Production Servers'>
+  <meta property="og:description" content="Dual-pane SFTP, split terminals, Eloquent canvas, API collections, 3M-row DB Studio, Layout Doctor and scoped MCP agents in one native desktop workspace.">
   <meta property="og:image" content="./images/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -40,9 +42,9 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css?v=050">
-  <link rel="stylesheet" href="./preview.css?v=050">
-  <link rel="stylesheet" href="./release.css?v=050">
+  <link rel="stylesheet" href="./styles.css?v=076">
+  <link rel="stylesheet" href="./preview.css?v=076">
+  <link rel="stylesheet" href="./sections.css?v=076">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
@@ -56,16 +58,19 @@
   <!-- Floating Chapter Rail (Desktop subtle scroll spy) -->
   <aside class="scroll-rail" aria-label="Section progress navigation">
     <a href="#top" class="rail-dot is-active" data-rail="top" aria-label="Hero"><span>Hero</span></a>
-    <a href="#whats-new" class="rail-dot" data-rail="whats-new" aria-label="Asterisk 0.5"><span>v0.5</span></a>
-    <a href="#laravel" class="rail-dot" data-rail="laravel" aria-label="Laravel"><span>Laravel</span></a>
+    <a href="#servers-sftp" class="rail-dot" data-rail="servers-sftp" aria-label="Servers &amp; SFTP"><span>SFTP</span></a>
+    <a href="#terminal-ops" class="rail-dot" data-rail="terminal-ops" aria-label="Terminal &amp; Tunnels"><span>Terminal</span></a>
+    <a href="#laravel-architecture" class="rail-dot" data-rail="laravel-architecture" aria-label="Eloquent &amp; Routes"><span>Models</span></a>
+    <a href="#laravel" class="rail-dot" data-rail="laravel" aria-label="Laravel Runtime"><span>Laravel</span></a>
     <a href="#api-studio" class="rail-dot" data-rail="api-studio" aria-label="API Studio"><span>API</span></a>
-    <a href="#database-studio" class="rail-dot" data-rail="database-studio" aria-label="Database"><span>Database</span></a>
-    <a href="#performance" class="rail-dot" data-rail="performance" aria-label="Engine"><span>Engine</span></a>
+    <a href="#database-studio" class="rail-dot" data-rail="database-studio" aria-label="DB Studio"><span>Database</span></a>
+    <a href="#browser-studio" class="rail-dot" data-rail="browser-studio" aria-label="Browser &amp; Layout Doctor"><span>Browser</span></a>
+    <a href="#agents-mcp" class="rail-dot" data-rail="agents-mcp" aria-label="Agents &amp; MCP"><span>Agents</span></a>
+    <a href="#platform-engine" class="rail-dot" data-rail="platform-engine" aria-label="Go Supervisor &amp; Tray"><span>Platform</span></a>
     <a href="#project-map" class="rail-dot" data-rail="project-map" aria-label="Project Map"><span>Map</span></a>
-    <a href="#features" class="rail-dot" data-rail="features" aria-label="Modules"><span>Modules</span></a>
     <a href="#ecosystem" class="rail-dot" data-rail="ecosystem" aria-label="Ecosystem"><span>Tools</span></a>
     <a href="#themes" class="rail-dot" data-rail="themes" aria-label="Themes"><span>Themes</span></a>
-    <a href="#download" class="rail-dot" data-rail="download" aria-label="Download"><span>Get</span></a>
+    <a href="#download" class="rail-dot" data-rail="download" aria-label="Download 0.76"><span>0.76</span></a>
   </aside>
 
   <!-- Sticky Amber Glass Navigation -->
@@ -76,16 +81,16 @@
         <img class="brand-dock" src="./assets/dock.svg" alt="" width="32" height="32">
         <span class="glass-mark" id="brand-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></span>
         <span class="brand-name">Asterisk</span>
-        <span class="brand-ver" data-i18n="hero.preview">v0.5.0</span>
+        <span class="brand-ver" data-i18n="hero.preview">v0.76</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#laravel" data-nav-section="laravel" data-i18n="nav.laravel">Laravel</a>
+        <a href="#servers-sftp" data-nav-section="servers-sftp" data-i18n="nav.servers">Servers &amp; SFTP</a>
+        <a href="#laravel-architecture" data-nav-section="laravel-architecture" data-i18n="nav.laravel">Laravel</a>
         <a href="#api-studio" data-nav-section="api-studio" data-i18n="nav.api">API Studio</a>
         <a href="#database-studio" data-nav-section="database-studio" data-i18n="nav.database">Database</a>
-        <a href="#performance" data-nav-section="performance" data-i18n="nav.engine">Engine</a>
-        <a href="#ecosystem" data-nav-section="ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
-        <a href="#themes" data-nav-section="themes" data-i18n="nav.themes">Themes</a>
+        <a href="#browser-studio" data-nav-section="browser-studio" data-i18n="nav.browser">Browser &amp; AI</a>
+        <a href="#platform-engine" data-nav-section="platform-engine" data-i18n="nav.platform">Platform</a>
       </nav>
 
       <div class="header-actions">
@@ -116,13 +121,14 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <div class="wrap mobile-drawer-inner">
-        <a href="#whats-new" data-i18n="news.title">What’s new in 0.5</a>
-        <a href="#laravel" data-i18n="nav.laravel">Laravel</a>
+        <a href="#servers-sftp" data-i18n="nav.servers">Servers &amp; SFTP</a>
+        <a href="#terminal-ops" data-i18n="nav.terminal">Terminal</a>
+        <a href="#laravel-architecture" data-i18n="nav.laravel">Laravel</a>
         <a href="#api-studio" data-i18n="nav.api">API Studio</a>
         <a href="#database-studio" data-i18n="nav.database">Database</a>
-        <a href="#performance" data-i18n="nav.engine">Engine</a>
+        <a href="#browser-studio" data-i18n="nav.browser">Browser &amp; AI</a>
+        <a href="#platform-engine" data-i18n="nav.platform">Platform</a>
         <a href="#project-map" data-i18n="nav.map">Project Map</a>
-        <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
         <a href="#themes" data-i18n="nav.themes">Themes</a>
         <a class="btn btn-primary" href="#download" data-i18n="nav.download">Download</a>
@@ -130,10 +136,10 @@
     </div>
   </header>
 
-
   <main id="main-content">
-    <noscript><p class="wrap"><a href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.5.0">Asterisk Desktop 0.5.0 Preview · Downloads, release notes and SHA-256</a></p></noscript>
-    <!-- ==================== 1. ASTERISK DESKTOP ==================== -->
+    <noscript><p class="wrap"><a href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.76.0">Asterisk Desktop 0.76 "APEL ROYAL" · Downloads, release notes and SHA-256</a></p></noscript>
+
+    <!-- ==================== 01. HERO · ASTERISK DESKTOP 0.76 "APEL ROYAL" ==================== -->
     <section class="hero" data-mood="amber" aria-labelledby="hero-title">
       <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
         <img src="./images/hero-backdrop.webp" alt="" class="hero-ambient-img" loading="eager" decoding="async">
@@ -143,23 +149,25 @@
 
       <div class="hero-motion-controls">
         <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-pressed="false" aria-label="Pause motion">
-        <span class="video-toggle-dot"></span>
-        <span class="mono" id="hero-video-toggle-label" data-i18n="hero.pauseVideo">Pause motion</span>
+          <span class="video-toggle-dot"></span>
+          <span class="mono" id="hero-video-toggle-label" data-i18n="hero.pauseVideo">Pause motion</span>
         </button>
       </div>
 
       <div class="wrap hero-content">
         <div class="hero-header" data-enter>
           <div class="glass-mark" id="hero-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></div>
-          <a class="release-pill" href="#whats-new">
-            <span class="pulse-dot"></span>
-            <span data-i18n="hero.badge">What’s new in 0.5</span>
+
+          <a class="edition-pill" href="#servers-sftp">
+            <span class="edition-pill-ver">v0.76</span>
+            <span class="edition-pill-code" data-i18n="hero.edition">APEL ROYAL</span>
+            <span class="muted" data-i18n="hero.editionSub">Explore every capability</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
 
-          <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">Your entire local stack.<br><span class="amber-gradient-text">No Docker required.</span></h1>
+          <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">Your entire stack, local to production.<br><span class="amber-gradient-text">No Docker required.</span></h1>
 
-          <p class="hero-subtitle" data-i18n="hero.subtitle">Run local HTTPS sites, debug Laravel, test APIs and explore your databases in one desktop workspace.</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Manage local HTTPS sites, dual-pane SFTP servers, split terminals, Laravel architecture, API collections, 3M-row databases, and scoped AI agents in one desktop workspace.</p>
 
           <div class="hero-ctas">
             <button type="button" class="btn btn-primary btn-lg" id="start-demo" aria-controls="demo-app">
@@ -173,13 +181,13 @@
           </div>
 
           <ul class="hero-facts" aria-label="Key specifications">
-            <li><strong class="mono">Projects</strong> <span data-i18n="hero.fact1">Smart Start</span></li>
+            <li><strong class="mono">Servers</strong> <span data-i18n="hero.factServers">Dual-Pane SFTP &amp; SSH</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">Laravel</strong> <span data-i18n="hero.factLaravel">Octane &amp; Reverb</span></li>
+            <li><strong class="mono">Laravel</strong> <span data-i18n="hero.factLaravel">Eloquent &amp; Octane</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">API + DB</strong> <span data-i18n="hero.factApiDb">SQL &amp; OTLP</span></li>
+            <li><strong class="mono">API + DB</strong> <span data-i18n="hero.factApiDb">3M-Row DB &amp; OTLP</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">Agents</strong> <span data-i18n="hero.fact3">MCP</span></li>
+            <li><strong class="mono">Agents</strong> <span data-i18n="hero.fact3">95-Tool MCP</span></li>
           </ul>
         </div>
 
@@ -191,6 +199,7 @@
                 <div class="traffic-lights" aria-hidden="true"><span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span></div>
                 <div class="capture-tabs">
                   <button type="button" data-capture="start" aria-pressed="true">Dashboard</button>
+                  <button type="button" data-capture="servers" aria-pressed="false">SFTP</button>
                   <button type="button" data-capture="json" aria-pressed="false">API Studio</button>
                   <button type="button" data-capture="schema" aria-pressed="false">DB Studio</button>
                   <button type="button" data-capture="agents" aria-pressed="false">Agents</button>
@@ -204,81 +213,81 @@
               </button>
             </div>
             <div id="demo-app" hidden>
-            <!-- Window Titlebar -->
-            <div class="app-titlebar">
-              <div class="traffic-lights" aria-hidden="true">
-                <span class="tl tl-red"></span>
-                <span class="tl tl-yellow"></span>
-                <span class="tl tl-green"></span>
-              </div>
-              <div class="app-titlebar-center">
-                <img src="./assets/mark.svg" alt="" width="14" height="14" class="titlebar-mark">
-                <span data-i18n="hero.interactive">Interactive demo</span>
-                <span class="titlebar-sep">/</span>
-                <span class="mono" id="app-breadcrumb">Dashboard</span>
-              </div>
-              <div class="app-titlebar-right">
-                <span class="status-pill status-pill--live">
-                  <span class="status-dot"></span>
-                  <span id="app-running-count" class="mono">5 running</span>
-                </span>
-                <button class="preview-back" id="show-capture" data-i18n="hero.back">Back to app screens</button>
-              </div>
-            </div>
-
-            <!-- Window Body -->
-            <div class="app-body">
-              <!-- Sidebar -->
-              <aside class="app-sidebar" aria-label="Preview workspace navigation">
-                <div class="app-sidebar-group">
-                  <span class="app-sidebar-label" data-i18n="app.workspace">Workspace</span>
-                  <button type="button" class="app-nav-item is-active" data-app-view="dashboard">
-                    <span class="app-nav-icon" data-svg-icon="dashboard"></span>
-                    <span>Dashboard</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="sites">
-                    <span class="app-nav-icon" data-svg-icon="globe"></span>
-                    <span>Sites</span>
-                    <span class="app-nav-chip mono">4</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="services">
-                    <span class="app-nav-icon" data-svg-icon="server"></span>
-                    <span>Services</span>
-                    <span class="app-nav-chip mono" id="sidebar-svc-chip">5</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="api">
-                    <span class="app-nav-icon" data-svg-icon="braces"></span>
-                    <span>API Studio</span>
-                    <span class="app-nav-chip app-nav-chip--new mono">NEW</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="database">
-                    <span class="app-nav-icon" data-svg-icon="database"></span>
-                    <span>Database</span>
-                    <span class="app-nav-chip mono">PG17</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="mailpit">
-                    <span class="app-nav-icon" data-svg-icon="mail"></span>
-                    <span>Mailpit</span>
-                    <span class="app-nav-chip mono">3</span>
-                  </button>
-                  <button type="button" class="app-nav-item" data-app-view="logs">
-                    <span class="app-nav-icon" data-svg-icon="file-text"></span>
-                    <span>Logs</span>
-                  </button>
+              <div class="app-titlebar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
                 </div>
+                <div class="app-titlebar-center">
+                  <img src="./assets/mark.svg" alt="" width="14" height="14" class="titlebar-mark">
+                  <span data-i18n="hero.interactive">Interactive demo</span>
+                  <span class="titlebar-sep">/</span>
+                  <span class="mono" id="app-breadcrumb">Dashboard</span>
+                </div>
+                <div class="app-titlebar-right">
+                  <span class="status-pill status-pill--live">
+                    <span class="status-dot"></span>
+                    <span id="app-running-count" class="mono">5 running</span>
+                  </span>
+                  <button class="preview-back" id="show-capture" data-i18n="hero.back">Back to app screens</button>
+                </div>
+              </div>
 
-                <div class="app-sidebar-footer">
-                  <div class="app-sidebar-hint">
-                    <span class="pulse-dot pulse-dot--sm"></span>
-                    <span data-i18n="app.tryToggle">Click tabs &amp; controls</span>
+              <div class="app-body">
+                <aside class="app-sidebar" aria-label="Preview workspace navigation">
+                  <div class="app-sidebar-group">
+                    <span class="app-sidebar-label" data-i18n="app.workspace">Workspace</span>
+                    <button type="button" class="app-nav-item is-active" data-app-view="dashboard">
+                      <span class="app-nav-icon" data-svg-icon="dashboard"></span>
+                      <span>Dashboard</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="servers">
+                      <span class="app-nav-icon" data-svg-icon="server"></span>
+                      <span>Servers &amp; SFTP</span>
+                      <span class="app-nav-chip mono">SSH</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="sites">
+                      <span class="app-nav-icon" data-svg-icon="globe"></span>
+                      <span>Sites</span>
+                      <span class="app-nav-chip mono">4</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="services">
+                      <span class="app-nav-icon" data-svg-icon="server"></span>
+                      <span>Services</span>
+                      <span class="app-nav-chip mono" id="sidebar-svc-chip">5</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="api">
+                      <span class="app-nav-icon" data-svg-icon="braces"></span>
+                      <span>API Studio</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="database">
+                      <span class="app-nav-icon" data-svg-icon="database"></span>
+                      <span>Database</span>
+                      <span class="app-nav-chip mono">3M</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="mailpit">
+                      <span class="app-nav-icon" data-svg-icon="mail"></span>
+                      <span>Mailpit</span>
+                      <span class="app-nav-chip mono">3</span>
+                    </button>
+                    <button type="button" class="app-nav-item" data-app-view="logs">
+                      <span class="app-nav-icon" data-svg-icon="file-text"></span>
+                      <span>Logs</span>
+                    </button>
                   </div>
-                </div>
-              </aside>
 
-              <!-- Dynamic Content Pane -->
-              <div class="app-pane" id="app-pane">
-                <!-- Populated & updated interactively by app.js -->
-              </div>
+                  <div class="app-sidebar-footer">
+                    <div class="app-sidebar-hint">
+                      <span class="pulse-dot pulse-dot--sm"></span>
+                      <span data-i18n="app.tryToggle">Click tabs &amp; controls</span>
+                    </div>
+                  </div>
+                </aside>
+
+                <div class="app-pane" id="app-pane">
+                  <!-- Populated & updated interactively by app.js -->
+                </div>
               </div>
             </div>
           </div>
@@ -286,73 +295,159 @@
       </div>
     </section>
 
-    <!-- ==================== 2. SCROLL-LINKED PARALLAX CAPABILITY RIBBON ==================== -->
+    <!-- ==================== SCROLL-LINKED PARALLAX CAPABILITY RIBBON ==================== -->
     <div class="scroll-ribbon" aria-hidden="true">
       <div class="ribbon-track ribbon-track--left" id="ribbon-track-1">
-        <span>Laravel Workspace</span><span class="ribbon-dot"></span>
-        <span>Smart Start</span><span class="ribbon-dot"></span>
-        <span>Reverb WebSockets</span><span class="ribbon-dot"></span>
+        <span>Dual-Pane SFTP</span><span class="ribbon-dot"></span>
+        <span>2 GiB Resumable Transfers</span><span class="ribbon-dot"></span>
+        <span>AES-256-GCM Vault</span><span class="ribbon-dot"></span>
+        <span>Asterisk · Zsh Split PTY</span><span class="ribbon-dot"></span>
+        <span>8-Hop SSH Jump Chains</span><span class="ribbon-dot"></span>
+        <span>Cloud VPS Inventory</span><span class="ribbon-dot"></span>
+        <span>Eloquent Flow Canvas</span><span class="ribbon-dot"></span>
+        <span>PHP AST Diff Editor</span><span class="ribbon-dot"></span>
+        <span>Laravel Route Diagram</span><span class="ribbon-dot"></span>
+        <span>Octane &amp; Reverb WSS</span><span class="ribbon-dot"></span>
         <span>N+1 SQL Detector</span><span class="ribbon-dot"></span>
-        <span>API Collections</span><span class="ribbon-dot"></span>
-        <span>Run Folder & Run Project</span><span class="ribbon-dot"></span>
-        <span>OTLP Traces</span><span class="ribbon-dot"></span>
-        <span>Visual Test Builder</span><span class="ribbon-dot"></span>
-        <span>OpenAPI</span><span class="ribbon-dot"></span>
-        <span>Mock API</span><span class="ribbon-dot"></span>
-        <span>Smart Live Reload</span><span class="ribbon-dot"></span>
-        <span>Response Explorer</span><span class="ribbon-dot"></span>
+        <span>API Collections &amp; OTLP</span><span class="ribbon-dot"></span>
       </div>
       <div class="ribbon-track ribbon-track--right" id="ribbon-track-2">
-        <span>SQL IntelliSense</span><span class="ribbon-dot"></span>
-        <span>Eloquent Diagrams</span><span class="ribbon-dot"></span>
-        <span>Visual Schema</span><span class="ribbon-dot"></span>
-        <span>Smart Seeder</span><span class="ribbon-dot"></span>
-        <span>Data Masking</span><span class="ribbon-dot"></span>
-        <span>Table Transfer</span><span class="ribbon-dot"></span>
-        <span>Project Map</span><span class="ribbon-dot"></span>
-        <span>Agents & MCP</span><span class="ribbon-dot"></span>
-        <span>Layout Doctor</span><span class="ribbon-dot"></span>
-        <span>Record & Replay</span><span class="ribbon-dot"></span>
-        <span>Project Snapshots</span><span class="ribbon-dot"></span>
-        <span>Mailpit</span><span class="ribbon-dot"></span>
+        <span>3M-Row Virtual Grid</span><span class="ribbon-dot"></span>
+        <span>3.3 GB CSV &amp; XLSX Import</span><span class="ribbon-dot"></span>
+        <span>Auto-Split XLSX ZIP</span><span class="ribbon-dot"></span>
+        <span>Virtual Foreign Keys</span><span class="ribbon-dot"></span>
+        <span>Smart Seeder &amp; Masking</span><span class="ribbon-dot"></span>
+        <span>Browser Layout Doctor</span><span class="ribbon-dot"></span>
+        <span>Isolated CSS Fix Preview</span><span class="ribbon-dot"></span>
+        <span>95-Tool MCP Bridge</span><span class="ribbon-dot"></span>
+        <span>Isolated Service Instances</span><span class="ribbon-dot"></span>
+        <span>Smart Start DAG</span><span class="ribbon-dot"></span>
+        <span>Snapshots v2</span><span class="ribbon-dot"></span>
+        <span>Menu Bar Tray</span><span class="ribbon-dot"></span>
         <span>Theme Studio</span><span class="ribbon-dot"></span>
       </div>
     </div>
 
-    <section class="section" id="whats-new" data-mood="amber" aria-labelledby="news-title">
+    <!-- ==================== 02. SERVERS & DUAL-PANE SFTP ==================== -->
+    <section class="section section--tinted" id="servers-sftp" data-mood="sftp" aria-labelledby="sftp-title">
       <div class="wrap">
-        <div class="news-heading">
-          <div>
-            <span class="eyebrow" data-i18n="news.eyebrow">Release highlights</span>
-            <h2 class="section-title" id="news-title" data-i18n="news.title">What’s new in 0.5</h2>
+        <div class="sftp-hero-grid reveal-block">
+          <div class="split-copy">
+            <span class="eyebrow" data-i18n="sftp.eyebrow">SERVERS &amp; DUAL-PANE SFTP</span>
+            <h2 id="sftp-title" class="section-title" data-i18n-html="sftp.title">Remote infrastructure, <span class="amber-gradient-text">at local speed.</span></h2>
+            <p class="section-lead" data-i18n="sftp.lead">Manage SSH hosts, transfer 2 GiB archives across dual panes with automatic resume and SHA-256 verification, and lock credentials inside an AES-256-GCM vault with Touch ID.</p>
+
+            <div class="studio-stat-row stagger-group">
+              <div class="mini-metric">
+                <strong class="mono accent-text">Dual-Pane</strong>
+                <span data-i18n="sftp.stat1">Local ↔ Remote &amp; Server ↔ Server</span>
+              </div>
+              <div class="mini-metric">
+                <strong class="mono accent-text">Resilient</strong>
+                <span data-i18n="sftp.stat2">2 GiB Resumable + SHA-256 Check</span>
+              </div>
+              <div class="mini-metric">
+                <strong class="mono accent-text">Zero-Trust</strong>
+                <span data-i18n="sftp.stat3">AES-256-GCM Vault &amp; Touch ID</span>
+              </div>
+            </div>
           </div>
-          <a class="btn btn-glass btn-sm" data-release-notes href="#download" data-i18n="news.notes">Full release notes</a>
+
+          <button type="button" class="editorial-frame spotlight-card" data-screenshot="servers" data-screenshot-label="Servers — Dual-Pane SFTP Workspace">
+            <img src="./images/servers-sftp-dark.webp" data-theme-shot data-dark-src="./images/servers-sftp-dark.webp" data-light-src="./images/servers-sftp-light.webp" alt="Asterisk Servers Dual-Pane SFTP" width="1280" height="850" loading="lazy" decoding="async">
+            <span class="editorial-frame-badge" data-i18n="sftp.frameBadge">Inspect live SFTP workspace ↗</span>
+          </button>
         </div>
-        <div class="news-layout">
-          <div class="news-index" role="group" aria-labelledby="news-title">
-            <button type="button" data-highlight="models" aria-pressed="true" data-i18n="news.models">Eloquent models</button>
-            <button type="button" data-highlight="edit" aria-pressed="false" data-i18n="news.edit">Relationships</button>
-            <button type="button" data-highlight="routes" aria-pressed="false" data-i18n="news.routes">Laravel routes</button>
-            <button type="button" data-highlight="db" aria-pressed="false" data-i18n="news.db">DB Studio</button>
-            <button type="button" data-highlight="api" aria-pressed="false" data-i18n="news.api">API Studio</button>
-            <button type="button" data-highlight="tray" aria-pressed="false" data-i18n="news.tray">Tray controls</button>
-          </div>
-          <figure class="news-example">
-            <button type="button" id="news-enlarge">
-              <img width="1312" height="860" decoding="async" alt="Eloquent models">
-              <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+
+        <div class="workbench-wrap reveal-block">
+          <div class="sliding-tabs" role="tablist" aria-label="Servers and SFTP capabilities" id="sftp-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-sftp-tab="dual">
+              <span class="mono wb-badge">01</span><span data-i18n="sftp.t1">Dual-Pane SFTP</span>
             </button>
-            <figcaption id="news-detail" aria-live="polite" aria-atomic="true"></figcaption>
-          </figure>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-sftp-tab="transfers">
+              <span class="mono wb-badge">02</span><span data-i18n="sftp.t2">Resilient Transfers</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-sftp-tab="vault">
+              <span class="mono wb-badge">03</span><span data-i18n="sftp.t3">Vault &amp; Keys</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-sftp-tab="edit">
+              <span class="mono wb-badge">04</span><span data-i18n="sftp.t4">Remote Edit</span>
+            </button>
+          </div>
+          <div class="workbench-stage spotlight-card" id="sftp-stage" role="tabpanel">
+            <!-- Populated interactively by app.js -->
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. BUILT FOR LARAVEL DEVELOPERS (STICKY SCROLLYTELLING) ==================== -->
+    <!-- ==================== 03. INTERACTIVE TERMINAL, SSH TUNNELS, CLOUD VPS & DEPLOYMENTS ==================== -->
+    <section class="section" id="terminal-ops" data-mood="terminal" aria-labelledby="term-title">
+      <div class="wrap">
+        <div class="section-header reveal-block">
+          <span class="eyebrow" data-i18n="term.eyebrow">TERMINAL, SSH TUNNELS &amp; CLOUD VPS</span>
+          <h2 id="term-title" class="section-title" data-i18n-html="term.title">Native PTY terminals, <span class="amber-gradient-text">8-hop chains</span> &amp; one-click deploys.</h2>
+          <p class="section-lead" data-i18n="term.lead">Work inside split-pane Asterisk · Zsh terminals with multi-session Broadcast, SFTP path suggestions, dynamic SOCKS5 tunnels, read-only AWS/DigitalOcean/Azure sync, and linked project deployments.</p>
+        </div>
+
+        <div class="workbench-wrap reveal-block" style="margin-top:0">
+          <div class="sliding-tabs" role="tablist" aria-label="Terminal and server operations capabilities" id="term-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-term-tab="terminal">
+              <span class="mono wb-badge">PTY</span><span data-i18n="term.t1">Terminal &amp; Broadcast</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-term-tab="tunnels">
+              <span class="mono wb-badge">HOP</span><span data-i18n="term.t2">Tunnels &amp; Jump Chains</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-term-tab="vps">
+              <span class="mono wb-badge">VPS</span><span data-i18n="term.t3">Cloud VPS &amp; Imports</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-term-tab="deploy">
+              <span class="mono wb-badge">OPS</span><span data-i18n="term.t4">Deploy &amp; Project Files</span>
+            </button>
+          </div>
+          <div class="workbench-stage spotlight-card" id="term-stage" role="tabpanel">
+            <!-- Populated interactively by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. LARAVEL VISUAL ARCHITECTURE (ELOQUENT CANVAS & ROUTE FLOW) ==================== -->
+    <section class="section section--tinted" id="laravel-architecture" data-mood="laravel" aria-labelledby="larch-title">
+      <div class="wrap">
+        <div class="section-header reveal-block">
+          <span class="eyebrow" data-i18n="larch.eyebrow">LARAVEL VISUAL ARCHITECTURE</span>
+          <h2 id="larch-title" class="section-title" data-i18n-html="larch.title">Draw Eloquent relationships. <span class="amber-gradient-text">Trace every route.</span></h2>
+          <p class="section-lead" data-i18n="larch.lead">Explore hundreds of Eloquent models on a React Flow canvas powered by static PHP AST, connect relationships with live two-file PHP diffs, and inspect middleware pipelines alongside API test coverage.</p>
+        </div>
+
+        <div class="workbench-wrap reveal-block" style="margin-top:0">
+          <div class="sliding-tabs" role="tablist" aria-label="Laravel Visual Architecture capabilities" id="larch-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-larch-tab="canvas">
+              <span class="mono wb-badge">AST</span><span data-i18n="larch.t1">Eloquent Model Canvas</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-larch-tab="relations">
+              <span class="mono wb-badge">PHP</span><span data-i18n="larch.t2">Relationship Editor</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-larch-tab="routes">
+              <span class="mono wb-badge">MAP</span><span data-i18n="larch.t3">Route Flow &amp; Coverage</span>
+            </button>
+          </div>
+          <div class="workbench-stage spotlight-card" id="larch-stage" role="tabpanel">
+            <!-- Populated interactively by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. LARAVEL RUNTIME & DIAGNOSTICS (STICKY SCROLLYTELLING) ==================== -->
     <section class="section section--story" id="laravel" data-mood="laravel" aria-labelledby="laravel-title">
       <div class="wrap">
         <div class="section-header reveal-block">
-          <span class="eyebrow" data-i18n="laravel.eyebrow">CRAFTED FOR LARAVEL DEVELOPERS</span>
+          <span class="eyebrow" data-i18n="laravel.eyebrow">LARAVEL RUNTIME &amp; DIAGNOSTICS</span>
           <h2 id="laravel-title" class="section-title" data-i18n-html="laravel.title">Why Laravel feels <span class="amber-gradient-text">effortless</span> inside Asterisk.</h2>
           <p class="section-lead" data-i18n="laravel.lead">From a local HTTPS domain to a slow SQL query, keep the runtime, workers and request inspector alongside your Laravel code.</p>
         </div>
@@ -365,7 +460,7 @@
           </div>
           <div class="banner-overlay-bar">
             <span class="banner-tag mono"><span class="status-dot"></span> https://commerce.test</span>
-            <span class="banner-tag mono">PHP 8.4 - Octane FrankenPHP</span>
+            <span class="banner-tag mono">PHP 8.4 · Octane FrankenPHP</span>
             <span class="banner-tag mono">Reverb WSS :443</span>
             <span class="banner-tag mono">N+1 Guard Active</span>
           </div>
@@ -391,7 +486,7 @@
                 <p data-i18n="laravel.s1.body">Link a Laravel project to a .test domain, enable HTTPS and select its PHP version. Manage PHP modules, Composer and PIE from the same workspace.</p>
                 <div class="step-chips">
                   <span class="spec-chip mono">*.test Wildcard DNS</span>
-                  <span class="spec-chip mono">PHP 8.1 – 8.4</span>
+                  <span class="spec-chip mono">PHP 8.1 – 8.5</span>
                   <span class="spec-chip mono">Composer + PIE</span>
                 </div>
               </article>
@@ -408,7 +503,7 @@
                 <h3 data-i18n="laravel.s2.title">One-click Laravel Octane &amp; Reverb WebSockets.</h3>
                 <p data-i18n="laravel.s2.body">Configure Octane with FrankenPHP, Swoole or RoadRunner. Connect Reverb over WSS and take a snapshot before changing project settings.</p>
                 <div class="step-chips">
-                  <span class="spec-chip mono">FrankenPHP - Swoole - RR</span>
+                  <span class="spec-chip mono">FrankenPHP · Swoole · RR</span>
                   <span class="spec-chip mono">Reverb WSS Proxy</span>
                   <span class="spec-chip mono">Auto Config Backup</span>
                 </div>
@@ -427,7 +522,7 @@
                 <p data-i18n="laravel.s3.body">Follow a captured request through its stack frames, SQL and recorded jobs. Spot repeated queries, compare traces and inspect Inertia partial reloads.</p>
                 <div class="step-chips">
                   <span class="spec-chip mono">N+1 Detection</span>
-                  <span class="spec-chip mono">Inertia.js Details</span>
+                  <span class="spec-chip mono">Inertia v2 &amp; v3</span>
                   <span class="spec-chip mono">Request Regression Diff</span>
                 </div>
               </article>
@@ -452,7 +547,7 @@
             </div>
           </div>
 
-          <!-- Sticky Live Morphing Laravel Workspace Stage (with Aura & Light Scan) -->
+          <!-- Sticky Live Morphing Laravel Workspace Stage -->
           <div class="story-stage-col">
             <div class="story-stage-wrap" id="laravel-stage-wrap" data-chapter="0">
               <div class="story-stage-aura" aria-hidden="true"></div>
@@ -484,7 +579,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. LATEST API, BROKERS & OTLP STUDIO ==================== -->
+    <!-- ==================== 06. NATIVE API, BROKERS & OTLP STUDIO ==================== -->
     <section class="section section--tinted" id="api-studio" data-mood="api" aria-labelledby="api-title">
       <div class="wrap">
         <div class="split-grid reveal-block">
@@ -493,14 +588,14 @@
             <h2 id="api-title" class="section-title" data-i18n-html="api.title">From a single request to <span class="amber-gradient-text">an entire collection.</span></h2>
             <p class="section-lead" data-i18n="api.lead">Keep requests in nested folders. Select several at once, run a folder or test the whole project. Follow requests into your Laravel logs, message brokers and OTLP traces.</p>
 
-            <div class="studio-stat-row">
+            <div class="studio-stat-row stagger-group">
               <div class="mini-metric">
                 <strong class="mono accent-text">HTTP + RPC</strong>
-                <span data-i18n="api.stat1">HTTP - GraphQL - WS - SSE - gRPC</span>
+                <span data-i18n="api.stat1">HTTP · GraphQL · WS · SSE · gRPC</span>
               </div>
               <div class="mini-metric">
                 <strong class="mono accent-text">Brokers</strong>
-                <span data-i18n="api.stat2">Redis Streams - NATS - MQTT - RabbitMQ - Kafka</span>
+                <span data-i18n="api.stat2">Redis Streams · NATS · MQTT · RabbitMQ · Kafka</span>
               </div>
               <div class="mini-metric">
                 <strong class="mono accent-text">OTLP + CI</strong>
@@ -517,27 +612,23 @@
           </div>
         </div>
 
-        <!-- Interactive 4-Mode API Studio Workbench -->
         <div class="workbench-wrap reveal-block">
-          <div class="workbench-tabs" role="tablist" aria-label="API Studio capabilities" id="api-studio-tabs">
+          <div class="sliding-tabs" role="tablist" aria-label="API Studio capabilities" id="api-studio-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
             <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-api-tab="collections">
               <span class="mono wb-badge">01</span><span data-i18n="api.t0">Collections</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="client">
-              <span class="mono wb-badge">02</span>
-              <span data-i18n="api.t1">Client, Auth &amp; JSON Diff</span>
+              <span class="mono wb-badge">02</span><span data-i18n="api.t1">Client, Auth &amp; JSON Diff</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="runner">
-              <span class="mono wb-badge">03</span>
-              <span data-i18n="api.t2">Tests, Mock API &amp; OpenAPI</span>
+              <span class="mono wb-badge">03</span><span data-i18n="api.t2">Tests, Mock API &amp; OpenAPI</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="brokers">
-              <span class="mono wb-badge">04</span>
-              <span data-i18n="api.t3">Message Brokers</span>
+              <span class="mono wb-badge">04</span><span data-i18n="api.t3">Message Brokers</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="otel">
-              <span class="mono wb-badge">05</span>
-              <span data-i18n="api.t4">Load Test &amp; OTLP Traces</span>
+              <span class="mono wb-badge">05</span><span data-i18n="api.t4">Load Test &amp; OTLP Traces</span>
             </button>
           </div>
 
@@ -548,20 +639,20 @@
       </div>
     </section>
 
-    <!-- ==================== 5. DATABASE EXPLORER & VISUAL SCHEMA STUDIO ==================== -->
+    <!-- ==================== 07. DB STUDIO & 3M-ROW DATA ENGINE ==================== -->
     <section class="section" id="database-studio" data-mood="database" aria-labelledby="db-title">
       <div class="wrap">
         <div class="split-grid split-grid--reverse reveal-block">
           <div class="split-copy">
-            <span class="eyebrow" data-i18n="db.eyebrow">DATABASE EXPLORER &amp; SCHEMA STUDIO</span>
-            <h2 id="db-title" class="section-title" data-i18n-html="db.title">Write SQL, trace relationships and <span class="amber-gradient-text">prepare test data.</span></h2>
-            <p class="section-lead" data-i18n="db.lead">DB Studio connects SQL IntelliSense, query plans and visual schemas. Use the built-in Smart Seeder and Data Masking tools to prepare local test data.</p>
+            <span class="eyebrow" data-i18n="db.eyebrow">DB STUDIO &amp; 3M-ROW DATA ENGINE</span>
+            <h2 id="db-title" class="section-title" data-i18n-html="db.title">Query millions of rows, trace schemas &amp; <span class="amber-gradient-text">ship clean data.</span></h2>
+            <p class="section-lead" data-i18n="db.lead">DB Studio pairs SQL IntelliSense and visual foreign-key diagrams with a 3-million-row virtualized grid, gigabyte streaming CSV/XLSX import-export, Smart Seeder, and Data Masking.</p>
 
             <div class="engine-pills">
-              <span class="spec-chip mono">PostgreSQL 17 - pgvector - PostGIS</span>
-              <span class="spec-chip mono">MySQL - MariaDB - SQLite</span>
-              <span class="spec-chip mono">Redis - Valkey - MongoDB</span>
-              <span class="spec-chip mono">MinIO - RustFS - Silo S3</span>
+              <span class="spec-chip mono">PostgreSQL 17 · pgvector · PostGIS</span>
+              <span class="spec-chip mono">MySQL · MariaDB · SQLite · Oracle</span>
+              <span class="spec-chip mono">3,000,000 Rows × 47 Cols</span>
+              <span class="spec-chip mono">Redis · Valkey · MongoDB · S3</span>
             </div>
           </div>
 
@@ -573,22 +664,27 @@
           </div>
         </div>
 
-        <!-- Interactive 3-Mode Database Studio Workbench -->
         <div class="workbench-wrap reveal-block">
-          <div class="workbench-tabs" role="tablist" aria-label="Database Studio capabilities" id="db-studio-tabs">
+          <div class="sliding-tabs" role="tablist" aria-label="Database Studio capabilities" id="db-studio-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
             <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-db-tab="explorer">
-              <span class="mono wb-badge">SQL</span>
-              <span data-i18n="db.t1">SQL &amp; Explorer</span>
+              <span class="mono wb-badge">SQL</span><span data-i18n="db.t1">SQL &amp; Explorer</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="scale">
+              <span class="mono wb-badge">3M</span><span data-i18n="db.tScale">3M-Row Virtual Grid</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="import">
+              <span class="mono wb-badge">CSV</span><span data-i18n="db.tImport">Large Import &amp; XLSX</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="schema">
-              <span class="mono wb-badge">ERD</span>
-              <span data-i18n="db.t2">Visual Schema Designer</span>
+              <span class="mono wb-badge">ERD</span><span data-i18n="db.t2">Visual Schema ERD</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="data">
+              <span class="mono wb-badge">SEED</span><span data-i18n="db.t4">Seeder &amp; Masking</span>
             </button>
             <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="ops">
-              <span class="mono wb-badge">OPS</span>
-              <span data-i18n="db.t3">PostgreSQL &amp; backup</span>
+              <span class="mono wb-badge">PG</span><span data-i18n="db.t3">PostgreSQL &amp; Backup</span>
             </button>
-            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="data"><span class="mono wb-badge">DB</span><span data-i18n="db.t4">Smart Seeder &amp; Data Masking</span></button>
           </div>
 
           <div class="workbench-stage spotlight-card" id="db-studio-stage" role="tabpanel">
@@ -598,24 +694,77 @@
       </div>
     </section>
 
-    <!-- ==================== 6. NATIVE GO ENGINE ==================== -->
-    <section class="section section--tinted" id="performance" data-mood="amber" aria-labelledby="engine-title">
+    <!-- ==================== 08. BROWSER TOOLBAR, LAYOUT DOCTOR & EDGE-CASE TESTING ==================== -->
+    <section class="section section--tinted" id="browser-studio" data-mood="browser" aria-labelledby="browser-title">
+      <div class="wrap">
+        <div class="section-header reveal-block">
+          <span class="eyebrow" data-i18n="browser.eyebrow">BROWSER TOOLBAR &amp; LAYOUT DOCTOR</span>
+          <h2 id="browser-title" class="section-title" data-i18n-html="browser.title">Inspect live layouts, fix overflow &amp; <span class="amber-gradient-text">test every edge case.</span></h2>
+          <p class="section-lead" data-i18n="browser.lead">Audit 34 viewport widths across themes and locales, preview CSS fixes in an isolated split browser before touching disk, simulate HTTP 500 or Slow 3G, and test on phones over LAN QR.</p>
+        </div>
+
+        <div class="workbench-wrap reveal-block" style="margin-top:0">
+          <div class="sliding-tabs" role="tablist" aria-label="Browser Engineering capabilities" id="browser-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-browser-tab="doctor">
+              <span class="mono wb-badge">CSS</span><span data-i18n="browser.t1">Layout Doctor &amp; CSS Fix</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-browser-tab="scenarios">
+              <span class="mono wb-badge">500</span><span data-i18n="browser.t2">Edge Scenarios &amp; Replay</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-browser-tab="review">
+              <span class="mono wb-badge">QR</span><span data-i18n="browser.t3">Branch Diff &amp; LAN QR</span>
+            </button>
+          </div>
+          <div class="workbench-stage spotlight-card" id="browser-stage" role="tabpanel">
+            <!-- Populated interactively by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 09. AI AGENTS & 95-TOOL SCOPED MCP BRIDGE ==================== -->
+    <section class="section" id="agents-mcp" data-mood="agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <div class="section-header reveal-block">
+          <span class="eyebrow" data-i18n="agents.eyebrow">AI AGENTS &amp; 95-TOOL MCP BRIDGE</span>
+          <h2 id="agents-title" class="section-title" data-i18n-html="agents.title">Give coding agents full context—<span class="amber-gradient-text">never blind control.</span></h2>
+          <p class="section-lead" data-i18n="agents.lead">Pair Claude Code, Codex CLI, Cursor, Antigravity, or ChatGPT with 95 structured MCP tools protected by project scoping, two-step previews, and 2-minute expiring human approvals.</p>
+
+          <div class="mcp-client-strip">
+            <span class="spec-chip mono">Claude Code</span>
+            <span class="spec-chip mono">Codex CLI</span>
+            <span class="spec-chip mono">Cursor</span>
+            <span class="spec-chip mono">Antigravity</span>
+            <span class="spec-chip mono">ChatGPT mcp-http</span>
+            <span class="spec-chip mono">Ollama · OpenCode</span>
+          </div>
+        </div>
+
+        <div class="workbench-stage spotlight-card reveal-block" id="agents-stage">
+          <!-- Populated interactively by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. GO SUPERVISOR, WORKSPACES, DOCTOR, SNAPSHOTS & TRAY ==================== -->
+    <section class="section section--tinted" id="platform-engine" data-mood="amber" aria-labelledby="engine-title">
       <div class="wrap">
         <div class="split-grid reveal-block">
           <div class="split-copy">
-            <span class="eyebrow" data-i18n="engine.eyebrow">NATIVE GO SUPERVISOR</span>
-            <h2 id="engine-title" class="section-title" data-i18n="engine.title">Start a project with the services it needs.</h2>
-            <p class="section-lead" data-i18n="engine.lead">The Go supervisor manages native processes. Group your sites in Workspaces, set the runtime for each project and let Smart Start launch the selected services.</p>
+            <span class="eyebrow" data-i18n="engine.eyebrow">NATIVE GO SUPERVISOR &amp; QUICK TRAY</span>
+            <h2 id="engine-title" class="section-title" data-i18n-html="engine.title">Orchestrate workspaces, isolated instances &amp; <span class="amber-gradient-text">menu bar control.</span></h2>
+            <p class="section-lead" data-i18n="engine.lead">The Go supervisor launches dependency-ordered Workspaces, isolated database instances, Environment Doctor diagnostics, AES-256-GCM Snapshots v2, and a native menu bar tray.</p>
 
             <div class="engine-rows">
               <div><strong>Smart Start</strong><span data-i18n="engine.m1">Choose a runtime and startup profile per project.</span></div>
               <div><strong>Doctor</strong><span data-i18n="engine.m2">Check occupied ports and missing dependencies.</span></div>
-              <div><strong>Snapshot</strong><span data-i18n="engine.m3">Save a local snapshot before a configuration change.</span></div>
+              <div><strong>Snapshot v2</strong><span data-i18n="engine.m3">Save an encrypted snapshot before any risky change.</span></div>
             </div>
             <div class="engine-pills">
-              <span class="spec-chip" data-i18n="engine.p1">Runtime versions</span>
-              <span class="spec-chip" data-i18n="engine.p2">Local processes</span>
-              <span class="spec-chip" data-i18n="engine.p3">SQLite profile</span>
+              <span class="spec-chip" data-i18n="engine.p1">Isolated Instances</span>
+              <span class="spec-chip" data-i18n="engine.p2">Smart Start DAG</span>
+              <span class="spec-chip" data-i18n="engine.p3">Snapshots v2</span>
             </div>
           </div>
 
@@ -626,20 +775,37 @@
             </div>
           </div>
         </div>
+
+        <div class="workbench-wrap reveal-block">
+          <div class="sliding-tabs" role="tablist" aria-label="Platform Engine capabilities" id="platform-tabs">
+            <div class="sliding-pill" aria-hidden="true"></div>
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-platform-tab="workspaces">
+              <span class="mono wb-badge">DAG</span><span data-i18n="engine.t1">Workspaces &amp; Instances</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-platform-tab="doctor">
+              <span class="mono wb-badge">DOC</span><span data-i18n="engine.t2">Doctor, Lock &amp; Snapshots</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-platform-tab="tray">
+              <span class="mono wb-badge">TRAY</span><span data-i18n="engine.t3">Menu Bar Tray</span>
+            </button>
+          </div>
+          <div class="workbench-stage spotlight-card" id="platform-stage" role="tabpanel">
+            <!-- Populated interactively by app.js -->
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 7. INTERACTIVE PROJECT MAP ==================== -->
+    <!-- ==================== 11. INTERACTIVE PROJECT MAP ==================== -->
     <section class="section" id="project-map" data-mood="amber" aria-labelledby="map-title">
       <div class="wrap">
         <div class="section-header reveal-block">
           <span class="eyebrow" data-i18n="map.eyebrow">DASHBOARD → PROJECT MAP</span>
           <h2 id="map-title" class="section-title" data-i18n="map.title">See every site, port, and service wired together live.</h2>
-          <p class="section-lead" data-i18n="map.lead">Select a node in this sample Project Map to inspect the ports, connections and status of a local stack.</p>
+          <p class="section-lead" data-i18n="map.lead">Select a node in this live Project Map to inspect the ports, connections, and status of a local stack.</p>
         </div>
 
         <div class="topology-layout reveal-block">
-          <!-- Interactive Topology Canvas -->
           <div class="topology-stage spotlight-card" id="topology-stage">
             <svg class="topology-svg" id="topology-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Asterisk Project Map">
               <defs>
@@ -654,45 +820,43 @@
               <g class="topo-pulses" id="topo-pulses" filter="url(#glowSoft)"></g>
             </svg>
 
-            <!-- Interactive HTML Nodes positioned cleanly in 3 balanced columns -->
             <button type="button" class="topo-node topo-node--site topo-node--mid is-selected" data-node="site" style="left: 4%;">
               <span class="node-badge node-badge--blue">HTTPS</span>
               <strong>commerce.test</strong>
-              <span class="mono node-meta">Laravel 12 - TLS 1.3</span>
+              <span class="mono node-meta">Laravel 12 · TLS 1.3</span>
             </button>
 
             <button type="button" class="topo-node topo-node--hub topo-node--mid" data-node="nginx" style="left: 38%;">
               <span class="node-badge node-badge--teal">WEB</span>
               <strong>Nginx 1.27</strong>
-              <span class="mono node-meta">:443 - :80</span>
+              <span class="mono node-meta">:443 · :80</span>
             </button>
 
             <button type="button" class="topo-node" data-node="php" style="right: 4%; top: 9%;">
               <span class="node-badge node-badge--amber">FPM</span>
               <strong>PHP 8.4</strong>
-              <span class="mono node-meta">:9084 - 42 MB</span>
+              <span class="mono node-meta">:9084 · 42 MB</span>
             </button>
 
             <button type="button" class="topo-node" data-node="postgres" style="right: 4%; top: 32%;">
               <span class="node-badge node-badge--blue">DB</span>
               <strong>PostgreSQL 17</strong>
-              <span class="mono node-meta">:5432 - pgvector</span>
+              <span class="mono node-meta">:5432 · pgvector</span>
             </button>
 
             <button type="button" class="topo-node" data-node="redis" style="right: 4%; top: 55%;">
               <span class="node-badge node-badge--amber">CACHE</span>
               <strong>Redis 7.4</strong>
-              <span class="mono node-meta">:6379 - 11 MB</span>
+              <span class="mono node-meta">:6379 · 11 MB</span>
             </button>
 
             <button type="button" class="topo-node" data-node="mailpit" style="right: 4%; top: 78%;">
               <span class="node-badge node-badge--teal">MAIL</span>
               <strong>Mailpit</strong>
-              <span class="mono node-meta">:1025 - :8025</span>
+              <span class="mono node-meta">:1025 · :8025</span>
             </button>
           </div>
 
-          <!-- Node Inspector & Visual Card -->
           <div class="topology-inspector">
             <div class="inspector-card spotlight-card" id="node-inspector">
               <!-- Populated dynamically by app.js -->
@@ -708,42 +872,14 @@
       </div>
     </section>
 
-    <!-- ==================== 8. UNIFIED WORKSPACE MODULES ==================== -->
-    <section class="section section--tinted" id="features" data-mood="amber" aria-labelledby="features-title">
-      <div class="wrap">
-        <div class="section-header reveal-block">
-          <span class="eyebrow" data-i18n="features.eyebrow">WORKSPACE</span>
-          <h2 id="features-title" class="section-title" data-i18n="features.title">Everything else you switch windows for, unified in one place.</h2>
-          <p class="section-lead" data-i18n="features.lead">Inspect layouts in the browser, follow logs, check Mailpit and review agent requests from the same workspace.</p>
-        </div>
-
-        <!-- Sliding Pill Tab Navigation -->
-        <div class="feature-tabs-wrap reveal-block">
-          <div class="feature-tabs" role="tablist" aria-label="Asterisk feature categories" id="feature-tablist">
-            <div class="feature-tab-indicator" id="feature-tab-indicator" aria-hidden="true"></div>
-            <button type="button" role="tab" class="feature-tab is-active" aria-selected="true" data-feature-tab="sites" data-i18n="tabs.sites">Sites &amp; HTTPS</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="browser" data-i18n="tabs.browser">Browser tools</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="devtools" data-i18n="tabs.devtools">Logs &amp; Mailpit</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="ai" data-i18n="tabs.ai">Agents &amp; MCP</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="deploy" data-i18n="tabs.deploy">SSH &amp; Sharing</button>
-          </div>
-        </div>
-
-        <!-- Feature Showcase Stage -->
-        <div class="feature-stage spotlight-card reveal-block" id="feature-stage" role="tabpanel">
-          <!-- Rendered dynamically by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 9. ECOSYSTEM WALL ==================== -->
-    <section class="section" id="ecosystem" data-mood="amber" aria-labelledby="eco-title">
+    <!-- ==================== 12. ECOSYSTEM WALL ==================== -->
+    <section class="section section--tinted" id="ecosystem" data-mood="amber" aria-labelledby="eco-title">
       <div class="wrap">
         <div class="section-header section-header--split reveal-block">
           <div>
             <span class="eyebrow" data-i18n="eco.eyebrow">PORTABLE RUNTIMES &amp; TOOLS</span>
             <h2 id="eco-title" class="section-title" data-i18n="eco.title">Runtimes, services and tools for your projects.</h2>
-            <p class="section-lead" data-i18n="eco.note">Available versions depend on your platform. Some services require a separate installation.</p>
+            <p class="section-lead" data-i18n="eco.note">Available versions depend on your platform. Every package is checksum-verified before extraction.</p>
           </div>
           <div class="eco-filters" role="group" aria-label="Filter ecosystem categories" id="eco-filters">
             <button type="button" class="filter-pill is-active" data-eco-cat="all" data-i18n="eco.all">All</button>
@@ -757,19 +893,19 @@
         </div>
 
         <div class="eco-grid reveal-block" id="eco-grid">
-          <!-- Rendered with authentic Precision Linear Duo SVG icons by app.js -->
+          <!-- Rendered by app.js -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== 10. THEME STUDIO SHOWCASE ==================== -->
-    <section class="section section--tinted" id="themes" data-mood="amber" aria-labelledby="themes-title">
+    <!-- ==================== 13. THEME STUDIO SHOWCASE ==================== -->
+    <section class="section" id="themes" data-mood="amber" aria-labelledby="themes-title">
       <div class="wrap">
         <div class="split-grid split-grid--reverse reveal-block">
           <div class="split-copy">
             <span class="eyebrow" data-i18n="themes.eyebrow">BUILT-IN THEME STUDIO</span>
             <h2 id="themes-title" class="section-title" data-i18n="themes.title">Crafted in Amber Glass — or make it yours.</h2>
-            <p class="section-lead" data-i18n="themes.lead">Asterisk ships with Amber Glass (Light &amp; Dark) by default alongside Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, and Sakuga presets — plus compact density, RTL, and reduced-motion support.</p>
+            <p class="section-lead" data-i18n="themes.lead">Asterisk ships with Amber Glass (Light &amp; Dark) by default alongside Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, and Sakuga presets — plus 27 locales, compact density, RTL, and reduced-motion support.</p>
 
             <div class="theme-picker" id="studio-theme-picker" role="group" aria-label="Preview Asterisk themes">
               <button type="button" class="swatch-btn is-active" data-preview-theme="amber">
@@ -790,7 +926,6 @@
               </button>
             </div>
 
-            <!-- Live Mini Theme Preview Card -->
             <div class="studio-preview" id="studio-preview" data-studio="amber">
               <div class="studio-preview-top">
                 <span class="studio-badge mono">Theme Studio</span>
@@ -799,14 +934,14 @@
               <div class="studio-preview-row">
                 <div>
                   <strong>api.asterisk.test</strong>
-                  <span class="mono studio-sub">PHP 8.4 - PostgreSQL 17 - :443</span>
+                  <span class="mono studio-sub">PHP 8.4 · PostgreSQL 17 · :443</span>
                 </div>
                 <span class="studio-pill">Running</span>
               </div>
               <div class="studio-preview-row">
                 <div>
                   <strong>queue:work --tries=3</strong>
-                  <span class="mono studio-sub">Supervisor Worker - 24 MB</span>
+                  <span class="mono studio-sub">Supervisor Worker · 24 MB</span>
                 </div>
                 <button class="studio-pill studio-pill--accent" type="button" data-screenshot="theme-Default-Dark" data-i18n="themes.open">View preset ↗</button>
               </div>
@@ -823,15 +958,15 @@
       </div>
     </section>
 
-    <!-- ==================== 11. DOWNLOAD & CTA ==================== -->
-    <section class="section section--download" id="download" data-mood="amber" aria-labelledby="download-title">
+    <!-- ==================== 14. DOWNLOAD · ASTERISK 0.76 "APEL ROYAL" ==================== -->
+    <section class="section section--download" id="download" data-mood="royal" aria-labelledby="download-title">
       <div class="wrap">
         <div class="download-banner spotlight-card reveal-block">
           <div class="download-head">
             <div class="glass-mark" id="release-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></div>
-            <span class="eyebrow" data-i18n="dl.eyebrow">v0.5.0</span>
+            <span class="eyebrow" data-i18n="dl.eyebrow">Asterisk 0.76 "APEL ROYAL"</span>
             <h2 id="download-title" class="section-title" data-i18n="dl.title">Asterisk Desktop for your platform.</h2>
-            <p class="section-lead" data-i18n="dl.lead">Choose an installer for your computer. This preview uses manual updates.</p>
+            <p class="section-lead" data-i18n="dl.lead">Choose an installer for macOS, Windows, or Linux and launch your complete local and remote engineering workspace.</p>
           </div>
 
           <div class="os-grid" id="os-grid">
@@ -864,7 +999,7 @@
           </div>
           <div class="release-guidance">
             <p data-i18n="dl.safety">Back up existing projects and databases before upgrading. macOS builds are ad hoc signed and not notarized. The Windows installer is unsigned.</p>
-            <a data-release-notes href="https://github.com/rullyarifiandi/asterisk-desktop/releases" data-i18n="dl.checksums">Release notes and SHA-256 checksums</a>
+            <a data-release-notes href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.76.0" data-i18n="dl.checksums">Release notes and SHA-256 checksums</a>
           </div>
         </div>
       </div>
@@ -878,13 +1013,14 @@
         <a class="brand" href="#top">
           <img class="brand-dock" src="./assets/dock.svg" alt="" width="28" height="28">
           <span class="brand-name">Asterisk</span>
+          <span class="mono muted" style="font-size:0.74rem">0.76 "APEL ROYAL"</span>
         </a>
-        <p class="footer-note" data-i18n="footer.note">Local development environment manager crafted by Rully Arifiandi.</p>
+        <p class="footer-note" data-i18n="footer.note">Local &amp; remote development workspace crafted by Rully Arifiandi.</p>
       </div>
 
       <div class="footer-links">
         <a href="https://github.com/rullyarifiandi/asterisk-desktop" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#download" data-i18n="footer.releases">Release notes</a>
+        <a href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.76.0" data-i18n="footer.releases">Release notes</a>
         <a href="https://github.com/rullyarifiandi/asterisk-runtimes/blob/main/LICENSE-AUDIT.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.audit">License Audit</a>
         <button type="button" class="footer-link-btn" id="open-licenses-btn" data-i18n="footer.licenses">Licenses &amp; Attribution</button>
         <button type="button" class="footer-link-btn" id="footer-cmd-btn">⌘K Command Palette</button>
@@ -892,7 +1028,7 @@
     </div>
 
     <div class="wrap footer-legal">
-      <p data-i18n-html="footer.legal">Third-party runtimes, databases, and tools are distributed under their respective upstream open-source licenses (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). This product includes PHP software, freely available from <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. All trademarks belong to their respective owners.</p>
+      <p data-i18n-html="footer.legal">Third-party runtimes, databases, and tools are distributed under their respective upstream open-source licenses (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). This product includes PHP software, freely available from <a href="https://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. All trademarks belong to their respective owners.</p>
     </div>
   </footer>
 
@@ -914,7 +1050,7 @@
 
         <div class="license-callout">
           <strong data-i18n="lic.phpHeading">PHP License Acknowledgement</strong>
-          <p>This product includes PHP software, freely available from <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">http://www.php.net/software/</a>.</p>
+          <p>This product includes PHP software, freely available from <a href="https://www.php.net/software/" target="_blank" rel="noopener noreferrer">http://www.php.net/software/</a>.</p>
         </div>
 
         <div class="license-groups">
@@ -955,6 +1091,7 @@
       </div>
 
       <div class="license-footer">
+        <a class="btn btn-glass btn-sm" href="./assets/icons/runtime-logos.txt" target="_blank" rel="noopener noreferrer" data-i18n="lic.btnLogos">Logo credits ↗</a>
         <a class="btn btn-glass btn-sm" href="https://github.com/rullyarifiandi/asterisk-runtimes/blob/main/LICENSE-AUDIT.md" target="_blank" rel="noopener noreferrer" data-i18n="lic.btnAudit">Read Full License Audit →</a>
         <a class="btn btn-glass btn-sm" href="https://github.com/rullyarifiandi/asterisk-runtimes/blob/main/license-inventory.csv" target="_blank" rel="noopener noreferrer" data-i18n="lic.btnCsv">Archive Inventory CSV →</a>
       </div>
@@ -971,8 +1108,8 @@
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></div>
       <div class="cmd-footer">
-        <span id="cmd-title" class="mono">Asterisk Command Palette</span>
-        <span class="mono">↑↓ Navigate - ↵ Run</span>
+        <span id="cmd-title" class="mono">Asterisk 0.76 "APEL ROYAL" · Command Palette</span>
+        <span class="mono">↑↓ Navigate · ↵ Run</span>
       </div>
     </div>
   </dialog>
@@ -987,6 +1124,6 @@
     <div class="pan"><button aria-pressed="false"><img alt=""></button></div>
   </dialog>
 
-  <script type="module" src="./app.js?v=050"></script>
+  <script type="module" src="./app.js?v=076"></script>
 </body>
 </html>

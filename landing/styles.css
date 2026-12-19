@@ -1700,6 +1700,10 @@ a {
   flex-shrink: 0;
 }
 
+[data-theme="amber-light"] .eco-icon {
+  color: color-mix(in srgb, var(--tile-tone, var(--accent)) 58%, var(--foreground));
+}
+
 .eco-name {
   font-size: 0.85rem;
   font-weight: 700;

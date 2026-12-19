@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none">
-  <path d="M3.25 8C3.25 5.5 5.25 3.75 8.5 3.75C11.75 3.75 13.5 5.25 14 7.75C14.75 8 15.5 8.75 15.5 10C15.5 11.25 14.75 12 13.75 12C13.25 12 12.75 11.5 12.75 11V14.25H10.5V11.75H7.25V14.25H5V10.75C3.75 10.5 3.25 9.5 3.25 8Z" fill="currentColor" opacity="0.18"/>
-  <path d="M5 10.75C3.75 10.5 3 9.5 3 8C3 5.5 5.25 3.75 8.5 3.75C11.5 3.75 13.5 5.25 14 7.75C14.85 8 15.5 8.75 15.5 10C15.5 11.25 14.75 12 13.75 12C13 12 12.5 11.25 12.5 10.25V14.25H10.25V12H7.25V14.25H5V10.75Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M6.5 6.5C5.25 6.75 4.75 7.75 5 9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-  <circle cx="11.25" cy="7.25" r="0.9" fill="currentColor"/>
+  <path d="M1.5 9a7.5 5 0 1 0 15 0a7.5 5 0 1 0 -15 0Z" fill="currentColor" opacity="0.18" stroke="none"/>
+  <path d="M1.5 9a7.5 5 0 1 0 15 0a7.5 5 0 1 0 -15 0Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.75 7.25h1.5c1.25 0 1.75.75 1.5 1.75s-1 1.75-1.75 1.75h-.5l-.25 1h-1zm.75 1-.25 1.5h.5q.75 0 1-.75t-.75-.75ZM8.75 6H10L9.75 7.25H10.25Q11.25 7.25 11 9L10.5 10.75H9.5L10 9Q10.25 8.25 9.5 8.25H9.25L8.75 10.75H7.75ZM11.5 7.25h1.5c1.25 0 1.75.75 1.5 1.75s-1 1.75-1.75 1.75h-.5l-.25 1h-1zm.75 1-.25 1.5h.5q.75 0 1-.75t-.75-.75Z" fill="currentColor" fill-rule="evenodd"/>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none">
-  <path d="M9 2.25L15 5.5V12.5L9 15.75L3 12.5V5.5L9 2.25Z" fill="currentColor" opacity="0.18"/>
-  <path d="M9 2.25L15 5.5V12.5L9 15.75L3 12.5V5.5L9 2.25Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M11.5 7.25C11.25 6.5 10.25 6 9 6C7.5 6 6.5 6.65 6.5 7.5C6.5 8.5 7.75 8.75 9 9C10.25 9.25 11.5 9.5 11.5 10.5C11.5 11.35 10.5 12 9 12C7.75 12 6.75 11.5 6.5 10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M9 1.75 15.5 5.5V12.5L9 16.25 2.5 12.5V5.5Z" fill="currentColor" opacity="0.18" stroke="none"/>
+  <path d="M7.5 15.25 9 16.25 15.5 12.5V5.5L9 1.75 2.5 5.5V12.5L4 13.25Q6.5 14.5 6.5 11.75V6.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.75 7.75C12.5 5.75 8.75 6 8.75 7.75S12.75 8.5 12.75 10.5C12.75 12.25 9.25 12.5 8.75 10.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
