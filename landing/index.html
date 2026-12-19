@@ -3,26 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asterisk Desktop — All-in-One Local Dev Environment, Zero Docker Bloat</title>
-  <meta name="description" content="Asterisk Desktop unifies local .test HTTPS sites, portable PHP/Node/Bun/Python/Go runtimes, PostgreSQL/MySQL/Redis, Mailpit, live logs, and native MCP AI bridge in one fast native app.">
+  <title>Asterisk Desktop 0.5 | Laravel, API Studio &amp; DB Studio</title>
+  <meta name="description" content="Draw Laravel relationships, explore SQL diagrams and run API collections. Download Asterisk Desktop 0.5 for macOS, Windows or Linux.">
   <meta name="theme-color" content="#151412">
-
-  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Asterisk Desktop v0.3.25 — Zero-Bloat Local Development Stack">
-  <meta property="og:description" content="Sites, 56+ portable runtimes & services, .test HTTPS, Databases, Mailpit, Logs, and MCP Bridge powered by a lightweight Go supervisor.">
+  <meta property="og:title" content="Asterisk Desktop 0.5 | From Laravel models to database diagrams">
+  <meta property="og:description" content="Connect Eloquent models, trace routes, run API collections and explore your database on an interactive canvas.">
   <meta property="og:image" content="./images/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Asterisk Desktop v0.3.25">
-  <meta name="twitter:description" content="All-in-one local development environment manager with zero Docker/VM bloat.">
   <meta name="twitter:image" content="./images/og-preview.jpg">
-
   <link rel="icon" type="image/svg+xml" href="./assets/dock.svg">
-
-  <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" href="./assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="./images/start.webp">
 
   <!-- Early Theme & Browser Language Boot (Zero FOUC) -->
   <script>
@@ -46,32 +40,52 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=050">
+  <link rel="stylesheet" href="./preview.css?v=050">
+  <link rel="stylesheet" href="./release.css?v=050">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
-  <!-- Ambient Atmospheric Layer -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-glow ambient-glow--top"></div>
-    <div class="ambient-glow ambient-glow--bottom"></div>
+  <!-- Ambient Atmospheric Layer (Shifts temperature smoothly on scroll) -->
+  <div class="ambient-canvas" id="ambient-canvas" data-mood="amber" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top" id="ambient-glow-top"></div>
+    <div class="ambient-glow ambient-glow--bottom" id="ambient-glow-bottom"></div>
   </div>
+
+  <!-- Floating Chapter Rail (Desktop subtle scroll spy) -->
+  <aside class="scroll-rail" aria-label="Section progress navigation">
+    <a href="#top" class="rail-dot is-active" data-rail="top" aria-label="Hero"><span>Hero</span></a>
+    <a href="#whats-new" class="rail-dot" data-rail="whats-new" aria-label="Asterisk 0.5"><span>v0.5</span></a>
+    <a href="#laravel" class="rail-dot" data-rail="laravel" aria-label="Laravel"><span>Laravel</span></a>
+    <a href="#api-studio" class="rail-dot" data-rail="api-studio" aria-label="API Studio"><span>API</span></a>
+    <a href="#database-studio" class="rail-dot" data-rail="database-studio" aria-label="Database"><span>Database</span></a>
+    <a href="#performance" class="rail-dot" data-rail="performance" aria-label="Engine"><span>Engine</span></a>
+    <a href="#project-map" class="rail-dot" data-rail="project-map" aria-label="Project Map"><span>Map</span></a>
+    <a href="#features" class="rail-dot" data-rail="features" aria-label="Modules"><span>Modules</span></a>
+    <a href="#ecosystem" class="rail-dot" data-rail="ecosystem" aria-label="Ecosystem"><span>Tools</span></a>
+    <a href="#themes" class="rail-dot" data-rail="themes" aria-label="Themes"><span>Themes</span></a>
+    <a href="#download" class="rail-dot" data-rail="download" aria-label="Download"><span>Get</span></a>
+  </aside>
 
   <!-- Sticky Amber Glass Navigation -->
   <header class="site-header" id="top">
+    <div class="scroll-progress-rail" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Asterisk Desktop Home">
         <img class="brand-dock" src="./assets/dock.svg" alt="" width="32" height="32">
+        <span class="glass-mark" id="brand-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></span>
         <span class="brand-name">Asterisk</span>
-        <span class="brand-ver">v0.3.25</span>
+        <span class="brand-ver" data-i18n="hero.preview">v0.5.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#performance" data-i18n="nav.engine">Engine</a>
-        <a href="#project-map" data-i18n="nav.map">Project Map</a>
-        <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
-        <a href="#themes" data-i18n="nav.themes">Themes</a>
+        <a href="#laravel" data-nav-section="laravel" data-i18n="nav.laravel">Laravel</a>
+        <a href="#api-studio" data-nav-section="api-studio" data-i18n="nav.api">API Studio</a>
+        <a href="#database-studio" data-nav-section="database-studio" data-i18n="nav.database">Database</a>
+        <a href="#performance" data-nav-section="performance" data-i18n="nav.engine">Engine</a>
+        <a href="#ecosystem" data-nav-section="ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
+        <a href="#themes" data-nav-section="themes" data-i18n="nav.themes">Themes</a>
       </nav>
 
       <div class="header-actions">
@@ -102,65 +116,94 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <div class="wrap mobile-drawer-inner">
+        <a href="#whats-new" data-i18n="news.title">What’s new in 0.5</a>
+        <a href="#laravel" data-i18n="nav.laravel">Laravel</a>
+        <a href="#api-studio" data-i18n="nav.api">API Studio</a>
+        <a href="#database-studio" data-i18n="nav.database">Database</a>
         <a href="#performance" data-i18n="nav.engine">Engine</a>
         <a href="#project-map" data-i18n="nav.map">Project Map</a>
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
         <a href="#themes" data-i18n="nav.themes">Themes</a>
-        <a class="btn btn-primary" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaPrimary">Download v0.3.25</a>
+        <a class="btn btn-primary" href="#download" data-i18n="nav.download">Download</a>
       </div>
     </div>
   </header>
 
+
   <main id="main-content">
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="./images/hero-ambient.jpg" alt="" class="hero-ambient-img" loading="eager" decoding="async">
+    <noscript><p class="wrap"><a href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.5.0">Asterisk Desktop 0.5.0 Preview · Downloads, release notes and SHA-256</a></p></noscript>
+    <!-- ==================== 1. ASTERISK DESKTOP ==================== -->
+    <section class="hero" data-mood="amber" aria-labelledby="hero-title">
+      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true">
+        <img src="./images/hero-backdrop.webp" alt="" class="hero-ambient-img" loading="eager" decoding="async">
+        <video id="hero-video" class="hero-video" loop muted playsinline preload="none" data-src="./media/hero-loop.mp4"></video>
         <div class="hero-backdrop-vignette"></div>
+      </div>
+
+      <div class="hero-motion-controls">
+        <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-pressed="false" aria-label="Pause motion">
+        <span class="video-toggle-dot"></span>
+        <span class="mono" id="hero-video-toggle-label" data-i18n="hero.pauseVideo">Pause motion</span>
+        </button>
       </div>
 
       <div class="wrap hero-content">
         <div class="hero-header" data-enter>
-          <a class="release-pill enter-item" style="--stagger:0" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer">
+          <div class="glass-mark" id="hero-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></div>
+          <a class="release-pill" href="#whats-new">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero.badge">Asterisk Desktop v0.3.25 — macOS, Windows &amp; Linux</span>
+            <span data-i18n="hero.badge">What’s new in 0.5</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
 
-          <h1 id="hero-title" class="hero-title enter-item" style="--stagger:1" data-i18n-html="hero.title">
-            Your entire local stack.<br><span class="amber-gradient-text">Zero Docker bloat.</span>
-          </h1>
+          <h1 id="hero-title" class="hero-title" data-i18n-html="hero.title">Your entire local stack.<br><span class="amber-gradient-text">No Docker required.</span></h1>
 
-          <p class="hero-subtitle enter-item" style="--stagger:2" data-i18n="hero.subtitle">
-            One fast native workspace for local .test HTTPS sites, portable PHP, Node, Bun, Python &amp; Go runtimes, PostgreSQL, Redis, Mailpit, live logs, and an integrated MCP AI bridge.
-          </p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Run local HTTPS sites, debug Laravel, test APIs and explore your databases in one desktop workspace.</p>
 
-          <div class="hero-ctas enter-item" style="--stagger:3">
-            <a class="btn btn-primary btn-lg" id="hero-download-btn" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span id="hero-download-label" data-i18n="hero.ctaPrimary">Download v0.3.25</span>
-            </a>
-            <a class="btn btn-glass btn-lg" href="https://github.com/rullyarifiandi/asterisk-desktop" target="_blank" rel="noopener noreferrer">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-              <span data-i18n="hero.ctaSecondary">View on GitHub</span>
-            </a>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary btn-lg" id="start-demo" aria-controls="demo-app">
+              <span data-i18n="hero.ctaPrimary">Try the demo</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" data-film>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg>
+              <span data-i18n="hero.ctaExplore">Watch film</span><small class="mono">0:36</small>
+            </button>
           </div>
 
-          <ul class="hero-facts enter-item" style="--stagger:4" aria-label="Key specifications">
-            <li><strong class="mono">56+</strong> <span data-i18n="hero.fact1">Runtimes &amp; Services</span></li>
+          <ul class="hero-facts" aria-label="Key specifications">
+            <li><strong class="mono">Projects</strong> <span data-i18n="hero.fact1">Smart Start</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">15</strong> <span data-i18n="hero.fact2">Integrated Modules</span></li>
+            <li><strong class="mono">Laravel</strong> <span data-i18n="hero.factLaravel">Octane &amp; Reverb</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">Go</strong> <span data-i18n="hero.fact3">Native Supervisor</span></li>
+            <li><strong class="mono">API + DB</strong> <span data-i18n="hero.factApiDb">SQL &amp; OTLP</span></li>
             <li class="fact-sep" aria-hidden="true"></li>
-            <li><strong class="mono">0 VM</strong> <span data-i18n="hero.fact4">No Account Required</span></li>
+            <li><strong class="mono">Agents</strong> <span data-i18n="hero.fact3">MCP</span></li>
           </ul>
         </div>
 
-        <!-- LIVE INTERACTIVE ASTERISK DESKTOP APP FRAME -->
-        <div class="app-frame-shell enter-item" style="--stagger:5">
+        <!-- ASTERISK DESKTOP CAPTURES AND INTERACTIVE DEMO -->
+        <div class="app-frame-shell" id="app-frame-shell">
           <div class="app-frame" id="live-app-frame" role="region" aria-label="Interactive Asterisk Desktop preview">
+            <div class="capture" id="capture">
+              <div class="app-titlebar">
+                <div class="traffic-lights" aria-hidden="true"><span class="tl tl-red"></span><span class="tl tl-yellow"></span><span class="tl tl-green"></span></div>
+                <div class="capture-tabs">
+                  <button type="button" data-capture="start" aria-pressed="true">Dashboard</button>
+                  <button type="button" data-capture="json" aria-pressed="false">API Studio</button>
+                  <button type="button" data-capture="schema" aria-pressed="false">DB Studio</button>
+                  <button type="button" data-capture="agents" aria-pressed="false">Agents</button>
+                </div>
+                <button type="button" class="expand-photo" data-enlarge aria-label="Enlarge screenshot">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+                </button>
+              </div>
+              <button type="button" class="capture-window" data-enlarge>
+                <img id="app-capture" alt="Asterisk Desktop — Dashboard · commerce.test" width="1632" height="1027" src="./images/start.webp" fetchpriority="high">
+              </button>
+            </div>
+            <div id="demo-app" hidden>
             <!-- Window Titlebar -->
             <div class="app-titlebar">
               <div class="traffic-lights" aria-hidden="true">
@@ -170,7 +213,7 @@
               </div>
               <div class="app-titlebar-center">
                 <img src="./assets/mark.svg" alt="" width="14" height="14" class="titlebar-mark">
-                <span>Asterisk Desktop</span>
+                <span data-i18n="hero.interactive">Interactive demo</span>
                 <span class="titlebar-sep">/</span>
                 <span class="mono" id="app-breadcrumb">Dashboard</span>
               </div>
@@ -179,7 +222,7 @@
                   <span class="status-dot"></span>
                   <span id="app-running-count" class="mono">5 running</span>
                 </span>
-                <span class="ram-pill mono" id="app-total-ram">184 MB</span>
+                <button class="preview-back" id="show-capture" data-i18n="hero.back">Back to app screens</button>
               </div>
             </div>
 
@@ -203,6 +246,16 @@
                     <span>Services</span>
                     <span class="app-nav-chip mono" id="sidebar-svc-chip">5</span>
                   </button>
+                  <button type="button" class="app-nav-item" data-app-view="api">
+                    <span class="app-nav-icon" data-svg-icon="braces"></span>
+                    <span>API Studio</span>
+                    <span class="app-nav-chip app-nav-chip--new mono">NEW</span>
+                  </button>
+                  <button type="button" class="app-nav-item" data-app-view="database">
+                    <span class="app-nav-icon" data-svg-icon="database"></span>
+                    <span>Database</span>
+                    <span class="app-nav-chip mono">PG17</span>
+                  </button>
                   <button type="button" class="app-nav-item" data-app-view="mailpit">
                     <span class="app-nav-icon" data-svg-icon="mail"></span>
                     <span>Mailpit</span>
@@ -217,7 +270,7 @@
                 <div class="app-sidebar-footer">
                   <div class="app-sidebar-hint">
                     <span class="pulse-dot pulse-dot--sm"></span>
-                    <span data-i18n="app.tryToggle">Click rows to toggle</span>
+                    <span data-i18n="app.tryToggle">Click tabs &amp; controls</span>
                   </div>
                 </div>
               </aside>
@@ -226,177 +279,416 @@
               <div class="app-pane" id="app-pane">
                 <!-- Populated & updated interactively by app.js -->
               </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. ZERO-BLOAT ENGINE ==================== -->
-    <section class="section" id="performance" aria-labelledby="engine-title">
+    <!-- ==================== 2. SCROLL-LINKED PARALLAX CAPABILITY RIBBON ==================== -->
+    <div class="scroll-ribbon" aria-hidden="true">
+      <div class="ribbon-track ribbon-track--left" id="ribbon-track-1">
+        <span>Laravel Workspace</span><span class="ribbon-dot"></span>
+        <span>Smart Start</span><span class="ribbon-dot"></span>
+        <span>Reverb WebSockets</span><span class="ribbon-dot"></span>
+        <span>N+1 SQL Detector</span><span class="ribbon-dot"></span>
+        <span>API Collections</span><span class="ribbon-dot"></span>
+        <span>Run Folder & Run Project</span><span class="ribbon-dot"></span>
+        <span>OTLP Traces</span><span class="ribbon-dot"></span>
+        <span>Visual Test Builder</span><span class="ribbon-dot"></span>
+        <span>OpenAPI</span><span class="ribbon-dot"></span>
+        <span>Mock API</span><span class="ribbon-dot"></span>
+        <span>Smart Live Reload</span><span class="ribbon-dot"></span>
+        <span>Response Explorer</span><span class="ribbon-dot"></span>
+      </div>
+      <div class="ribbon-track ribbon-track--right" id="ribbon-track-2">
+        <span>SQL IntelliSense</span><span class="ribbon-dot"></span>
+        <span>Eloquent Diagrams</span><span class="ribbon-dot"></span>
+        <span>Visual Schema</span><span class="ribbon-dot"></span>
+        <span>Smart Seeder</span><span class="ribbon-dot"></span>
+        <span>Data Masking</span><span class="ribbon-dot"></span>
+        <span>Table Transfer</span><span class="ribbon-dot"></span>
+        <span>Project Map</span><span class="ribbon-dot"></span>
+        <span>Agents & MCP</span><span class="ribbon-dot"></span>
+        <span>Layout Doctor</span><span class="ribbon-dot"></span>
+        <span>Record & Replay</span><span class="ribbon-dot"></span>
+        <span>Project Snapshots</span><span class="ribbon-dot"></span>
+        <span>Mailpit</span><span class="ribbon-dot"></span>
+        <span>Theme Studio</span><span class="ribbon-dot"></span>
+      </div>
+    </div>
+
+    <section class="section" id="whats-new" data-mood="amber" aria-labelledby="news-title">
       <div class="wrap">
-        <div class="split-grid reveal-block">
-          <div class="split-copy">
-            <span class="eyebrow" data-i18n="engine.eyebrow">NATIVE GO SUPERVISOR</span>
-            <h2 id="engine-title" class="section-title" data-i18n="engine.title">
-              Instant local stack without burning your battery.
-            </h2>
-            <p class="section-lead" data-i18n="engine.lead">
-              Asterisk runs portable native binaries managed directly by a lightweight Go supervisor daemon. No virtual machines, no Docker Desktop memory tax, no sync lag on macOS or Windows.
-            </p>
+        <div class="news-heading">
+          <div>
+            <span class="eyebrow" data-i18n="news.eyebrow">Release highlights</span>
+            <h2 class="section-title" id="news-title" data-i18n="news.title">What’s new in 0.5</h2>
+          </div>
+          <a class="btn btn-glass btn-sm" data-release-notes href="#download" data-i18n="news.notes">Full release notes</a>
+        </div>
+        <div class="news-layout">
+          <div class="news-index" role="group" aria-labelledby="news-title">
+            <button type="button" data-highlight="models" aria-pressed="true" data-i18n="news.models">Eloquent models</button>
+            <button type="button" data-highlight="edit" aria-pressed="false" data-i18n="news.edit">Relationships</button>
+            <button type="button" data-highlight="routes" aria-pressed="false" data-i18n="news.routes">Laravel routes</button>
+            <button type="button" data-highlight="db" aria-pressed="false" data-i18n="news.db">DB Studio</button>
+            <button type="button" data-highlight="api" aria-pressed="false" data-i18n="news.api">API Studio</button>
+            <button type="button" data-highlight="tray" aria-pressed="false" data-i18n="news.tray">Tray controls</button>
+          </div>
+          <figure class="news-example">
+            <button type="button" id="news-enlarge">
+              <img src="./images/model-map.png" width="1312" height="860" loading="lazy" decoding="async" alt="Eloquent models">
+              <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span>
+            </button>
+            <figcaption id="news-detail" aria-live="polite" aria-atomic="true"></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-            <div class="metric-bars" id="metric-bars">
-              <div class="metric-row">
-                <div class="metric-head">
-                  <span data-i18n="engine.m1">Idle Supervisor RAM</span>
-                  <span class="mono metric-val"><strong class="accent-text">48 MB</strong> <span class="muted">vs 2,400 MB VM</span></span>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill--amber" style="--target-w: 9%"></div>
-                </div>
-                <div class="bar-track bar-track--compare">
-                  <div class="bar-fill bar-fill--muted" style="--target-w: 92%"></div>
-                </div>
+    <!-- ==================== 3. BUILT FOR LARAVEL DEVELOPERS (STICKY SCROLLYTELLING) ==================== -->
+    <section class="section section--story" id="laravel" data-mood="laravel" aria-labelledby="laravel-title">
+      <div class="wrap">
+        <div class="section-header reveal-block">
+          <span class="eyebrow" data-i18n="laravel.eyebrow">CRAFTED FOR LARAVEL DEVELOPERS</span>
+          <h2 id="laravel-title" class="section-title" data-i18n-html="laravel.title">Why Laravel feels <span class="amber-gradient-text">effortless</span> inside Asterisk.</h2>
+          <p class="section-lead" data-i18n="laravel.lead">From a local HTTPS domain to a slow SQL query, keep the runtime, workers and request inspector alongside your Laravel code.</p>
+        </div>
+
+        <!-- Laravel light paths -->
+        <div class="cinematic-banner spotlight-card reveal-block">
+          <div class="scene-frame">
+            <img src="./images/laravel-light.jpg" alt="" decoding="async" loading="lazy">
+            <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/laravel-light.mp4"></video>
+          </div>
+          <div class="banner-overlay-bar">
+            <span class="banner-tag mono"><span class="status-dot"></span> https://commerce.test</span>
+            <span class="banner-tag mono">PHP 8.4 - Octane FrankenPHP</span>
+            <span class="banner-tag mono">Reverb WSS :443</span>
+            <span class="banner-tag mono">N+1 Guard Active</span>
+          </div>
+        </div>
+
+        <!-- Sticky Scrollytelling 2-Column Chapters (Precision Spine + Dramatic Stage) -->
+        <div class="story-grid" id="laravel-story">
+          <div class="story-steps" id="laravel-story-steps">
+            <div class="story-rail-track" id="laravel-rail-track" aria-hidden="true">
+              <div class="story-rail-fill" id="laravel-rail-fill"></div>
+              <div class="story-beam-head" id="laravel-beam-head"></div>
+            </div>
+
+            <div class="story-item is-active" data-story-step="0">
+              <div class="story-node-col" aria-hidden="true">
+                <span class="story-orb mono">01</span>
+                <span class="story-bridge"></span>
               </div>
+              <article class="story-card spotlight-card" tabindex="0">
+                <span class="story-watermark mono" aria-hidden="true">01</span>
+                <span class="step-num mono">01 / RUNTIME &amp; HTTPS</span>
+                <h3 data-i18n="laravel.s1.title">Instant .test HTTPS &amp; isolated PHP per project.</h3>
+                <p data-i18n="laravel.s1.body">Link a Laravel project to a .test domain, enable HTTPS and select its PHP version. Manage PHP modules, Composer and PIE from the same workspace.</p>
+                <div class="step-chips">
+                  <span class="spec-chip mono">*.test Wildcard DNS</span>
+                  <span class="spec-chip mono">PHP 8.1 – 8.4</span>
+                  <span class="spec-chip mono">Composer + PIE</span>
+                </div>
+              </article>
+            </div>
 
-              <div class="metric-row">
-                <div class="metric-head">
-                  <span data-i18n="engine.m2">Cold Stack Boot</span>
-                  <span class="mono metric-val"><strong class="accent-text">0.3 s</strong> <span class="muted">vs 28.0 s</span></span>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill--amber" style="--target-w: 11%"></div>
-                </div>
-                <div class="bar-track bar-track--compare">
-                  <div class="bar-fill bar-fill--muted" style="--target-w: 88%"></div>
-                </div>
+            <div class="story-item" data-story-step="1">
+              <div class="story-node-col" aria-hidden="true">
+                <span class="story-orb mono">02</span>
+                <span class="story-bridge"></span>
               </div>
-
-              <div class="metric-row">
-                <div class="metric-head">
-                  <span data-i18n="engine.m3">Filesystem I/O Speed</span>
-                  <span class="mono metric-val"><strong class="accent-text">100% Native</strong> <span class="muted">Direct OS access</span></span>
+              <article class="story-card spotlight-card" tabindex="0">
+                <span class="story-watermark mono" aria-hidden="true">02</span>
+                <span class="step-num mono">02 / OCTANE &amp; REVERB</span>
+                <h3 data-i18n="laravel.s2.title">One-click Laravel Octane &amp; Reverb WebSockets.</h3>
+                <p data-i18n="laravel.s2.body">Configure Octane with FrankenPHP, Swoole or RoadRunner. Connect Reverb over WSS and take a snapshot before changing project settings.</p>
+                <div class="step-chips">
+                  <span class="spec-chip mono">FrankenPHP - Swoole - RR</span>
+                  <span class="spec-chip mono">Reverb WSS Proxy</span>
+                  <span class="spec-chip mono">Auto Config Backup</span>
                 </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill--teal" style="--target-w: 100%"></div>
+              </article>
+            </div>
+
+            <div class="story-item" data-story-step="2">
+              <div class="story-node-col" aria-hidden="true">
+                <span class="story-orb mono">03</span>
+                <span class="story-bridge"></span>
+              </div>
+              <article class="story-card spotlight-card" tabindex="0">
+                <span class="story-watermark mono" aria-hidden="true">03</span>
+                <span class="step-num mono">03 / WATERFALL &amp; N+1</span>
+                <h3 data-i18n="laravel.s3.title">Request Waterfall, N+1 SQL Alerts &amp; Inertia Inspector.</h3>
+                <p data-i18n="laravel.s3.body">Follow a captured request through its stack frames, SQL and recorded jobs. Spot repeated queries, compare traces and inspect Inertia partial reloads.</p>
+                <div class="step-chips">
+                  <span class="spec-chip mono">N+1 Detection</span>
+                  <span class="spec-chip mono">Inertia.js Details</span>
+                  <span class="spec-chip mono">Request Regression Diff</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="story-item" data-story-step="3">
+              <div class="story-node-col" aria-hidden="true">
+                <span class="story-orb mono">04</span>
+                <span class="story-bridge"></span>
+              </div>
+              <article class="story-card spotlight-card" tabindex="0">
+                <span class="story-watermark mono" aria-hidden="true">04</span>
+                <span class="step-num mono">04 / WORKERS, MAIL &amp; DUMPS</span>
+                <h3 data-i18n="laravel.s4.title">Queue, Horizon, Scheduler, Mailpit &amp; Var Dumps unified.</h3>
+                <p data-i18n="laravel.s4.body">Run Vite, queue:work, Horizon, and schedule:work as managed project runners with unified logs. Outgoing emails land straight in local Mailpit (:1025) and dump()/dd() payloads stream cleanly into the Var Dumps panel.</p>
+                <div class="step-chips">
+                  <span class="spec-chip mono">Queue &amp; Horizon</span>
+                  <span class="spec-chip mono">Mailpit :1025</span>
+                  <span class="spec-chip mono">Var Dumps Panel</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Sticky Live Morphing Laravel Workspace Stage (with Aura & Light Scan) -->
+          <div class="story-stage-col">
+            <div class="story-stage-wrap" id="laravel-stage-wrap" data-chapter="0">
+              <div class="story-stage-aura" aria-hidden="true"></div>
+              <div class="story-stage-sticky spotlight-card" id="laravel-stage-card">
+                <div class="stage-chrome">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl tl-red"></span>
+                    <span class="tl tl-yellow"></span>
+                    <span class="tl tl-green"></span>
+                  </div>
+                  <span class="mono stage-crumb" id="laravel-stage-crumb">LaravelSpace / commerce.test</span>
+                  <div class="stage-step-pills" role="tablist" aria-label="Laravel workflow chapters">
+                    <button type="button" class="mini-pill is-active" data-laravel-jump="0">01</button>
+                    <button type="button" class="mini-pill" data-laravel-jump="1">02</button>
+                    <button type="button" class="mini-pill" data-laravel-jump="2">03</button>
+                    <button type="button" class="mini-pill" data-laravel-jump="3">04</button>
+                  </div>
+                </div>
+                <div class="stage-progress-track" aria-hidden="true">
+                  <div class="stage-progress-bar" id="laravel-stage-progress"></div>
+                </div>
+                <div class="stage-body" id="laravel-stage-body">
+                  <!-- Dynamically rendered & animated by app.js -->
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="engine-pills">
-              <span class="spec-chip" data-i18n="engine.p1">SHA-256 / SHA3 Verified Downloads</span>
-              <span class="spec-chip" data-i18n="engine.p2">100% Offline-Ready Runtimes</span>
-              <span class="spec-chip" data-i18n="engine.p3">SQLite Local Profile</span>
+    <!-- ==================== 4. LATEST API, BROKERS & OTLP STUDIO ==================== -->
+    <section class="section section--tinted" id="api-studio" data-mood="api" aria-labelledby="api-title">
+      <div class="wrap">
+        <div class="split-grid reveal-block">
+          <div class="split-copy">
+            <span class="eyebrow" data-i18n="api.eyebrow">NATIVE API &amp; MICROSERVICES STUDIO</span>
+            <h2 id="api-title" class="section-title" data-i18n-html="api.title">From a single request to <span class="amber-gradient-text">an entire collection.</span></h2>
+            <p class="section-lead" data-i18n="api.lead">Keep requests in nested folders. Select several at once, run a folder or test the whole project. Follow requests into your Laravel logs, message brokers and OTLP traces.</p>
+
+            <div class="studio-stat-row">
+              <div class="mini-metric">
+                <strong class="mono accent-text">HTTP + RPC</strong>
+                <span data-i18n="api.stat1">HTTP - GraphQL - WS - SSE - gRPC</span>
+              </div>
+              <div class="mini-metric">
+                <strong class="mono accent-text">Brokers</strong>
+                <span data-i18n="api.stat2">Redis Streams - NATS - MQTT - RabbitMQ - Kafka</span>
+              </div>
+              <div class="mini-metric">
+                <strong class="mono accent-text">OTLP + CI</strong>
+                <span data-i18n="api.stat3">OpenTelemetry Traces &amp; Headless JUnit CLI</span>
+              </div>
             </div>
           </div>
 
           <div class="visual-card spotlight-card">
-            <div class="visual-frame">
-              <img src="./images/engine-monolith.jpg" alt="Asterisk native Go supervisor monolith and amber optical glass blades" loading="lazy" decoding="async">
+            <div class="visual-frame scene-frame">
+              <img src="./images/api-light.jpg" alt="" decoding="async" loading="lazy">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/api-light.mp4"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Mode API Studio Workbench -->
+        <div class="workbench-wrap reveal-block">
+          <div class="workbench-tabs" role="tablist" aria-label="API Studio capabilities" id="api-studio-tabs">
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-api-tab="collections">
+              <span class="mono wb-badge">01</span><span data-i18n="api.t0">Collections</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="client">
+              <span class="mono wb-badge">02</span>
+              <span data-i18n="api.t1">Client, Auth &amp; JSON Diff</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="runner">
+              <span class="mono wb-badge">03</span>
+              <span data-i18n="api.t2">Tests, Mock API &amp; OpenAPI</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="brokers">
+              <span class="mono wb-badge">04</span>
+              <span data-i18n="api.t3">Message Brokers</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-api-tab="otel">
+              <span class="mono wb-badge">05</span>
+              <span data-i18n="api.t4">Load Test &amp; OTLP Traces</span>
+            </button>
+          </div>
+
+          <div class="workbench-stage spotlight-card" id="api-studio-stage" role="tabpanel">
+            <!-- Rendered interactively by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DATABASE EXPLORER & VISUAL SCHEMA STUDIO ==================== -->
+    <section class="section" id="database-studio" data-mood="database" aria-labelledby="db-title">
+      <div class="wrap">
+        <div class="split-grid split-grid--reverse reveal-block">
+          <div class="split-copy">
+            <span class="eyebrow" data-i18n="db.eyebrow">DATABASE EXPLORER &amp; SCHEMA STUDIO</span>
+            <h2 id="db-title" class="section-title" data-i18n-html="db.title">Write SQL, trace relationships and <span class="amber-gradient-text">prepare test data.</span></h2>
+            <p class="section-lead" data-i18n="db.lead">DB Studio connects SQL IntelliSense, query plans and visual schemas. Use the built-in Smart Seeder and Data Masking tools to prepare local test data.</p>
+
+            <div class="engine-pills">
+              <span class="spec-chip mono">PostgreSQL 17 - pgvector - PostGIS</span>
+              <span class="spec-chip mono">MySQL - MariaDB - SQLite</span>
+              <span class="spec-chip mono">Redis - Valkey - MongoDB</span>
+              <span class="spec-chip mono">MinIO - RustFS - Silo S3</span>
+            </div>
+          </div>
+
+          <div class="visual-card spotlight-card">
+            <div class="visual-frame scene-frame">
+              <img src="./images/database-light.jpg" alt="" decoding="async" loading="lazy">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/database-light.mp4"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3-Mode Database Studio Workbench -->
+        <div class="workbench-wrap reveal-block">
+          <div class="workbench-tabs" role="tablist" aria-label="Database Studio capabilities" id="db-studio-tabs">
+            <button type="button" role="tab" class="wb-tab is-active" aria-selected="true" data-db-tab="explorer">
+              <span class="mono wb-badge">SQL</span>
+              <span data-i18n="db.t1">SQL &amp; Explorer</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="schema">
+              <span class="mono wb-badge">ERD</span>
+              <span data-i18n="db.t2">Visual Schema Designer</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="ops">
+              <span class="mono wb-badge">OPS</span>
+              <span data-i18n="db.t3">PostgreSQL &amp; backup</span>
+            </button>
+            <button type="button" role="tab" class="wb-tab" aria-selected="false" data-db-tab="data"><span class="mono wb-badge">DB</span><span data-i18n="db.t4">Smart Seeder &amp; Data Masking</span></button>
+          </div>
+
+          <div class="workbench-stage spotlight-card" id="db-studio-stage" role="tabpanel">
+            <!-- Rendered interactively by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. NATIVE GO ENGINE ==================== -->
+    <section class="section section--tinted" id="performance" data-mood="amber" aria-labelledby="engine-title">
+      <div class="wrap">
+        <div class="split-grid reveal-block">
+          <div class="split-copy">
+            <span class="eyebrow" data-i18n="engine.eyebrow">NATIVE GO SUPERVISOR</span>
+            <h2 id="engine-title" class="section-title" data-i18n="engine.title">Start a project with the services it needs.</h2>
+            <p class="section-lead" data-i18n="engine.lead">The Go supervisor manages native processes. Group your sites in Workspaces, set the runtime for each project and let Smart Start launch the selected services.</p>
+
+            <div class="engine-rows">
+              <div><strong>Smart Start</strong><span data-i18n="engine.m1">Choose a runtime and startup profile per project.</span></div>
+              <div><strong>Doctor</strong><span data-i18n="engine.m2">Check occupied ports and missing dependencies.</span></div>
+              <div><strong>Snapshot</strong><span data-i18n="engine.m3">Save a local snapshot before a configuration change.</span></div>
+            </div>
+            <div class="engine-pills">
+              <span class="spec-chip" data-i18n="engine.p1">Runtime versions</span>
+              <span class="spec-chip" data-i18n="engine.p2">Local processes</span>
+              <span class="spec-chip" data-i18n="engine.p3">SQLite profile</span>
+            </div>
+          </div>
+
+          <div class="visual-card spotlight-card">
+            <div class="visual-frame scene-frame">
+              <img src="./images/engine-light.jpg" alt="" decoding="async" loading="lazy">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/engine-light.mp4"></video>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. INTERACTIVE PROJECT MAP ==================== -->
-    <section class="section section--tinted" id="project-map" aria-labelledby="map-title">
+    <!-- ==================== 7. INTERACTIVE PROJECT MAP ==================== -->
+    <section class="section" id="project-map" data-mood="amber" aria-labelledby="map-title">
       <div class="wrap">
         <div class="section-header reveal-block">
           <span class="eyebrow" data-i18n="map.eyebrow">DASHBOARD → PROJECT MAP</span>
-          <h2 id="map-title" class="section-title" data-i18n="map.title">
-            See every site, port, and service wired together live.
-          </h2>
-          <p class="section-lead" data-i18n="map.lead">
-            Inspect how your local .test projects connect to Nginx or Caddy, PHP-FPM, PostgreSQL, Redis, and Mailpit. Click any node below to view live ports, memory, and status.
-          </p>
+          <h2 id="map-title" class="section-title" data-i18n="map.title">See every site, port, and service wired together live.</h2>
+          <p class="section-lead" data-i18n="map.lead">Select a node in this sample Project Map to inspect the ports, connections and status of a local stack.</p>
         </div>
 
         <div class="topology-layout reveal-block">
           <!-- Interactive Topology Canvas -->
-          <div class="topology-stage spotlight-card">
-            <svg class="topology-svg" viewBox="0 0 760 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Asterisk Project Map">
+          <div class="topology-stage spotlight-card" id="topology-stage">
+            <svg class="topology-svg" id="topology-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Asterisk Project Map">
               <defs>
-                <linearGradient id="amberPulse" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#F4BD76" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#FF6028" stop-opacity="1"/>
-                  <stop offset="100%" stop-color="#F4BD76" stop-opacity="0"/>
-                </linearGradient>
-                <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                <filter id="glowSoft" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.6" result="blur"/>
                   <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
                 </filter>
               </defs>
-
-              <!-- Subtle Architectural Grid -->
-              <g class="topo-grid" opacity="0.14">
-                <path d="M0 80H760M0 160H760M0 240H760M0 320H760M120 0V400M240 0V400M360 0V400M480 0V400M600 0V400" stroke="currentColor" stroke-dasharray="2 6"/>
-              </g>
-
-              <!-- Connection Paths -->
-              <g class="topo-edges" stroke-width="1.75" stroke-linecap="round">
-                <path id="edge-site-web" class="topo-edge" d="M 188 200 C 245 200, 255 200, 315 200"/>
-                <path id="edge-web-php" class="topo-edge" d="M 445 200 C 495 200, 505 92, 560 92"/>
-                <path id="edge-web-pg" class="topo-edge" d="M 445 200 C 495 200, 505 164, 560 164"/>
-                <path id="edge-web-redis" class="topo-edge" d="M 445 200 C 495 200, 505 236, 560 236"/>
-                <path id="edge-web-mail" class="topo-edge" d="M 445 200 C 495 200, 505 308, 560 308"/>
-              </g>
-
-              <!-- Animated Data Pulses -->
-              <g class="topo-pulses" filter="url(#glowSoft)">
-                <circle r="3.5" fill="#FF6028">
-                  <animateMotion dur="2.6s" repeatCount="indefinite" path="M 188 200 C 245 200, 255 200, 315 200"/>
-                </circle>
-                <circle r="3" fill="#F4BD76">
-                  <animateMotion dur="2.9s" begin="0.3s" repeatCount="indefinite" path="M 445 200 C 495 200, 505 92, 560 92"/>
-                </circle>
-                <circle r="3" fill="#FF6028">
-                  <animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M 445 200 C 495 200, 505 164, 560 164"/>
-                </circle>
-                <circle r="3" fill="#F59847">
-                  <animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite" path="M 445 200 C 495 200, 505 236, 560 236"/>
-                </circle>
-                <circle r="3" fill="#34D399">
-                  <animateMotion dur="3.4s" begin="0.5s" repeatCount="indefinite" path="M 445 200 C 495 200, 505 308, 560 308"/>
-                </circle>
-              </g>
+              <g class="topo-grid" id="topo-grid" opacity="0.14"></g>
+              <g class="topo-edges" id="topo-edges" stroke-width="1.75" stroke-linecap="round"></g>
+              <g class="topo-anchors" id="topo-anchors"></g>
+              <g class="topo-pulses" id="topo-pulses" filter="url(#glowSoft)"></g>
             </svg>
 
-            <!-- Interactive HTML Nodes positioned precisely over the SVG -->
-            <button type="button" class="topo-node topo-node--site is-selected" data-node="site" style="left: 4%; top: 41%;">
+            <!-- Interactive HTML Nodes positioned cleanly in 3 balanced columns -->
+            <button type="button" class="topo-node topo-node--site topo-node--mid is-selected" data-node="site" style="left: 4%;">
               <span class="node-badge node-badge--blue">HTTPS</span>
               <strong>commerce.test</strong>
-              <span class="mono node-meta">Laravel 12 · TLS 1.3</span>
+              <span class="mono node-meta">Laravel 12 - TLS 1.3</span>
             </button>
 
-            <button type="button" class="topo-node topo-node--hub" data-node="nginx" style="left: 41.5%; top: 41%;">
+            <button type="button" class="topo-node topo-node--hub topo-node--mid" data-node="nginx" style="left: 38%;">
               <span class="node-badge node-badge--teal">WEB</span>
               <strong>Nginx 1.27</strong>
-              <span class="mono node-meta">:443 · :80</span>
+              <span class="mono node-meta">:443 - :80</span>
             </button>
 
-            <button type="button" class="topo-node" data-node="php" style="left: 73.5%; top: 14%;">
+            <button type="button" class="topo-node" data-node="php" style="right: 4%; top: 9%;">
               <span class="node-badge node-badge--amber">FPM</span>
               <strong>PHP 8.4</strong>
-              <span class="mono node-meta">:9084 · 42 MB</span>
+              <span class="mono node-meta">:9084 - 42 MB</span>
             </button>
 
-            <button type="button" class="topo-node" data-node="postgres" style="left: 73.5%; top: 32%;">
+            <button type="button" class="topo-node" data-node="postgres" style="right: 4%; top: 32%;">
               <span class="node-badge node-badge--blue">DB</span>
               <strong>PostgreSQL 17</strong>
-              <span class="mono node-meta">:5432 · pgvector</span>
+              <span class="mono node-meta">:5432 - pgvector</span>
             </button>
 
-            <button type="button" class="topo-node" data-node="redis" style="left: 73.5%; top: 50%;">
+            <button type="button" class="topo-node" data-node="redis" style="right: 4%; top: 55%;">
               <span class="node-badge node-badge--amber">CACHE</span>
               <strong>Redis 7.4</strong>
-              <span class="mono node-meta">:6379 · 11 MB</span>
+              <span class="mono node-meta">:6379 - 11 MB</span>
             </button>
 
-            <button type="button" class="topo-node" data-node="mailpit" style="left: 73.5%; top: 68%;">
+            <button type="button" class="topo-node" data-node="mailpit" style="right: 4%; top: 78%;">
               <span class="node-badge node-badge--teal">MAIL</span>
               <strong>Mailpit</strong>
-              <span class="mono node-meta">:1025 · :8025</span>
+              <span class="mono node-meta">:1025 - :8025</span>
             </button>
           </div>
 
@@ -406,8 +698,9 @@
               <!-- Populated dynamically by app.js -->
             </div>
             <div class="visual-card visual-card--compact spotlight-card">
-              <div class="visual-frame">
-                <img src="./images/network-glass.jpg" alt="Layered smoked glass with golden light traces representing local HTTPS and wildcard DNS routing" loading="lazy" decoding="async">
+              <div class="visual-frame scene-frame">
+                <img src="./images/api-light.jpg" alt="" decoding="async" loading="lazy">
+                <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/api-light.mp4"></video>
               </div>
             </div>
           </div>
@@ -415,17 +708,13 @@
       </div>
     </section>
 
-    <!-- ==================== 4. DEEP FEATURE SHOWCASE ==================== -->
-    <section class="section" id="features" aria-labelledby="features-title">
+    <!-- ==================== 8. UNIFIED WORKSPACE MODULES ==================== -->
+    <section class="section section--tinted" id="features" data-mood="amber" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-header reveal-block">
-          <span class="eyebrow" data-i18n="features.eyebrow">15 WORKSPACE MODULES</span>
-          <h2 id="features-title" class="section-title" data-i18n="features.title">
-            Everything you switch windows for, unified in one place.
-          </h2>
-          <p class="section-lead" data-i18n="features.lead">
-            From zero-config .test HTTPS domains and pgvector databases to Mailpit, Var Dumps, AI MCP connections, and TypeScript extensions.
-          </p>
+          <span class="eyebrow" data-i18n="features.eyebrow">WORKSPACE</span>
+          <h2 id="features-title" class="section-title" data-i18n="features.title">Everything else you switch windows for, unified in one place.</h2>
+          <p class="section-lead" data-i18n="features.lead">Inspect layouts in the browser, follow logs, check Mailpit and review agent requests from the same workspace.</p>
         </div>
 
         <!-- Sliding Pill Tab Navigation -->
@@ -433,30 +722,28 @@
           <div class="feature-tabs" role="tablist" aria-label="Asterisk feature categories" id="feature-tablist">
             <div class="feature-tab-indicator" id="feature-tab-indicator" aria-hidden="true"></div>
             <button type="button" role="tab" class="feature-tab is-active" aria-selected="true" data-feature-tab="sites" data-i18n="tabs.sites">Sites &amp; HTTPS</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="databases" data-i18n="tabs.databases">Databases</button>
+            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="browser" data-i18n="tabs.browser">Browser tools</button>
             <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="devtools" data-i18n="tabs.devtools">Logs &amp; Mailpit</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="ai" data-i18n="tabs.ai">AI &amp; MCP</button>
-            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="extensions" data-i18n="tabs.extensions">Extensions v2</button>
+            <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="ai" data-i18n="tabs.ai">Agents &amp; MCP</button>
             <button type="button" role="tab" class="feature-tab" aria-selected="false" data-feature-tab="deploy" data-i18n="tabs.deploy">SSH &amp; Sharing</button>
           </div>
         </div>
 
-        <!-- Feature Showcase Stage (Blur-masked crossfade) -->
+        <!-- Feature Showcase Stage -->
         <div class="feature-stage spotlight-card reveal-block" id="feature-stage" role="tabpanel">
           <!-- Rendered dynamically by app.js -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. 56+ ECOSYSTEM WALL ==================== -->
-    <section class="section section--tinted" id="ecosystem" aria-labelledby="eco-title">
+    <!-- ==================== 9. ECOSYSTEM WALL ==================== -->
+    <section class="section" id="ecosystem" data-mood="amber" aria-labelledby="eco-title">
       <div class="wrap">
         <div class="section-header section-header--split reveal-block">
           <div>
             <span class="eyebrow" data-i18n="eco.eyebrow">PORTABLE RUNTIMES &amp; TOOLS</span>
-            <h2 id="eco-title" class="section-title" data-i18n="eco.title">
-              56+ runtimes, databases, and tools — versioned per project.
-            </h2>
+            <h2 id="eco-title" class="section-title" data-i18n="eco.title">Runtimes, services and tools for your projects.</h2>
+            <p class="section-lead" data-i18n="eco.note">Available versions depend on your platform. Some services require a separate installation.</p>
           </div>
           <div class="eco-filters" role="group" aria-label="Filter ecosystem categories" id="eco-filters">
             <button type="button" class="filter-pill is-active" data-eco-cat="all" data-i18n="eco.all">All</button>
@@ -475,18 +762,14 @@
       </div>
     </section>
 
-    <!-- ==================== 6. THEME STUDIO SHOWCASE ==================== -->
-    <section class="section" id="themes" aria-labelledby="themes-title">
+    <!-- ==================== 10. THEME STUDIO SHOWCASE ==================== -->
+    <section class="section section--tinted" id="themes" data-mood="amber" aria-labelledby="themes-title">
       <div class="wrap">
         <div class="split-grid split-grid--reverse reveal-block">
           <div class="split-copy">
             <span class="eyebrow" data-i18n="themes.eyebrow">BUILT-IN THEME STUDIO</span>
-            <h2 id="themes-title" class="section-title" data-i18n="themes.title">
-              Crafted in Amber Glass — or make it yours.
-            </h2>
-            <p class="section-lead" data-i18n="themes.lead">
-              Asterisk ships with Amber Glass (Light &amp; Dark) by default alongside Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, and Sakuga presets — plus compact density, RTL, and reduced-motion support.
-            </p>
+            <h2 id="themes-title" class="section-title" data-i18n="themes.title">Crafted in Amber Glass — or make it yours.</h2>
+            <p class="section-lead" data-i18n="themes.lead">Asterisk ships with Amber Glass (Light &amp; Dark) by default alongside Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, and Sakuga presets — plus compact density, RTL, and reduced-motion support.</p>
 
             <div class="theme-picker" id="studio-theme-picker" role="group" aria-label="Preview Asterisk themes">
               <button type="button" class="swatch-btn is-active" data-preview-theme="amber">
@@ -516,74 +799,72 @@
               <div class="studio-preview-row">
                 <div>
                   <strong>api.asterisk.test</strong>
-                  <span class="mono studio-sub">PHP 8.4 · PostgreSQL 17 · :443</span>
+                  <span class="mono studio-sub">PHP 8.4 - PostgreSQL 17 - :443</span>
                 </div>
                 <span class="studio-pill">Running</span>
               </div>
               <div class="studio-preview-row">
                 <div>
                   <strong>queue:work --tries=3</strong>
-                  <span class="mono studio-sub">Supervisor Worker · 24 MB</span>
+                  <span class="mono studio-sub">Supervisor Worker - 24 MB</span>
                 </div>
-                <span class="studio-pill studio-pill--accent">Open</span>
+                <button class="studio-pill studio-pill--accent" type="button" data-screenshot="theme-Default-Dark" data-i18n="themes.open">View preset ↗</button>
               </div>
             </div>
           </div>
 
           <div class="visual-card spotlight-card">
-            <div class="visual-frame">
-              <img src="./images/theme-swatches.jpg" alt="Translucent glass material tiles showcasing Amber Glass, Ivory, Aqua, and Charcoal-Copper finishes" loading="lazy" decoding="async">
+            <div class="visual-frame scene-frame">
+              <img src="./images/themes-light.jpg" alt="" decoding="async" loading="lazy">
+              <video muted loop playsinline preload="none" aria-hidden="true" data-src="./media/themes-light.mp4"></video>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 7. DOWNLOAD & CTA ==================== -->
-    <section class="section section--download" id="download" aria-labelledby="download-title">
+    <!-- ==================== 11. DOWNLOAD & CTA ==================== -->
+    <section class="section section--download" id="download" data-mood="amber" aria-labelledby="download-title">
       <div class="wrap">
         <div class="download-banner spotlight-card reveal-block">
           <div class="download-head">
-            <img src="./assets/dock.svg" alt="Asterisk App Icon" width="64" height="64" class="download-dock">
-            <span class="eyebrow" data-i18n="dl.eyebrow">RELEASE v0.3.25 · FREE &amp; LOCAL-FIRST</span>
-            <h2 id="download-title" class="section-title" data-i18n="dl.title">
-              Ready to ditch local stack clutter?
-            </h2>
-            <p class="section-lead" data-i18n="dl.lead">
-              No sign-up, no telemetry, no Docker VM overhead. Grab Asterisk Desktop v0.3.25 for your platform and spin up your first .test site in seconds.
-            </p>
+            <div class="glass-mark" id="release-mark" aria-hidden="true"><img src="./images/amber.webp" alt="" width="608" height="456"></div>
+            <span class="eyebrow" data-i18n="dl.eyebrow">v0.5.0</span>
+            <h2 id="download-title" class="section-title" data-i18n="dl.title">Asterisk Desktop for your platform.</h2>
+            <p class="section-lead" data-i18n="dl.lead">Choose an installer for your computer. This preview uses manual updates.</p>
           </div>
 
           <div class="os-grid" id="os-grid">
-            <a class="os-card spotlight-card" data-os="mac" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer">
+            <div class="os-card spotlight-card" data-os="mac">
               <div class="os-card-top">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>
                 <span class="os-rec-badge" hidden data-i18n="dl.recommended">Detected OS</span>
               </div>
               <h3>macOS</h3>
-              <p class="mono os-meta">Apple Silicon &amp; Intel · .dmg / .zip</p>
-              <span class="os-action" data-i18n="dl.btnMac">Download for macOS →</span>
-            </a>
+              <p class="os-meta" data-i18n="dl.pending"></p>
+            </div>
 
-            <a class="os-card spotlight-card" data-os="win" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer">
+            <div class="os-card spotlight-card" data-os="win">
               <div class="os-card-top">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.548 10.355 4.5v7.1H3V5.548Zm8.42-1.2L21 3v8.6h-9.58V4.348ZM3 12.6h7.355v7.1L3 18.652V12.6Zm8.42 0H21V21l-9.58-1.348V12.6Z"/></svg>
                 <span class="os-rec-badge" hidden data-i18n="dl.recommended">Detected OS</span>
               </div>
               <h3>Windows</h3>
-              <p class="mono os-meta">Windows x64 · NSIS Setup .exe</p>
-              <span class="os-action" data-i18n="dl.btnWin">Download for Windows →</span>
-            </a>
+              <p class="os-meta" data-i18n="dl.pending"></p>
+            </div>
 
-            <a class="os-card spotlight-card" data-os="linux" href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer">
+            <div class="os-card spotlight-card" data-os="linux">
               <div class="os-card-top">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                 <span class="os-rec-badge" hidden data-i18n="dl.recommended">Detected OS</span>
               </div>
               <h3>Linux</h3>
-              <p class="mono os-meta">x86_64 · AppImage &amp; .deb</p>
-              <span class="os-action" data-i18n="dl.btnLinux">Download for Linux →</span>
-            </a>
+              <p class="os-meta" data-i18n="dl.pending"></p>
+            </div>
+          </div>
+          <div class="release-guidance">
+            <p data-i18n="dl.safety">Back up existing projects and databases before upgrading. macOS builds are ad hoc signed and not notarized. The Windows installer is unsigned.</p>
+            <a data-release-notes href="https://github.com/rullyarifiandi/asterisk-desktop/releases" data-i18n="dl.checksums">Release notes and SHA-256 checksums</a>
           </div>
         </div>
       </div>
@@ -598,15 +879,12 @@
           <img class="brand-dock" src="./assets/dock.svg" alt="" width="28" height="28">
           <span class="brand-name">Asterisk</span>
         </a>
-        <p class="footer-note" data-i18n="footer.note">
-          Local development environment manager crafted by Rully Arifiandi.
-        </p>
+        <p class="footer-note" data-i18n="footer.note">Local development environment manager crafted by Rully Arifiandi.</p>
       </div>
 
       <div class="footer-links">
         <a href="https://github.com/rullyarifiandi/asterisk-desktop" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases v0.3.25</a>
-        <a href="https://github.com/rullyarifiandi/asterisk-extensions/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footer.extensions">Extensions</a>
+        <a href="#download" data-i18n="footer.releases">Release notes</a>
         <a href="https://github.com/rullyarifiandi/asterisk-runtimes/blob/main/LICENSE-AUDIT.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.audit">License Audit</a>
         <button type="button" class="footer-link-btn" id="open-licenses-btn" data-i18n="footer.licenses">Licenses &amp; Attribution</button>
         <button type="button" class="footer-link-btn" id="footer-cmd-btn">⌘K Command Palette</button>
@@ -614,15 +892,13 @@
     </div>
 
     <div class="wrap footer-legal">
-      <p data-i18n-html="footer.legal">
-        Third-party runtimes, databases, and tools are distributed under their respective upstream open-source licenses (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). This product includes PHP software, freely available from <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. All trademarks belong to their respective owners.
-      </p>
+      <p data-i18n-html="footer.legal">Third-party runtimes, databases, and tools are distributed under their respective upstream open-source licenses (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). This product includes PHP software, freely available from <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. All trademarks belong to their respective owners.</p>
     </div>
   </footer>
 
   <!-- ==================== OPEN-SOURCE & RUNTIME LICENSES MODAL ==================== -->
-  <div class="cmd-backdrop" id="license-backdrop" hidden>
-    <div class="license-modal" role="dialog" aria-modal="true" aria-labelledby="license-title">
+  <dialog class="cmd-backdrop" id="license-backdrop" aria-labelledby="license-title">
+    <div class="license-modal">
       <div class="license-header">
         <div>
           <span class="eyebrow" style="margin-bottom:4px" data-i18n="lic.eyebrow">COMPLIANCE &amp; ATTRIBUTION</span>
@@ -634,9 +910,7 @@
       </div>
 
       <div class="license-body">
-        <p class="license-intro" data-i18n="lic.intro">
-          Asterisk Desktop orchestrates portable native binaries and upstream open-source components. Every runtime archive preserves its upstream license, copyright notice, and corresponding source availability where required.
-        </p>
+        <p class="license-intro" data-i18n="lic.intro">Each runtime has its own distribution terms. Check the archive inventory and the notices included with the relevant version.</p>
 
         <div class="license-callout">
           <strong data-i18n="lic.phpHeading">PHP License Acknowledgement</strong>
@@ -649,7 +923,7 @@
               <strong>AGPLv3</strong>
               <span class="mono muted" data-i18n="lic.agplNote">Matching source archives maintained</span>
             </div>
-            <p class="mono license-list">Redis 8 · MinIO · Mercure · Silo</p>
+            <p class="mono license-list">Redis 8 - MinIO - Mercure - Silo</p>
           </div>
 
           <div class="license-group">
@@ -657,7 +931,7 @@
               <strong>GPLv2 / GPLv3</strong>
               <span class="mono muted" data-i18n="lic.gplNote">Source availability preserved</span>
             </div>
-            <p class="mono license-list">Git · MySQL Community · MariaDB · phpMyAdmin · PostGIS</p>
+            <p class="mono license-list">Git - MySQL Community - MariaDB - phpMyAdmin - PostGIS</p>
           </div>
 
           <div class="license-group">
@@ -665,21 +939,19 @@
               <strong>BSD / MIT / Apache-2.0 / PostgreSQL / PHP / Artistic-2.0</strong>
               <span class="mono muted" data-i18n="lic.permNote">Upstream notices retained</span>
             </div>
-            <p class="mono license-list">Nginx · Caddy · Apache · FrankenPHP · PostgreSQL · pgvector · Valkey · Memcached · PHP · Node.js · Bun (incl. LGPL JavaScriptCore) · Deno · Python · Go · Rust · Composer · npm · pnpm · Yarn · Mailpit · Meilisearch · Ollama · mkcert · OpenSSH · rclone · Cloudflared · PHPUnit · Adminer</p>
+            <p class="mono license-list">Nginx - Caddy - Apache - FrankenPHP - PostgreSQL - pgvector - Valkey - Memcached - PHP - Node.js - Bun (incl. LGPL JavaScriptCore) - Deno - Python - Go - Rust - Composer - npm - pnpm - Yarn - Mailpit - Meilisearch - Ollama - mkcert - OpenSSH - rclone - Cloudflared - PHPUnit - Adminer</p>
           </div>
 
           <div class="license-group">
             <div class="license-group-head">
               <strong>Public Domain &amp; Typography</strong>
-              <span class="mono muted">SQLite · SIL OFL 1.1</span>
+              <span class="mono muted">SQLite - SIL OFL 1.1</span>
             </div>
-            <p class="mono license-list">SQLite (Public Domain) · Plus Jakarta Sans &amp; JetBrains Mono (SIL Open Font License 1.1)</p>
+            <p class="mono license-list">SQLite (Public Domain) - Plus Jakarta Sans, Instrument Sans &amp; JetBrains Mono (SIL Open Font License 1.1)</p>
           </div>
         </div>
 
-        <p class="license-disclaimer" data-i18n="lic.trademark">
-          All third-party product names, logos, and brands are property of their respective owners. Their appearance on this page denotes compatibility and runtime support only, and does not imply endorsement.
-        </p>
+        <p class="license-disclaimer" data-i18n="lic.trademark">All third-party product names, logos, and brands are property of their respective owners. Their appearance on this page denotes compatibility and runtime support only, and does not imply endorsement.</p>
       </div>
 
       <div class="license-footer">
@@ -687,11 +959,11 @@
         <a class="btn btn-glass btn-sm" href="https://github.com/rullyarifiandi/asterisk-runtimes/blob/main/license-inventory.csv" target="_blank" rel="noopener noreferrer" data-i18n="lic.btnCsv">Archive Inventory CSV →</a>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ==================== GLOBAL ⌘K COMMAND PALETTE ==================== -->
-  <div class="cmd-backdrop" id="cmd-backdrop" hidden>
-    <div class="cmd-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-title">
+  <dialog class="cmd-backdrop" id="cmd-backdrop" aria-labelledby="cmd-title">
+    <div class="cmd-modal">
       <div class="cmd-header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to section, toggle theme, switch language..." autocomplete="off" aria-label="Command palette search">
@@ -700,11 +972,21 @@
       <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Commands"></div>
       <div class="cmd-footer">
         <span id="cmd-title" class="mono">Asterisk Command Palette</span>
-        <span class="mono">↑↓ Navigate · ↵ Run</span>
+        <span class="mono">↑↓ Navigate - ↵ Run</span>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <script type="module" src="./app.js"></script>
+  <dialog id="player" aria-label="Asterisk Desktop">
+    <form method="dialog"><button class="icon-btn" data-close aria-label="Close">×</button></form>
+    <video controls playsinline preload="none" aria-label="Asterisk Desktop · The Journey of a Request"></video>
+    <p hidden role="alert"><span lang="id">Film gagal diputar. Demo interaktif tetap tersedia.</span><span lang="en">The film could not be played. The interactive demo is still available.</span> <a href="./media/asterisk.mp4" download>MP4</a></p>
+  </dialog>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <form method="dialog"><strong id="lightbox-title"></strong><button class="icon-btn" data-close aria-label="Close">×</button></form>
+    <div class="pan"><button aria-pressed="false"><img alt=""></button></div>
+  </dialog>
+
+  <script type="module" src="./app.js?v=050"></script>
 </body>
 </html>

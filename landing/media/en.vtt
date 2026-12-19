@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Asterisk Desktop. Follow one order through your local stack.
+
+00:00:05.000 --> 00:00:11.000
+Start commerce.test alongside Redis and Mailpit.
+
+00:00:11.000 --> 00:00:14.000
+Open Checkout in the Orders collection.
+
+00:00:14.000 --> 00:00:18.000
+Send the request. Order #1042 is paid.
+
+00:00:18.000 --> 00:00:21.000
+Find the matching row in DB Studio.
+
+00:00:21.000 --> 00:00:24.000
+Inspect relationships and preview a batch of test orders.
+
+00:00:24.000 --> 00:00:26.000
+Preview the masking rules.
+
+00:00:26.000 --> 00:00:28.000
+Spot repeated queries in the request timeline.
+
+00:00:28.000 --> 00:00:30.000
+Check the receipt in Mailpit.
+
+00:00:30.000 --> 00:00:32.000
+Explore agent capabilities.
+
+00:00:32.000 --> 00:00:36.000
+Asterisk Desktop. Run your stack. Follow every request.

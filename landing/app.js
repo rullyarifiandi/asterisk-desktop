@@ -1,189 +1,49 @@
 /* ==========================================================================
-   Asterisk Desktop Landing Page — Interactive App, i18n, Motion & ⌘K
+   Asterisk Desktop Landing Page — Scroll navigation,
+   Interactive Laravel / API / Database Studios, i18n & ⌘K
    ========================================================================== */
 
-const RELEASE_URL = 'https://github.com/rullyarifiandi/asterisk-desktop/releases/tag/v0.3.25';
+import { DICT } from './language.js?v=050';
+import { initMarks } from './mark.js';
+import { initMedia, mediaLabels, syncMotion } from './media.js?v=050';
+import { renderRelease } from './release.js?v=050';
+import { collections, dataTools, enhancePanels } from './workbench.js';
+
 const REPO_URL = 'https://github.com/rullyarifiandi/asterisk-desktop';
 
-/* ==================== BILINGUAL DICTIONARY (EN / ID) ==================== */
-const DICT = {
-  en: {
-    skip: 'Skip to main content',
-    'nav.engine': 'Engine',
-    'nav.map': 'Project Map',
-    'nav.features': 'Features',
-    'nav.ecosystem': 'Ecosystem',
-    'nav.themes': 'Themes',
-    'nav.search': 'Quick jump',
-    'nav.download': 'Download',
-    'hero.badge': 'Asterisk Desktop v0.3.25 — macOS, Windows & Linux',
-    'hero.title': 'Your entire local stack.<br><span class="amber-gradient-text">Zero Docker bloat.</span>',
-    'hero.subtitle': 'One fast native workspace for local .test HTTPS sites, portable PHP, Node, Bun, Python & Go runtimes, PostgreSQL, Redis, Mailpit, live logs, and an integrated MCP AI bridge.',
-    'hero.ctaPrimary': 'Download v0.3.25',
-    'hero.ctaSecondary': 'View on GitHub',
-    'hero.fact1': 'Runtimes & Services',
-    'hero.fact2': 'Integrated Modules',
-    'hero.fact3': 'Native Supervisor',
-    'hero.fact4': 'No Account Required',
-    'app.workspace': 'Workspace',
-    'app.tryToggle': 'Click rows to toggle',
-    'engine.eyebrow': 'NATIVE GO SUPERVISOR',
-    'engine.title': 'Instant local stack without burning your battery.',
-    'engine.lead': 'Asterisk runs portable native binaries managed directly by a lightweight Go supervisor daemon. No virtual machines, no Docker Desktop memory tax, no sync lag on macOS or Windows.',
-    'engine.m1': 'Idle Supervisor RAM',
-    'engine.m2': 'Cold Stack Boot',
-    'engine.m3': 'Filesystem I/O Speed',
-    'engine.p1': 'SHA-256 / SHA3 Verified Downloads',
-    'engine.p2': '100% Offline-Ready Runtimes',
-    'engine.p3': 'SQLite Local Profile',
-    'map.eyebrow': 'DASHBOARD → PROJECT MAP',
-    'map.title': 'See every site, port, and service wired together live.',
-    'map.lead': 'Inspect how your local .test projects connect to Nginx or Caddy, PHP-FPM, PostgreSQL, Redis, and Mailpit. Click any node below to view live ports, memory, and status.',
-    'features.eyebrow': '15 WORKSPACE MODULES',
-    'features.title': 'Everything you switch windows for, unified in one place.',
-    'features.lead': 'From zero-config .test HTTPS domains and pgvector databases to Mailpit, Var Dumps, AI MCP connections, and TypeScript extensions.',
-    'tabs.sites': 'Sites & HTTPS',
-    'tabs.databases': 'Databases',
-    'tabs.devtools': 'Logs & Mailpit',
-    'tabs.ai': 'AI & MCP',
-    'tabs.extensions': 'Extensions v2',
-    'tabs.deploy': 'SSH & Sharing',
-    'eco.eyebrow': 'PORTABLE RUNTIMES & TOOLS',
-    'eco.title': '56+ runtimes, databases, and tools — versioned per project.',
-    'eco.all': 'All',
-    'eco.web': 'Web',
-    'eco.runtime': 'Runtimes',
-    'eco.data': 'Databases',
-    'eco.search': 'Search & Mail',
-    'eco.ai': 'AI & Tools',
-    'eco.framework': 'Frameworks',
-    'themes.eyebrow': 'BUILT-IN THEME STUDIO',
-    'themes.title': 'Crafted in Amber Glass — or make it yours.',
-    'themes.lead': 'Asterisk ships with Amber Glass (Light & Dark) by default alongside Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, and Sakuga presets — plus compact density, RTL, and reduced-motion support.',
-    'dl.eyebrow': 'RELEASE v0.3.25 · FREE & LOCAL-FIRST',
-    'dl.title': 'Ready to ditch local stack clutter?',
-    'dl.lead': 'No sign-up, no telemetry, no Docker VM overhead. Grab Asterisk Desktop v0.3.25 for your platform and spin up your first .test site in seconds.',
-    'dl.recommended': 'Detected OS',
-    'dl.btnMac': 'Download for macOS →',
-    'dl.btnWin': 'Download for Windows →',
-    'dl.btnLinux': 'Download for Linux →',
-    'footer.note': 'Local development environment manager crafted by Rully Arifiandi.',
-    'footer.releases': 'Releases v0.3.25',
-    'footer.extensions': 'Extensions',
-    'footer.audit': 'License Audit',
-    'footer.licenses': 'Licenses & Attribution',
-    'footer.legal': 'Third-party runtimes, databases, and tools are distributed under their respective upstream open-source licenses (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). This product includes PHP software, freely available from <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. All trademarks belong to their respective owners.',
-    'lic.eyebrow': 'COMPLIANCE & ATTRIBUTION',
-    'lic.title': 'Open-Source & Runtime Licenses',
-    'lic.intro': 'Asterisk Desktop orchestrates portable native binaries and upstream open-source components. Every runtime archive preserves its upstream license, copyright notice, and corresponding source availability where required.',
-    'lic.phpHeading': 'PHP License Acknowledgement',
-    'lic.agplNote': 'Matching source archives maintained',
-    'lic.gplNote': 'Source availability preserved',
-    'lic.permNote': 'Upstream notices retained',
-    'lic.trademark': 'All third-party product names, logos, and brands are property of their respective owners. Their appearance on this page denotes compatibility and runtime support only, and does not imply endorsement.',
-    'lic.btnAudit': 'Read Full License Audit →',
-    'lic.btnCsv': 'Archive Inventory CSV →',
-  },
-  id: {
-    skip: 'Lompat ke konten utama',
-    'nav.engine': 'Mesin',
-    'nav.map': 'Peta Proyek',
-    'nav.features': 'Fitur',
-    'nav.ecosystem': 'Ekosistem',
-    'nav.themes': 'Tema',
-    'nav.search': 'Cari cepat',
-    'nav.download': 'Unduh',
-    'hero.badge': 'Asterisk Desktop v0.3.25 — macOS, Windows & Linux',
-    'hero.title': 'Seluruh stack lokal Anda.<br><span class="amber-gradient-text">Tanpa bloat Docker.</span>',
-    'hero.subtitle': 'Satu workspace desktop native yang cepat untuk domain lokal .test HTTPS, runtime portabel PHP, Node, Bun, Python & Go, PostgreSQL, Redis, Mailpit, live log, hingga jembatan MCP AI bawaan.',
-    'hero.ctaPrimary': 'Unduh v0.3.25',
-    'hero.ctaSecondary': 'Lihat di GitHub',
-    'hero.fact1': 'Runtime & Layanan',
-    'hero.fact2': 'Modul Terpadu',
-    'hero.fact3': 'Supervisor Native',
-    'hero.fact4': 'Tanpa Login Akun',
-    'app.workspace': 'Workspace',
-    'app.tryToggle': 'Klik baris untuk toggle',
-    'engine.eyebrow': 'SUPERVISOR GO NATIVE',
-    'engine.title': 'Stack lokal instan tanpa menguras RAM dan baterai.',
-    'engine.lead': 'Asterisk menjalankan binary native portabel yang dikelola langsung oleh daemon supervisor Go yang ringan. Tanpa VM, tanpa beban RAM Docker Desktop, dan tanpa lag sinkronisasi file.',
-    'engine.m1': 'RAM Idle Supervisor',
-    'engine.m2': 'Waktu Boot Stack',
-    'engine.m3': 'Kecepatan I/O Disk',
-    'engine.p1': 'Unduhan Terverifikasi SHA-256 / SHA3',
-    'engine.p2': '100% Runtime Siap Offline',
-    'engine.p3': 'Profil Lokal SQLite',
-    'map.eyebrow': 'DASHBOARD → PETA PROYEK',
-    'map.title': 'Lihat setiap situs, port, dan layanan terhubung secara langsung.',
-    'map.lead': 'Pantau bagaimana proyek lokal .test Anda terhubung ke Nginx atau Caddy, PHP-FPM, PostgreSQL, Redis, dan Mailpit. Klik node di bawah untuk melihat port, memori, dan statusnya.',
-    'features.eyebrow': '15 MODUL WORKSPACE',
-    'features.title': 'Semua alat yang biasanya terpisah, kini menyatu rapi.',
-    'features.lead': 'Mulai dari domain .test HTTPS otomatis dan database pgvector, hingga Mailpit, Var Dumps, koneksi AI MCP, dan platform ekstensi TypeScript.',
-    'tabs.sites': 'Sites & HTTPS',
-    'tabs.databases': 'Database',
-    'tabs.devtools': 'Log & Mailpit',
-    'tabs.ai': 'AI & MCP',
-    'tabs.extensions': 'Ekstensi v2',
-    'tabs.deploy': 'SSH & Sharing',
-    'eco.eyebrow': 'RUNTIME & ALAT PORTABEL',
-    'eco.title': '56+ runtime, database, dan alat — versi terpisah per proyek.',
-    'eco.all': 'Semua',
-    'eco.web': 'Web',
-    'eco.runtime': 'Runtime',
-    'eco.data': 'Database',
-    'eco.search': 'Search & Mail',
-    'eco.ai': 'AI & Alat',
-    'eco.framework': 'Framework',
-    'themes.eyebrow': 'THEME STUDIO BAWAAN',
-    'themes.title': 'Dirancang dalam Amber Glass — atau sesuaikan gaya Anda.',
-    'themes.lead': 'Asterisk hadir dengan preset bawaan Amber Glass (Light & Dark) bersama Classic, Aqua, Editorial, Ledger, Arcade, Cyberpunk, dan Sakuga — lengkap dengan compact density, RTL, dan reduced-motion.',
-    'dl.eyebrow': 'RILIS v0.3.25 · GRATIS & LOCAL-FIRST',
-    'dl.title': 'Siap tinggalkan kerumitan setup stack lokal?',
-    'dl.lead': 'Tanpa registrasi, tanpa telemetri, tanpa overhead VM Docker. Unduh Asterisk Desktop v0.3.25 untuk sistem operasi Anda dan jalankan situs .test pertama dalam hitungan detik.',
-    'dl.recommended': 'OS Terdeteksi',
-    'dl.btnMac': 'Unduh untuk macOS →',
-    'dl.btnWin': 'Unduh untuk Windows →',
-    'dl.btnLinux': 'Unduh untuk Linux →',
-    'footer.note': 'Pengelola lingkungan pengembangan lokal yang dikembangkan oleh Rully Arifiandi.',
-    'footer.releases': 'Rilis v0.3.25',
-    'footer.extensions': 'Ekstensi',
-    'footer.audit': 'Audit Lisensi',
-    'footer.licenses': 'Lisensi & Atribusi',
-    'footer.legal': 'Seluruh runtime, database, dan alat pihak ketiga didistribusikan mengikuti lisensi open-source masing-masing (GPL, AGPLv3, BSD, MIT, Apache-2.0, PostgreSQL, PHP License, Public Domain). Produk ini mencakup perangkat lunak PHP yang tersedia bebas di <a href="http://www.php.net/software/" target="_blank" rel="noopener noreferrer">php.net/software/</a>. Seluruh merek dagang adalah milik pemegang haknya masing-masing.',
-    'lic.eyebrow': 'KEPATUHAN & ATRIBUSI',
-    'lic.title': 'Lisensi Open-Source & Runtime',
-    'lic.intro': 'Asterisk Desktop mengelola binary native portabel dan komponen open-source upstream. Setiap arsip runtime mempertahankan berkas lisensi, pemberitahuan hak cipta, dan ketersediaan kode sumber sesuai ketentuan lisensinya.',
-    'lic.phpHeading': 'Atribusi Resmi PHP License',
-    'lic.agplNote': 'Arsip kode sumber padanan tetap dijaga',
-    'lic.gplNote': 'Ketersediaan kode sumber tetap dijaga',
-    'lic.permNote': 'Pemberitahuan lisensi upstream dipertahankan',
-    'lic.trademark': 'Seluruh nama produk, logo, dan merek pihak ketiga adalah milik masing-masing pemegangnya. Pencantumannya di halaman ini hanya menunjukkan kompatibilitas dan dukungan runtime, bukan bentuk afiliasi atau dukungan resmi.',
-    'lic.btnAudit': 'Baca Audit Lisensi Lengkap →',
-    'lic.btnCsv': 'Inventaris Arsip CSV →',
-  },
-};
-
-/* ==================== STATE ==================== */
 let currentLang = document.documentElement.getAttribute('data-lang') || 'en';
 let currentTheme = document.documentElement.getAttribute('data-theme') || 'amber-dark';
 let currentAppView = 'dashboard';
+let currentLaravelStep = 0;
+let laravelPickedAt;
+function pickLaravelStep(step) {
+  laravelPickedAt = window.scrollY;
+  renderLaravelStage(step);
+}
+let currentApiTab = 'collections';
+let currentDbTab = 'explorer';
 let currentFeatureTab = 'sites';
-let currentEcoCat = 'all';
+let ecoVisible = false;
+let heroApiSentCount = 0;
+let selectedSchemaTable = 'orders';
+let selectedOctaneDriver = 'frankenphp';
+let laravelN1Fixed = false;
+const dbToolsState = { pgvector: true, postgis: true };
 
 const servicesState = [
   { id: 'nginx', name: 'Nginx', version: '1.27.4', port: '80 / 443', ram: 18, tone: '#34d399', running: true, role: 'Web Server' },
   { id: 'php', name: 'PHP-FPM', version: '8.4.5', port: '9084', ram: 42, tone: '#f59847', running: true, role: 'Runtime' },
-  { id: 'postgresql', name: 'PostgreSQL', version: '17.4', port: '5432', ram: 76, tone: '#60a5fa', running: true, role: 'Database · pgvector' },
-  { id: 'redis', name: 'Redis', version: '7.4.2', port: '6379', ram: 11, tone: '#ff6028', running: true, role: 'Cache & Queue' },
+  { id: 'postgresql', name: 'PostgreSQL', version: '17.4', port: '5432', ram: 76, tone: '#60a5fa', running: true, role: 'Database - pgvector' },
+  { id: 'redis', name: 'Redis', version: '7.4.2', port: '6379', ram: 11, tone: '#ff6028', running: true, role: 'Cache & Streams' },
   { id: 'mailpit', name: 'Mailpit', version: '1.23.0', port: '1025 / 8025', ram: 37, tone: '#2dd4bf', running: true, role: 'SMTP Catcher' },
   { id: 'ollama', name: 'Ollama', version: '0.6.2', port: '11434', ram: 190, tone: '#f4bd76', running: false, role: 'Local AI Models' },
 ];
 
 const sitesData = [
-  { domain: 'commerce.test', stack: 'Laravel 12 · PHP 8.4', route: 'https://commerce.test', status: 'Running', tls: 'mkcert TLS 1.3' },
-  { domain: 'studio.test', stack: 'Next.js 15 · Bun 1.2', route: 'https://studio.test', status: 'Running', tls: 'mkcert TLS 1.3' },
-  { domain: 'api.internal.test', stack: 'Go 1.25 · PostgreSQL 17', route: 'https://api.internal.test', status: 'Running', tls: 'mkcert TLS 1.3' },
-  { domain: 'blog.test', stack: 'WordPress 6.7 · PHP 8.3', route: 'https://blog.test', status: 'Stopped', tls: 'mkcert TLS 1.3' },
+  { domain: 'commerce.test', stack: 'Laravel 12 - Octane FrankenPHP - PHP 8.4', route: 'https://commerce.test', status: 'Running', tls: 'mkcert TLS 1.3' },
+  { domain: 'studio.test', stack: 'Next.js 15 - Bun 1.2', route: 'https://studio.test', status: 'Running', tls: 'mkcert TLS 1.3' },
+  { domain: 'api.internal.test', stack: 'Go 1.25 - PostgreSQL 17 - OTLP', route: 'https://api.internal.test', status: 'Running', tls: 'mkcert TLS 1.3' },
+  { domain: 'blog.test', stack: 'WordPress 6.7 - PHP 8.3', route: 'https://blog.test', status: 'Stopped', tls: 'mkcert TLS 1.3' },
 ];
 
 /* ==================== INLINE SVG LOADER (CACHED) ==================== */
@@ -202,8 +62,8 @@ async function getIconSvg(name) {
   }
 }
 
-async function hydrateStaticIcons() {
-  const slots = document.querySelectorAll('[data-svg-icon]');
+async function hydrateStaticIcons(parent = document) {
+  const slots = parent.querySelectorAll('[data-svg-icon]');
   await Promise.all(
     Array.from(slots).map(async (el) => {
       el.innerHTML = await getIconSvg(el.dataset.svgIcon);
@@ -211,7 +71,7 @@ async function hydrateStaticIcons() {
   );
 }
 
-/* ==================== LANGUAGE (AUTO-DETECT + TOGGLE) ==================== */
+/* ==================== LANGUAGE & THEME ==================== */
 function applyLanguage(lang, persist = false) {
   currentLang = lang === 'id' ? 'id' : 'en';
   document.documentElement.setAttribute('lang', currentLang);
@@ -232,14 +92,20 @@ function applyLanguage(lang, persist = false) {
 
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.setLang === currentLang);
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
   });
 
+  renderLaravelStage(currentLaravelStep, false);
+  renderApiStudio(currentApiTab, false);
+  renderDbStudio(currentDbTab, false);
   renderFeatureTab(currentFeatureTab, false);
   renderNodeInspector(selectedNodeId);
-  applyDetectedOsLabel();
+  renderRelease(currentLang);
+  mediaLabels();
+  renderAppPane(currentAppView, false);
+  moveTabIndicator(document.querySelector('.feature-tab.is-active'));
 }
 
-/* ==================== THEME (AMBER DARK / LIGHT) ==================== */
 function applyTheme(theme, persist = false) {
   currentTheme = theme === 'amber-light' ? 'amber-light' : 'amber-dark';
   document.documentElement.setAttribute('data-theme', currentTheme);
@@ -250,44 +116,28 @@ function applyTheme(theme, persist = false) {
   }
 }
 
-/* ==================== OS AUTO-DETECTION ==================== */
-let detectedOs = 'mac';
-
-function detectUserOS() {
-  const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
-  if (ua.includes('win')) return 'win';
-  if (ua.includes('linux') || ua.includes('x11')) return 'linux';
-  return 'mac';
-}
-
-function applyDetectedOsLabel() {
-  const labelEl = document.getElementById('hero-download-label');
-  const osNames = { mac: 'macOS', win: 'Windows', linux: 'Linux' };
-  if (labelEl) {
-    labelEl.textContent =
-      currentLang === 'id'
-        ? `Unduh untuk ${osNames[detectedOs]} (v0.3.25)`
-        : `Download for ${osNames[detectedOs]} (v0.3.25)`;
-  }
-
-  document.querySelectorAll('.os-card').forEach((card) => {
-    const match = card.dataset.os === detectedOs;
-    card.classList.toggle('is-recommended', match);
-    const badge = card.querySelector('.os-rec-badge');
-    if (badge) badge.hidden = !match;
-  });
-}
-
-/* ==================== 1. INTERACTIVE HERO APP FRAME ==================== */
+/* ==================== 1. INTERACTIVE HERO APP FRAME (7 VIEWS) ==================== */
 function updateHeaderCounters() {
   const running = servicesState.filter((s) => s.running);
-  const totalRam = running.reduce((sum, s) => sum + s.ram, 0) + 48; // +48 MB Go supervisor
+
   const countEl = document.getElementById('app-running-count');
-  const ramEl = document.getElementById('app-total-ram');
   const chipEl = document.getElementById('sidebar-svc-chip');
   if (countEl) countEl.textContent = `${running.length} running`;
-  if (ramEl) ramEl.textContent = `${totalRam} MB`;
   if (chipEl) chipEl.textContent = String(running.length);
+}
+
+// A quick tab or locale change supersedes the outgoing panel.
+const panelTimers = new WeakMap();
+function swapPanel(panel, draw, animate) {
+  clearTimeout(panelTimers.get(panel));
+  const finish = () => {
+    draw();
+    panel.classList.remove('is-swapping');
+    panelTimers.delete(panel);
+  };
+  if (!animate || syncMotion()) return finish();
+  panel.classList.add('is-swapping');
+  panelTimers.set(panel, setTimeout(finish, 115));
 }
 
 function renderAppPane(view, animate = true) {
@@ -296,27 +146,35 @@ function renderAppPane(view, animate = true) {
   const crumb = document.getElementById('app-breadcrumb');
   if (!pane) return;
 
-  const titles = { dashboard: 'Dashboard', sites: 'Sites', services: 'Services', mailpit: 'Mailpit', logs: 'Logs' };
+  const titles = {
+    dashboard: 'Dashboard',
+    sites: 'Sites',
+    services: 'Services',
+    api: 'API Studio',
+    database: 'Database Explorer',
+    mailpit: 'Mailpit',
+    logs: 'Logs',
+  };
   if (crumb) crumb.textContent = titles[view] || 'Dashboard';
 
   const draw = () => {
     const runningCount = servicesState.filter((s) => s.running).length;
-    const totalRam = servicesState.filter((s) => s.running).reduce((sum, s) => sum + s.ram, 0) + 48;
+    const totalRam = servicesState.filter((s) => s.running).reduce((sum, s) => sum + s.ram, 0);
 
     if (view === 'dashboard') {
       pane.innerHTML = `
         <div class="pane-head">
           <div>
             <h3>Local Stack Overview</h3>
-            <p class="pane-sub">Go supervisor healthy · Wildcard .test DNS active</p>
+            <p class="pane-sub">Go supervisor healthy - Wildcard *.test DNS active - Laravel Octane ready</p>
           </div>
           <span class="state-chip state-chip--running"><span class="status-dot"></span> All healthy</span>
         </div>
         <div class="stat-strip">
           <div class="stat-tile"><div class="stat-tile-label">Active Services</div><div class="stat-tile-val mono">${runningCount} / ${servicesState.length}</div></div>
-          <div class="stat-tile"><div class="stat-tile-label">Total Memory</div><div class="stat-tile-val mono">${totalRam} MB</div></div>
+          <div class="stat-tile"><div class="stat-tile-label">Memory · demo</div><div class="stat-tile-val mono">${totalRam} MB</div></div>
           <div class="stat-tile"><div class="stat-tile-label">Local Sites</div><div class="stat-tile-val mono">3 HTTPS</div></div>
-          <div class="stat-tile"><div class="stat-tile-label">Web Server</div><div class="stat-tile-val mono">Nginx 1.27</div></div>
+          <div class="stat-tile"><div class="stat-tile-label">Laravel Stack</div><div class="stat-tile-val mono">Octane + WS</div></div>
         </div>
         <div class="app-rows">
           ${servicesState.slice(0, 4).map((s) => `
@@ -325,7 +183,7 @@ function renderAppPane(view, animate = true) {
                 <span class="row-mark" style="--row-tone:${s.tone}"><span class="mono" style="font-size:11px;font-weight:700">${s.name.slice(0, 2).toUpperCase()}</span></span>
                 <div>
                   <span class="row-title">${s.name} <span class="mono muted" style="font-weight:500">${s.version}</span></span>
-                  <span class="row-meta mono">:${s.port} · ${s.running ? s.ram + ' MB' : '0 MB'} · ${s.role}</span>
+                  <span class="row-meta mono">:${s.port} - ${s.running ? s.ram + ' MB' : '0 MB'} - ${s.role}</span>
                 </div>
               </div>
               <div class="app-row-right">
@@ -352,7 +210,7 @@ function renderAppPane(view, animate = true) {
                 <span class="row-mark" style="--row-tone:${s.tone}"><span class="mono" style="font-size:11px;font-weight:700">${s.name.slice(0, 2).toUpperCase()}</span></span>
                 <div>
                   <span class="row-title">${s.name} <span class="mono muted">${s.version}</span></span>
-                  <span class="row-meta mono">Port ${s.port} · ${s.role}</span>
+                  <span class="row-meta mono">Port ${s.port} - ${s.role}</span>
                 </div>
               </div>
               <div class="app-row-right">
@@ -380,7 +238,7 @@ function renderAppPane(view, animate = true) {
                 <span class="row-mark" style="--row-tone:#60a5fa"><span class="mono" style="font-size:11px;font-weight:700">HTTPS</span></span>
                 <div>
                   <span class="row-title">${site.domain}</span>
-                  <span class="row-meta mono">${site.stack} · ${site.tls}</span>
+                  <span class="row-meta mono">${site.stack} - ${site.tls}</span>
                 </div>
               </div>
               <div class="app-row-right">
@@ -390,12 +248,65 @@ function renderAppPane(view, animate = true) {
           `).join('')}
         </div>
       `;
+    } else if (view === 'api') {
+      const ms = (11.8 + (heroApiSentCount % 4) * 1.4).toFixed(1);
+      const reqId = `req_94f2${81 + heroApiSentCount}`;
+      pane.innerHTML = `
+        <div class="pane-head">
+          <div>
+            <h3>API Studio - commerce.test</h3>
+            <p class="pane-sub">OAuth 2.0 PKCE - Contract Check - Correlated with Laravel Inspector</p>
+          </div>
+          <button type="button" class="svc-toggle-btn svc-toggle-btn--start" data-hero-send-api>Send Request ↵</button>
+        </div>
+        <div class="app-rows">
+          <div class="app-row">
+            <div class="app-row-left">
+              <span class="method-pill method-post">POST</span>
+              <span class="mono" style="font-size:0.8rem">https://commerce.test/api/orders</span>
+            </div>
+            <div class="app-row-right">
+              <span class="state-chip state-chip--running mono">201 Created · ${ms}ms</span>
+            </div>
+          </div>
+        </div>
+        <pre class="code-diff">{
+  "id": 1042,
+  <span class="diff-add">"status": "paid",</span>
+  "total": 275000,
+  "currency": "IDR"
+}</pre>
+        <span class="row-meta mono">Request Inspector · ${reqId}</span>
+      `;
+    } else if (view === 'database') {
+      pane.innerHTML = `
+        <div class="pane-head">
+          <div>
+            <h3>PostgreSQL 17 - commerce_local</h3>
+            <p class="pane-sub">Read-only safe transaction - pgvector &amp; PostGIS enabled</p>
+          </div>
+          <span class="state-chip state-chip--running mono">4.1 ms - 4 rows</span>
+        </div>
+        <div class="sql-table-wrap">
+          <table class="sql-table">
+            <thead>
+              <tr><th>id</th><th>email</th><th>plan</th><th>embedding</th><th>status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>101</td><td>nadia@example.test</td><td>pro_annual</td><td class="accent-text">vector(1536)</td><td>active</td></tr>
+              <tr><td>102</td><td>bima@studio.test</td><td>team_seat</td><td class="accent-text">vector(1536)</td><td>active</td></tr>
+              <tr><td>103</td><td>sari@api.test</td><td>starter</td><td class="accent-text">vector(1536)</td><td>trial</td></tr>
+              <tr><td>104</td><td>raka@commerce.test</td><td>enterprise</td><td class="accent-text">vector(1536)</td><td>active</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
     } else if (view === 'mailpit') {
       pane.innerHTML = `
         <div class="pane-head">
           <div>
             <h3>Mailpit Local Inbox</h3>
-            <p class="pane-sub">Zero leaked test emails · SMTP 127.0.0.1:1025</p>
+            <p class="pane-sub">Zero leaked test emails - SMTP 127.0.0.1:1025</p>
           </div>
           <span class="mono pane-sub">3 captured</span>
         </div>
@@ -404,8 +315,8 @@ function renderAppPane(view, animate = true) {
             <div class="app-row-left">
               <span class="row-mark" style="--row-tone:#2dd4bf"><span class="mono" style="font-size:11px;font-weight:700">SMTP</span></span>
               <div>
-                <span class="row-title">Verify your email address — commerce.test</span>
-                <span class="row-meta mono">to: dev@commerce.test · 12s ago · HTML + Plain</span>
+                <span class="row-title">Receipt for order #1042</span>
+                <span class="row-meta mono">to: nadia@example.test - 12s ago - HTML + Plain</span>
               </div>
             </div>
             <span class="state-chip state-chip--running">200 OK</span>
@@ -414,8 +325,8 @@ function renderAppPane(view, animate = true) {
             <div class="app-row-left">
               <span class="row-mark" style="--row-tone:#2dd4bf"><span class="mono" style="font-size:11px;font-weight:700">SMTP</span></span>
               <div>
-                <span class="row-title">Invoice #INV-2026-0842 paid</span>
-                <span class="row-meta mono">to: billing@studio.test · 4m ago · 1 attachment</span>
+                <span class="row-title">Invoice #INV-2026-1042 paid</span>
+                <span class="row-meta mono">to: nadia@example.test - 4m ago - 1 attachment</span>
               </div>
             </div>
             <span class="state-chip state-chip--running">200 OK</span>
@@ -425,7 +336,7 @@ function renderAppPane(view, animate = true) {
               <span class="row-mark" style="--row-tone:#2dd4bf"><span class="mono" style="font-size:11px;font-weight:700">SMTP</span></span>
               <div>
                 <span class="row-title">Password reset notification</span>
-                <span class="row-meta mono">to: admin@api.internal.test · 18m ago</span>
+                <span class="row-meta mono">to: admin@api.internal.test - 18m ago</span>
               </div>
             </div>
             <span class="state-chip state-chip--running">200 OK</span>
@@ -437,35 +348,559 @@ function renderAppPane(view, animate = true) {
         <div class="pane-head">
           <div>
             <h3>Supervisor Live Stream</h3>
-            <p class="pane-sub">Unified stdout/stderr across web servers, workers &amp; runtimes</p>
+            <p class="pane-sub">Unified stdout/stderr across web servers, workers &amp; OTLP receiver</p>
           </div>
           <span class="state-chip state-chip--running"><span class="status-dot"></span> Tailing</span>
         </div>
         <pre class="log-viewer"><span class="log-dim">22:31:04.108</span> <span class="log-amber">[supervisor]</span> started nginx@1.27.4 on :80, :443 (pid 48102, 18 MB)
-<span class="log-dim">22:31:04.142</span> <span class="log-amber">[supervisor]</span> started php-fpm@8.4.5 on 127.0.0.1:9084 (pid 48119)
-<span class="log-dim">22:31:04.219</span> <span class="log-ok">[https]</span>      trusted mkcert wildcard certificate for *.test
+<span class="log-dim">22:31:04.142</span> <span class="log-amber">[octane]</span>     frankenphp worker pool ready for commerce.test (4 workers)
+<span class="log-dim">22:31:04.219</span> <span class="log-ok">[reverb]</span>     WSS proxy active at wss://commerce.test/app
 <span class="log-dim">22:31:04.301</span> <span class="log-ok">[postgres]</span>   ready on :5432 (extensions: pgvector, postgis)
-<span class="log-dim">22:31:05.014</span> <span class="log-amber">[mcp-bridge]</span> client connected: scoped to commerce.test (read/logs)
-<span class="log-dim">22:31:06.482</span> <span class="log-ok">[nginx]</span>      GET https://commerce.test/api/products 200 14.2ms</pre>
+<span class="log-dim">22:31:05.014</span> <span class="log-amber">[otlp]</span>       trace 8f3a1c captured (5 spans - 24.6ms - 0 errors)
+<span class="log-dim">22:31:06.482</span> <span class="log-ok">[laravel]</span>    POST /api/orders 201 11.8ms (4 SQL queries)</pre>
       `;
     }
 
     updateHeaderCounters();
   };
 
-  if (!animate) {
-    draw();
-    return;
-  }
-
-  pane.classList.add('is-swapping');
-  setTimeout(() => {
-    draw();
-    pane.classList.remove('is-swapping');
-  }, 115);
+  swapPanel(pane, draw, animate);
 }
 
-/* ==================== 3. INTERACTIVE PROJECT MAP ==================== */
+/* ==================== 3. LARAVEL PRECISION SPINE & DRAMATIC STAGE ==================== */
+function layoutLaravelTimelineSpine() {
+  const container = document.getElementById('laravel-story-steps');
+  const track = document.getElementById('laravel-rail-track');
+  if (!container || !track) return;
+  const orbs = container.querySelectorAll('.story-orb');
+  if (orbs.length < 2) return;
+
+  const cr = container.getBoundingClientRect();
+  const first = orbs[0].getBoundingClientRect();
+  const last = orbs[orbs.length - 1].getBoundingClientRect();
+  const centerX = first.left - cr.left + first.width / 2;
+  const startY = first.top - cr.top + first.height / 2;
+  const endY = last.top - cr.top + last.height / 2;
+
+  track.style.left = `${centerX.toFixed(1)}px`;
+  track.style.top = `${startY.toFixed(1)}px`;
+  track.style.height = `${Math.max(0, endY - startY).toFixed(1)}px`;
+}
+
+function renderLaravelStage(stepIndex, animate = true) {
+  currentLaravelStep = stepIndex;
+  const body = document.getElementById('laravel-stage-body');
+  const crumb = document.getElementById('laravel-stage-crumb');
+  const wrap = document.getElementById('laravel-stage-wrap');
+  const prog = document.getElementById('laravel-stage-progress');
+  if (!body) return;
+
+  const isId = currentLang === 'id';
+  const crumbs = [
+    'LaravelSpace / commerce.test - Runtime',
+    'LaravelTools / Octane & Reverb Setup',
+    'LaravelSpace / Request Waterfall & N+1',
+    'LaravelSpace / Runners, Mailpit & Dumps',
+  ];
+  if (crumb) crumb.textContent = crumbs[stepIndex] || crumbs[0];
+  if (wrap) wrap.dataset.chapter = String(stepIndex);
+  if (prog) prog.style.transform = `scaleX(${(stepIndex + 1) / 4})`;
+
+  document.querySelectorAll('[data-story-step]').forEach((el) => {
+    const idx = Number(el.dataset.storyStep);
+    el.classList.toggle('is-active', idx === stepIndex);
+    el.classList.toggle('is-past', idx < stepIndex);
+  });
+  document.querySelectorAll('[data-laravel-jump]').forEach((btn) => {
+    const selected = Number(btn.dataset.laravelJump) === stepIndex;
+    btn.classList.toggle('is-active', selected);
+    btn.setAttribute('role','tab');
+    btn.setAttribute('aria-selected',String(selected));
+    btn.setAttribute('aria-label',crumbs[Number(btn.dataset.laravelJump)]);
+  });
+
+  const octaneMeta = {
+    frankenphp: { label: 'FrankenPHP', workers: '4 workers - HTTP/3' },
+    swoole: { label: 'Swoole', workers: '8 coroutines - TCP' },
+    roadrunner: { label: 'RoadRunner', workers: '4 Go workers' },
+  };
+  const oct = octaneMeta[selectedOctaneDriver] || octaneMeta.frankenphp;
+
+  const views = [
+    // Step 0: .test HTTPS + Isolated PHP
+    `
+      <div class="pane-head">
+        <div>
+          <h3>commerce.test - Laravel 12.x</h3>
+          <p class="pane-sub">${isId ? 'DNS *.test otomatis - Sertifikat TLS 1.3 tepercaya' : 'Automatic *.test DNS - Trusted TLS 1.3 certificate'}</p>
+        </div>
+        <span class="state-chip state-chip--running"><span class="status-dot"></span> HTTPS Ready</span>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-tile"><div class="stat-tile-label">PHP Runtime</div><div class="stat-tile-val mono">8.4.5 FPM</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Node / Vite</div><div class="stat-tile-val mono">22.14 LTS</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Package Mgr</div><div class="stat-tile-val mono">Composer 2.8</div></div>
+      </div>
+      <div class="app-rows">
+        <div class="app-row">
+          <div><span class="row-title">https://commerce.test</span><span class="row-meta mono">Nginx 1.27 → PHP-FPM :9084 - mkcert trusted</span></div>
+          <span class="state-chip state-chip--running">200 OK</span>
+        </div>
+        <div class="app-row">
+          <div><span class="row-title">Environment Readiness</span><span class="row-meta mono">.env synced - APP_KEY valid - DB_PORT=5432</span></div>
+          <span class="state-chip state-chip--running">Passed</span>
+        </div>
+        <div class="app-row">
+          <div><span class="row-title">Isolated Project PATH</span><span class="row-meta mono">php, composer, pie, artisan scoped to project</span></div>
+          <span class="mono row-meta">0 conflicts</span>
+        </div>
+      </div>
+    `,
+    // Step 1: Interactive One-click Octane & Reverb
+    `
+      <div class="pane-head">
+        <div>
+          <h3>Laravel Octane &amp; Reverb</h3>
+          <p class="pane-sub">${isId ? 'Pilih driver Octane - Backup otomatis .env & config' : 'Switch Octane driver - Automatic .env & config backup'}</p>
+        </div>
+        <div class="octane-switcher" role="group" aria-label="Octane driver">
+          <button type="button" class="octane-btn ${selectedOctaneDriver === 'frankenphp' ? 'is-active' : ''}" data-octane-driver="frankenphp">FrankenPHP</button>
+          <button type="button" class="octane-btn ${selectedOctaneDriver === 'swoole' ? 'is-active' : ''}" data-octane-driver="swoole">Swoole</button>
+          <button type="button" class="octane-btn ${selectedOctaneDriver === 'roadrunner' ? 'is-active' : ''}" data-octane-driver="roadrunner">RR</button>
+        </div>
+      </div>
+      <div class="app-rows">
+        <div class="app-row">
+          <div>
+            <span class="row-title">laravel/octane - ${oct.label}</span>
+            <span class="row-meta mono">${oct.workers} - Zero-restart worker pool</span>
+          </div>
+          <span class="state-chip state-chip--running">Active</span>
+        </div>
+        <div class="app-row">
+          <div>
+            <span class="row-title">laravel/reverb - WebSockets</span>
+            <span class="row-meta mono">Proxy: wss://commerce.test/app → 127.0.0.1:8080</span>
+          </div>
+          <span class="state-chip state-chip--running">Connected</span>
+        </div>
+        <div class="app-row">
+          <div>
+            <span class="row-title">Pre-Setup Snapshot</span>
+            <span class="row-meta mono">.env - bootstrap/app.php - config/reverb.php</span>
+          </div>
+          <span class="mono accent-text" style="font-size:0.75rem">Saved (0600)</span>
+        </div>
+      </div>
+      <pre class="log-viewer"><span class="log-ok">✓</span> Backup created: backups/commerce-setup-9f2a/
+<span class="log-amber">→</span> php artisan octane:install --server=${selectedOctaneDriver} --no-interaction
+<span class="log-amber">→</span> php artisan install:broadcasting --reverb --without-node
+<span class="log-ok">✓</span> ${oct.label} + Reverb WSS proxy healthy</pre>
+    `,
+    // Step 2: Interactive Request Waterfall & Live N+1 Fix Toggle
+    `
+      <div class="pane-head">
+        <div>
+          <h3>GET /api/orders - Request Waterfall</h3>
+          <p class="pane-sub">${isId ? 'Contoh rekaman SQL dan render Inertia.js' : 'Sample SQL trace and Inertia.js render'}</p>
+        </div>
+        <span class="mono" style="font-weight:700;font-size:0.86rem;color:${laravelN1Fixed ? 'var(--success)' : 'var(--accent-text)'}">${laravelN1Fixed ? '7.6 ms - 3 SQL' : '18.4 ms - 16 SQL'}</span>
+      </div>
+      <div class="alert-banner ${laravelN1Fixed ? 'alert-banner--ok' : ''}">
+        <div>
+          <strong>${laravelN1Fixed ? (isId ? '✓ N+1 Teratasi via Eager Loading' : '✓ N+1 Resolved via Eager Loading') : (isId ? '⚠ Dugaan N+1 Query Terdeteksi (14×)' : '⚠ Suspected N+1 Query Detected (14×)')}</strong>
+          <div class="mono muted" style="font-size:0.73rem;margin-top:3px">${laravelN1Fixed ? "Order::with('items')->latest()->paginate(15) - OrderController.php:62" : 'SELECT * FROM order_items WHERE order_id = ? - OrderController.php:62'}</div>
+        </div>
+        <button type="button" class="svc-toggle-btn ${laravelN1Fixed ? '' : 'svc-toggle-btn--start'}" data-toggle-n1 style="white-space:nowrap">${laravelN1Fixed ? (isId ? 'Ulangi N+1' : 'Simulate N+1') : (isId ? "Terapkan with('items')" : "Fix with('items')")}</button>
+      </div>
+      <div class="wf-list">
+        <div class="wf-row"><span class="mono">Middleware - Auth</span><div class="wf-track"><div class="wf-bar" style="--wf-start:2%;--wf-len:12%;--wf-color:#60a5fa;--wf-delay:0ms"></div></div><span class="mono muted">2.1 ms</span></div>
+        <div class="wf-row"><span class="mono">SQL - orders</span><div class="wf-track"><div class="wf-bar" style="--wf-start:15%;--wf-len:14%;--wf-color:#34d399;--wf-delay:70ms"></div></div><span class="mono muted">2.4 ms</span></div>
+        ${laravelN1Fixed
+          ? `<div class="wf-row"><span class="mono" style="color:var(--success)">SQL - items (×1)</span><div class="wf-track"><div class="wf-bar" style="--wf-start:30%;--wf-len:11%;--wf-color:#34d399;--wf-delay:130ms"></div></div><span class="mono" style="color:var(--success)">1.2 ms</span></div>
+             <div class="wf-row"><span class="mono">Inertia - Render</span><div class="wf-track"><div class="wf-bar" style="--wf-start:42%;--wf-len:14%;--wf-color:#ff6028;--wf-delay:190ms"></div></div><span class="mono muted">1.9 ms</span></div>`
+          : `<div class="wf-row"><span class="mono" style="color:var(--warning)">SQL - items (×14)</span><div class="wf-track"><div class="wf-bar" style="--wf-start:30%;--wf-len:48%;--wf-color:#fbbf24;--wf-delay:130ms"></div></div><span class="mono" style="color:var(--warning)">9.8 ms</span></div>
+             <div class="wf-row"><span class="mono">Inertia - Render</span><div class="wf-track"><div class="wf-bar" style="--wf-start:79%;--wf-len:19%;--wf-color:#ff6028;--wf-delay:190ms"></div></div><span class="mono muted">4.1 ms</span></div>`
+        }
+      </div>
+      <div class="mock-row"><button class="detail-link" data-screenshot="trace">Request Inspector ↗</button><span class="mono accent-text">Demo · ${laravelN1Fixed ? '16 → 3 SQL' : '16 SQL'}</span></div>
+    `,
+    // Step 3: Workers, Mailpit & Var Dumps
+    `
+      <div class="pane-head">
+        <div>
+          <h3>Runners, Mailpit &amp; Var Dumps</h3>
+          <p class="pane-sub">${isId ? 'Satu workspace menggantikan 6 tab terminal terpisah' : 'One unified panel replacing 6 separate terminal tabs'}</p>
+        </div>
+        <span class="state-chip state-chip--running">4 Runners Live</span>
+      </div>
+      <div class="app-rows">
+        <div class="app-row">
+          <div><span class="row-title">php artisan queue:work --tries=3</span><span class="row-meta mono">Redis queue - 24 MB - 142 jobs processed</span></div>
+          <span class="state-chip state-chip--running">Running</span>
+        </div>
+        <div class="app-row">
+          <div><span class="row-title">php artisan schedule:work</span><span class="row-meta mono">Cron runner - Next: invoices:sync in 42s</span></div>
+          <span class="state-chip state-chip--running">Running</span>
+        </div>
+        <div class="app-row">
+          <div><span class="row-title">Vite HMR Dev Server</span><span class="row-meta mono">https://commerce.test - Hot reload active</span></div>
+          <span class="state-chip state-chip--running">Running</span>
+        </div>
+      </div>
+      <div class="mock-row">
+        <div><strong>Var Dump</strong> <span class="mono muted">CheckoutService.php:118</span></div>
+        <span class="mono accent-text">{ total: 275000, currency: "IDR" }</span>
+      </div>
+      <div class="mock-row">
+        <div><button class="detail-link" data-screenshot="mail">Mailpit ↗</button> <span class="mono muted">Order #1042 Confirmed → nadia@example.test</span></div>
+        <span class="state-chip state-chip--running">Captured</span>
+      </div>
+    `,
+  ];
+
+  const draw = () => {
+    body.innerHTML = views[stepIndex] || views[0];
+  };
+
+  swapPanel(body, draw, animate);
+}
+
+/* ==================== 4. API, BROKERS & OTLP STUDIO WORKBENCH ==================== */
+function renderApiStudio(tabKey, animate = true) {
+  currentApiTab = tabKey;
+  const stage = document.getElementById('api-studio-stage');
+  if (!stage) return;
+  const isId = currentLang === 'id';
+
+  const content = {
+    collections: collections(isId),
+    client: {
+      eyebrow: isId ? 'MULTI-PROTOKOL + AUTH + DIFF' : 'MULTI-PROTOCOL + AUTH + DIFF',
+      title: isId ? 'HTTP, GraphQL, WS, SSE & gRPC dengan JSON Baseline Diff.' : 'HTTP, GraphQL, WS, SSE & gRPC with JSON Baseline Diff.',
+      desc: isId
+        ? 'Kirim request multi-tab lintas proyek dengan OAuth 2.0 PKCE, Cookie Jar terisolasi, unggahan multipart, dan generator kode (cURL, JS, PHP, Python, Go). Bandingkan perubahan JSON terhadap baseline secara instan.'
+        : 'Run multi-tab requests across projects with OAuth 2.0 PKCE, isolated Cookie Jar, multipart uploads, and code snippets (cURL, JS, PHP, Python, Go). Diff response JSON against saved baselines in one click.',
+      bullets: isId
+        ? [
+            'Dukungan penuh HTTP, GraphQL, WebSocket, SSE reconnect & gRPC (.proto unary/streaming)',
+            'OAuth 2.0 Client Credentials & Auth Code PKCE + brankas variabel terenkripsi',
+            'Korelasi ID debug langsung ke Laravel Request Inspector (query SQL & N+1)',
+          ]
+        : [
+            'Native HTTP, GraphQL, WebSocket, SSE auto-reconnect & gRPC (.proto unary/streaming)',
+            'OAuth 2.0 Client Credentials & Auth Code PKCE + encrypted environment vault',
+            'Direct debug ID correlation jumping straight into Laravel Request Inspector',
+          ],
+      mock: `
+        <div class="feature-mock">
+          <div class="mock-row">
+            <div style="display:flex;align-items:center;gap:8px"><span class="method-pill method-post">POST</span><strong class="mono">/api/v1/orders</strong></div>
+            <span class="state-chip state-chip--running mono">200 OK - 13.4ms</span>
+          </div>
+          <div class="mock-row">
+            <div style="display:flex;align-items:center;gap:8px"><span class="method-pill method-grpc">gRPC</span><strong class="mono">Inventory.ReserveStock</strong></div>
+            <span class="mono muted">Stream - 12 msgs</span>
+          </div>
+          <div class="mock-row">
+            <div style="display:flex;align-items:center;gap:8px"><span class="method-pill method-sse">SSE</span><strong class="mono">/events/order-status</strong></div>
+            <span class="mono accent-text">Live - id: 482</span>
+          </div>
+          <pre class="code-diff">// Compare JSON vs Baseline (2 diffs)
+  "status": "paid",
+<span class="diff-del">- "discount": 0,</span>
+<span class="diff-add">+ "discount": 25000,</span>
+<span class="diff-add">+ "trace_id": "req_94f281" // Inspect in Laravel ↗</span></pre>
+        </div>
+      `,
+    },
+    runner: {
+      eyebrow: 'VISUAL TEST BUILDER & OPENAPI',
+      title: isId ? 'Ubah respons API menjadi skenario uji.' : 'Turn an API response into a test.',
+      desc: isId
+        ? 'Pilih nilai dari JSON untuk membuat pemeriksaan JSONPath. Gunakan hasil request sebelumnya untuk menguji langkah selanjutnya dalam alur checkout.'
+        : 'Select a value in a response to create a JSONPath assertion. Pass results from one request to the next to test an entire checkout flow.',
+      bullets: isId ? [
+        'Periksa cakupan API dari rute Laravel dan OpenAPI',
+        'Siapkan Mock API dan pantau perubahan kontrak',
+        'Buat tes Pest atau PHPUnit dan periksa efeknya di Mailpit',
+      ] : [
+        'Check API coverage against Laravel routes and OpenAPI',
+        'Set up a mock API and track changes to its contract',
+        'Generate Pest or PHPUnit tests and check side effects in Mailpit',
+      ],
+      mock: `
+        <div class="feature-mock">
+          <div class="mock-row"><strong>Checkout Suite - 16 steps (2 roles)</strong><span class="state-chip state-chip--running mono">16/16 PASS</span></div>
+          <div class="mock-row"><span class="mono">1. POST /login → extract $.token</span><span class="state-chip state-chip--running">200</span></div>
+          <div class="mock-row"><span class="mono">2. POST /api/orders → Checkout</span><span class="state-chip state-chip--running">201</span></div>
+          <div class="mock-row"><span class="mono">3. Assert Mailpit + Redis + Cleanup</span><span class="state-chip state-chip--running">OK</span></div>
+          <pre class="code-diff"><span class="log-dim">$</span> node scripts/api-test.cjs checkout.json \\
+    --run-local --data roles.csv --contract openapi.yaml --junit
+<span class="log-ok">✓</span> 16 passed, 0 failed - 0 contract violations - exit 0</pre>
+        </div>
+      `,
+    },
+    brokers: {
+      eyebrow: isId ? 'INSPEKTOR MESSAGE BROKER' : 'MESSAGE BROKER INSPECTOR',
+      title: isId ? 'Pantau & publish ke Redis Streams, NATS, MQTT, RabbitMQ & Kafka.' : 'Inspect & publish to Redis Streams, NATS, MQTT, RabbitMQ & Kafka.',
+      desc: isId
+        ? 'Periksa panjang antrean, consumer group lag, pesan pending, dan dead-letter exchange langsung dari API → Brokers. Kirim pesan uji atau siapkan replay draft dengan tinjauan persetujuan aman.'
+        : 'Inspect stream length, consumer group lag, pending entries, and dead-letter exchanges right inside API → Brokers. Publish test payloads or prepare replay drafts with explicit safety confirmation.',
+      bullets: isId
+        ? [
+            'Redis Streams (XINFO groups, pending, lag & XADD) dan NATS Core pub/sub',
+            'MQTT (QoS 0/1), RabbitMQ Management queues & Kafka REST Proxy partitions',
+            'Riwayat 10 payload terakhir per sesi dengan tombol Prepare Replay satu klik',
+          ]
+        : [
+            'Redis Streams (XINFO groups, pending, lag & XADD) and NATS Core pub/sub',
+            'MQTT (QoS 0/1), RabbitMQ Management queues & Kafka REST Proxy partitions',
+            'Session history of last 10 payloads with one-click Prepare Replay drafts',
+          ],
+      mock: `
+        <div class="feature-mock">
+          <div class="mock-row"><strong>Redis Streams - orders:events</strong><span class="state-chip state-chip--running mono">lag: 0 - 20 entries</span></div>
+          <div class="mock-row"><strong>NATS Core - billing.paid</strong><span class="mono accent-text">127.0.0.1:4222</span></div>
+          <div class="mock-row"><strong>RabbitMQ - notifications.dlx</strong><span class="mono muted">ready: 2 - unack: 0</span></div>
+          <div class="mock-row"><strong>Kafka REST - checkout-v1</strong><span class="mono muted">3 partitions - leader 1</span></div>
+          <pre class="code-diff"><span class="log-amber">XADD</span> orders:events * payload '{"order":"ord_1042","state":"paid"}'
+<span class="log-ok">✓</span> Reviewed &amp; published to 127.0.0.1:6379 (id: 17975253-0)</pre>
+        </div>
+      `,
+    },
+    otel: {
+      eyebrow: isId ? 'LOAD TEST & OTLP DISTRIBUTED TRACING' : 'LOAD TEST & OTLP DISTRIBUTED TRACING',
+      title: isId ? 'Uji beban lokal & lacak trace microservices lewat OTLP bawaan.' : 'Run local load tests & trace microservices with a built-in OTLP receiver.',
+      desc: isId
+        ? 'Uji performa port lokal (virtual users, RPS, p95 latensi + korelasi CPU/RAM database) serta tangkap span OpenTelemetry OTLP (JSON/Protobuf) lintas layanan Express, Laravel, FastAPI, Gin, NestJS, hingga Spring Boot.'
+        : 'Benchmark loopback ports (virtual users, RPS, p95 latency + DB CPU/RAM sampling) and capture OpenTelemetry OTLP spans (JSON/Protobuf) across Express, Laravel, FastAPI, Gin, NestJS, and Spring Boot.',
+      bullets: isId
+        ? [
+            'Receiver HTTP OTLP terintegrasi per Workspace (retensi 2.000 span / 100 trace terbaru)',
+            'Menandai kegagalan rantai (mis. 503 di Payment) & missing parent span secara visual',
+            'Riwayat Load Test menampilkan selisih delta latensi dibandingkan run sebelumnya',
+          ]
+        : [
+            'Built-in per-Workspace OTLP HTTP receiver (2,000 spans / latest 100 traces in memory)',
+            'Highlights downstream failures (e.g. 503 on Payment) and missing parent spans clearly',
+            'Load Test history tracks latency deltas against your baseline run automatically',
+          ],
+      mock: `
+        <div class="feature-mock">
+          <div class="mock-row"><strong>OTLP Trace #8f3a1c - 5 services</strong><span class="state-chip state-chip--running mono">24.6 ms - 0 err</span></div>
+          <div class="wf-list">
+            <div class="wf-row"><span class="mono">gateway (Nginx)</span><div class="wf-track"><div class="wf-bar" style="--wf-start:0%;--wf-len:100%;--wf-color:#f4bd76"></div></div><span class="mono muted">24.6 ms</span></div>
+            <div class="wf-row"><span class="mono">auth-svc (Go)</span><div class="wf-track"><div class="wf-bar" style="--wf-start:6%;--wf-len:18%;--wf-color:#34d399"></div></div><span class="mono muted">4.2 ms</span></div>
+            <div class="wf-row"><span class="mono">order-svc (Laravel)</span><div class="wf-track"><div class="wf-bar" style="--wf-start:25%;--wf-len:44%;--wf-color:#ff6028"></div></div><span class="mono muted">10.8 ms</span></div>
+            <div class="wf-row"><span class="mono">payment-svc</span><div class="wf-track"><div class="wf-bar" style="--wf-start:70%;--wf-len:22%;--wf-color:#60a5fa"></div></div><span class="mono muted">5.5 ms</span></div>
+            <div class="wf-row"><span class="mono">notify-worker</span><div class="wf-track"><div class="wf-bar" style="--wf-start:92%;--wf-len:8%;--wf-color:#2dd4bf"></div></div><span class="mono muted">1.9 ms</span></div>
+          </div>
+          <div class="mock-row"><span class="muted">Load Test - 8 VU - 20 RPS</span><span class="mono accent-text">p95 14.2 ms (-3.1 ms) - CPU 4.2%</span></div>
+        </div>
+      `,
+    },
+  };
+
+  const data = content[tabKey] || content.client;
+  const draw = () => {
+    stage.innerHTML = `
+      <div>
+        <span class="eyebrow">${data.eyebrow}</span>
+        <h3 style="margin:0 0 12px;font-size:clamp(1.3rem,2.1vw,1.72rem);font-weight:800;letter-spacing:-0.025em;line-height:1.18">${data.title}</h3>
+        <p style="margin:0;color:var(--muted);font-size:0.95rem;line-height:1.65">${data.desc}</p>
+        <ul class="feature-bullets">
+          ${data.bullets.map((b) => `
+            <li>
+              <span class="bullet-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>${b}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      ${data.mock}
+    `;
+  };
+
+  swapPanel(stage, draw, animate);
+}
+
+/* ==================== 5. DATABASE EXPLORER & SCHEMA STUDIO WORKBENCH ==================== */
+function renderDbStudio(tabKey, animate = true) {
+  currentDbTab = tabKey;
+  const stage = document.getElementById('db-studio-stage');
+  if (!stage) return;
+  const isId = currentLang === 'id';
+
+  const schemaDdl = {
+    users: 'ALTER TABLE public.users\n  ADD COLUMN last_login_at TIMESTAMPTZ DEFAULT NOW();',
+    orders: 'ALTER TABLE public.orders\n  ADD CONSTRAINT fk_orders_user\n  FOREIGN KEY (user_id) REFERENCES public.users(id);',
+    order_items: 'ALTER TABLE public.order_items\n  ADD CONSTRAINT fk_items_order\n  FOREIGN KEY (order_id) REFERENCES public.orders(id);',
+    doc_embeddings: 'CREATE INDEX idx_doc_vec\n  ON public.doc_embeddings\n  USING hnsw (embedding vector_cosine_ops);',
+  };
+
+  const schemaRelations = {
+    users: [{ label: '← public.orders.user_id', target: 'orders' }, { label: '← public.doc_embeddings', target: 'doc_embeddings' }],
+    orders: [{ label: 'FK → public.users(id)', target: 'users' }, { label: '← public.order_items.order_id', target: 'order_items' }],
+    order_items: [{ label: 'FK → public.orders(id)', target: 'orders' }],
+    doc_embeddings: [{ label: 'FK → public.users(id)', target: 'users' }],
+  };
+  const relatedTargets = new Set((schemaRelations[selectedSchemaTable] || []).map((r) => r.target));
+  const cardCls = (name) =>
+    name === selectedSchemaTable ? 'is-linked' : relatedTargets.has(name) ? 'is-related' : '';
+
+  const content = {
+    data: dataTools(isId),
+    explorer: {
+      eyebrow: 'SQL EDITOR & EXPLORER',
+      title: isId ? 'Dari kueri pertama hingga rencana eksekusi.' : 'From your first query to the execution plan.',
+      desc: isId
+        ? 'Tulis beberapa pernyataan SQL dengan IntelliSense, periksa hasilnya, lalu pilih commit atau rollback dalam transaksi.'
+        : 'Use SQL IntelliSense to write multiple statements. Inspect the results and decide whether to commit or roll back a transaction.',
+      bullets: isId ? [
+        'Baca rencana eksekusi dan telusuri relasi tabel',
+        'Impor, ekspor, atau seret tabel untuk menyalinnya antar database lokal',
+        'Tinjau DDL, indeks, dan batasan sebelum transfer tabel',
+      ] : [
+        'Inspect execution plans and trace table relationships',
+        'Import, export or drag a table between local databases',
+        'Preview DDL, indexes and constraints before transferring data',
+      ],
+      mock: `
+        <div class="feature-mock">
+          <div class="mock-row">
+            <strong>PostgreSQL 17.4 - commerce_local</strong>
+            <span class="state-chip state-chip--running mono">SELECT · orders</span>
+          </div>
+          <div class="sql-table-wrap">
+            <table class="sql-table">
+              <thead><tr><th>id</th><th>order_no</th><th>user_id</th><th>total_idr</th><th>state</th></tr></thead>
+              <tbody>
+                <tr><td>1042</td><td>INV-2026-1042</td><td class="erd-fk">101</td><td>275,000</td><td style="color:var(--success)">paid</td></tr>
+                <tr><td>1043</td><td>INV-2026-1043</td><td class="erd-fk">102</td><td>1,250,000</td><td style="color:var(--success)">paid</td></tr>
+                <tr><td>1044</td><td>INV-2026-1044</td><td class="erd-fk">104</td><td>320,000</td><td style="color:var(--warning)">pending</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mock-row"><button class="detail-link" data-screenshot="sql">SQL Editor ↗</button><button class="svc-toggle-btn" data-query>▶ SELECT #1042</button></div>
+        </div>
+      `,
+    },
+    schema: {
+      eyebrow: isId ? 'VISUAL SCHEMA DESIGNER' : 'VISUAL SCHEMA DESIGNER',
+      title: isId ? 'Lihat relasi tabel, lompat antar Foreign Key & preview DDL.' : 'Visualize table relations, jump Foreign Keys & preview DDL.',
+      desc: isId
+        ? 'Klik tabel di bawah untuk melihat relasi Primary Key & Foreign Key, melacak perubahan skema sejak snapshot terakhir, serta meninjau SQL ALTER TABLE sebelum disimpan.'
+        : 'Click any table card below to inspect Primary Key & Foreign Key relations, track schema changes since your last saved snapshot, and preview ALTER TABLE DDL before applying.',
+      bullets: isId
+        ? [
+            'Kartu skema interaktif menampilkan PK, tipe kolom & tombol lompat antar relasi FK',
+            'Deteksi perubahan skema otomatis (Save schema → chip diff kolom & indeks)',
+            'Pratinjau DDL SQL bersih untuk penambahan kolom, relasi, maupun indeks vector',
+          ]
+        : [
+            'Interactive schema cards display PKs, column types & clickable FK navigation',
+            'Automatic schema change tracking (Save schema → column & index diff chips)',
+            'Clean SQL DDL preview for adding columns, foreign keys, or vector indexes',
+          ],
+      mock: `
+        <div class="feature-mock">
+          <div class="erd-grid">
+            <button type="button" class="erd-card ${cardCls('users')}" data-schema-table="users" aria-pressed="${selectedSchemaTable === 'users'}">
+              <div class="erd-head"><span>public.users</span><span class="erd-pk">PK</span></div>
+              <div class="erd-col"><span class="erd-pk">id</span><span>BIGSERIAL</span></div>
+              <div class="erd-col"><span>email</span><span>VARCHAR</span></div>
+              <div class="erd-col"><span>plan</span><span>TEXT</span></div>
+            </button>
+            <button type="button" class="erd-card ${cardCls('orders')}" data-schema-table="orders" aria-pressed="${selectedSchemaTable === 'orders'}">
+              <div class="erd-head"><span>public.orders</span><span class="erd-fk">FK → users</span></div>
+              <div class="erd-col"><span class="erd-pk">id</span><span>BIGSERIAL</span></div>
+              <div class="erd-col"><span class="erd-fk">user_id</span><span>BIGINT</span></div>
+              <div class="erd-col"><span>total_idr</span><span>INTEGER</span></div>
+            </button>
+            <button type="button" class="erd-card ${cardCls('order_items')}" data-schema-table="order_items" aria-pressed="${selectedSchemaTable === 'order_items'}">
+              <div class="erd-head"><span>public.order_items</span><span class="erd-fk">FK → orders</span></div>
+              <div class="erd-col"><span class="erd-pk">id</span><span>BIGSERIAL</span></div>
+              <div class="erd-col"><span class="erd-fk">order_id</span><span>BIGINT</span></div>
+              <div class="erd-col"><span>qty</span><span>INTEGER</span></div>
+            </button>
+            <button type="button" class="erd-card ${cardCls('doc_embeddings')}" data-schema-table="doc_embeddings" aria-pressed="${selectedSchemaTable === 'doc_embeddings'}">
+              <div class="erd-head"><span>public.doc_embeddings</span><span class="accent-text">pgvector</span></div>
+              <div class="erd-col"><span class="erd-pk">id</span><span>UUID</span></div>
+              <div class="erd-col"><span class="erd-fk">user_id</span><span>BIGINT</span></div>
+              <div class="erd-col"><span>embedding</span><span>VECTOR(1536)</span></div>
+            </button>
+          </div>
+          <div class="erd-relation-bar">
+            <span class="mono muted">${isId ? 'Relasi aktif:' : 'Active relations:'}</span>
+            ${(schemaRelations[selectedSchemaTable] || []).map((rel) => `
+              <button type="button" class="erd-jump-btn" data-schema-table="${rel.target}">${rel.label}</button>
+            `).join('')}
+          </div>
+          <pre class="code-diff"><span class="log-dim">-- Live DDL Preview (public.${selectedSchemaTable})</span>
+<span class="log-amber">${schemaDdl[selectedSchemaTable] || schemaDdl.orders}</span></pre>
+        </div>
+      `,
+    },
+    ops: {
+      eyebrow: 'POSTGRESQL',
+      title: isId ? 'Kelola pgvector, PostGIS, dan cadangan lokal.' : 'Manage pgvector, PostGIS and local backups.',
+      desc: isId
+        ? 'Aktifkan ekstensi PostgreSQL per database dari panel Services. Simpan cadangan sebelum migrasi dan pulihkan saat diperlukan.'
+        : 'Enable PostgreSQL extensions for individual databases in Services. Take a backup before a migration and restore it when needed.',
+      bullets: isId ? [
+        'Gunakan pgvector untuk pencarian vektor',
+        'Olah data geografis dengan PostGIS',
+        'Buat dan pulihkan cadangan dengan pg_dump dan pg_restore',
+      ] : [
+        'Run vector searches with pgvector',
+        'Query geographic data with PostGIS',
+        'Back up and restore with pg_dump and pg_restore',
+      ],
+      mock: `
+        <div class="feature-mock">
+          <div class="ext-switch-row">
+            <div><strong>pgvector (HNSW / IVFFlat)</strong><div class="mono row-meta">AI embeddings - PostgreSQL 17</div></div>
+            <button type="button" class="pill-toggle ${dbToolsState.pgvector ? 'is-on' : ''}" data-pg-module="pgvector">${dbToolsState.pgvector ? 'ENABLED' : 'OFF'}</button>
+          </div>
+          <div class="ext-switch-row">
+            <div><strong>PostGIS Spatial Engine</strong><div class="mono row-meta">Geography &amp; Geometry queries</div></div>
+            <button type="button" class="pill-toggle ${dbToolsState.postgis ? 'is-on' : ''}" data-pg-module="postgis">${dbToolsState.postgis ? 'ENABLED' : 'OFF'}</button>
+          </div>
+          <div class="mock-row"><span class="mono muted">Latest pg_dump:</span><span class="mono accent-text">commerce_local-20261217.dump (14.2 MB)</span></div>
+        </div>
+      `,
+    },
+  };
+
+  const data = content[tabKey] || content.explorer;
+  const draw = () => {
+    stage.innerHTML = `
+      <div>
+        <span class="eyebrow">${data.eyebrow}</span>
+        <h3 style="margin:0 0 12px;font-size:clamp(1.3rem,2.1vw,1.72rem);font-weight:800;letter-spacing:-0.025em;line-height:1.18">${data.title}</h3>
+        <p style="margin:0;color:var(--muted);font-size:0.95rem;line-height:1.65">${data.desc}</p>
+        <ul class="feature-bullets">
+          ${data.bullets.map((b) => `
+            <li>
+              <span class="bullet-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>${b}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      ${data.mock}
+    `;
+  };
+
+  swapPanel(stage, draw, animate);
+}
+
+/* ==================== 7. INTERACTIVE PROJECT MAP ==================== */
 let selectedNodeId = 'site';
 
 const TOPOLOGY_NODES = {
@@ -515,36 +950,36 @@ const TOPOLOGY_NODES = {
     name: 'PostgreSQL 17.4',
     badge: 'DATABASE',
     desc: {
-      en: 'Local PostgreSQL cluster with one-click pgvector and PostGIS extension toggles directly from Services → PostgreSQL → Extensions.',
-      id: 'Cluster PostgreSQL lokal dengan tombol aktivasi cepat ekstensi pgvector dan PostGIS langsung dari Services → PostgreSQL → Extensions.',
+      en: 'Local PostgreSQL cluster with built-in SQL Grid, Visual Schema Designer, and one-click pgvector & PostGIS toggles.',
+      id: 'Cluster PostgreSQL lokal lengkap dengan SQL Grid bawaan, Visual Schema Designer, serta aktivasi 1-klik pgvector & PostGIS.',
     },
     kv: [
       ['Port', '127.0.0.1:5432'],
       ['Memory', '76 MB'],
-      ['Extensions', 'pgvector, PostGIS'],
-      ['Tools', 'pgAdmin / Adminer'],
+      ['PostgreSQL', 'pgvector, PostGIS'],
+      ['Explorer', 'SQL Grid + ERD'],
     ],
   },
   redis: {
     name: 'Redis 7.4.2',
-    badge: 'CACHE & QUEUE',
+    badge: 'CACHE & STREAMS',
     desc: {
-      en: 'Low-latency in-memory store backing Laravel queues, sessions, and Horizon workers managed directly inside Asterisk.',
-      id: 'Penyimpanan in-memory berlatensi rendah untuk queue, session, dan worker yang dikelola langsung di dalam Asterisk.',
+      en: 'Low-latency in-memory store backing Laravel queues, Horizon, sessions, and Redis Streams inspected right inside API → Brokers.',
+      id: 'Penyimpanan in-memory berlatensi rendah untuk queue Laravel, Horizon, session, dan Redis Streams yang dapat dipantau di API → Brokers.',
     },
     kv: [
       ['Port', '127.0.0.1:6379'],
       ['Memory', '11 MB'],
       ['Alternative', 'Valkey / Memcached'],
-      ['Status', 'Healthy'],
+      ['Broker UI', 'Redis Streams'],
     ],
   },
   mailpit: {
     name: 'Mailpit 1.23.0',
     badge: 'EMAIL CATCHER',
     desc: {
-      en: 'Captures every outgoing local SMTP email automatically so you can inspect HTML templates, links, and attachments inside Asterisk.',
-      id: 'Menangkap seluruh email SMTP lokal secara otomatis agar Anda bisa memeriksa tampilan HTML, tautan, dan lampiran langsung di dalam Asterisk.',
+      en: 'Captures every outgoing local SMTP email automatically so you can inspect HTML templates, links, and assert emails inside API Test Runner.',
+      id: 'Menangkap seluruh email SMTP lokal otomatis agar Anda bisa memeriksa HTML, tautan, serta menguji email di API Test Runner.',
     },
     kv: [
       ['SMTP Port', ':1025'],
@@ -554,6 +989,86 @@ const TOPOLOGY_NODES = {
     ],
   },
 };
+
+const TOPOLOGY_CONNECTIONS = [
+  { from: 'site', to: 'nginx', color: '#FF6028', dur: '2.4s', begin: '0s', r: 3.5 },
+  { from: 'nginx', to: 'php', color: '#F4BD76', dur: '2.7s', begin: '0.25s', r: 3.1 },
+  { from: 'nginx', to: 'postgres', color: '#60A5FA', dur: '3.0s', begin: '0.7s', r: 3.1 },
+  { from: 'nginx', to: 'redis', color: '#FF6028', dur: '2.6s', begin: '1.05s', r: 3.1 },
+  { from: 'nginx', to: 'mailpit', color: '#34D399', dur: '3.2s', begin: '0.45s', r: 3.1 },
+];
+
+function layoutProjectMapConnectors() {
+  const stage = document.getElementById('topology-stage');
+  const svg = document.getElementById('topology-svg');
+  const gridG = document.getElementById('topo-grid');
+  const edgesG = document.getElementById('topo-edges');
+  const anchorsG = document.getElementById('topo-anchors');
+  const pulsesG = document.getElementById('topo-pulses');
+  if (!stage || !svg || !edgesG || !anchorsG || !pulsesG) return;
+
+  // Hide SVG connections on narrow stacked grid layout
+  if (window.innerWidth <= 768) {
+    edgesG.innerHTML = '';
+    anchorsG.innerHTML = '';
+    pulsesG.innerHTML = '';
+    return;
+  }
+
+  const sr = stage.getBoundingClientRect();
+  const w = Math.max(1, Math.round(sr.width));
+  const h = Math.max(1, Math.round(sr.height));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  // Architectural background grid matching exact pixel stage size
+  if (gridG) {
+    let gridPath = '';
+    const step = 72;
+    for (let x = step; x < w; x += step) gridPath += `M${x} 0V${h}`;
+    for (let y = step; y < h; y += step) gridPath += `M0 ${y}H${w}`;
+    gridG.innerHTML = `<path d="${gridPath}" stroke="currentColor" stroke-dasharray="2 6"/>`;
+  }
+
+  const rects = {};
+  stage.querySelectorAll('.topo-node[data-node]').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    rects[el.dataset.node] = {
+      left: r.left - sr.left,
+      right: r.right - sr.left,
+      cy: r.top - sr.top + r.height / 2,
+    };
+  });
+
+  const edgeHtml = [];
+  const anchorHtml = [];
+  const pulseHtml = [];
+
+  for (const conn of TOPOLOGY_CONNECTIONS) {
+    const a = rects[conn.from];
+    const b = rects[conn.to];
+    if (!a || !b) continue;
+
+    const x1 = Number(a.right.toFixed(1));
+    const y1 = Number(a.cy.toFixed(1));
+    const x2 = Number(b.left.toFixed(1));
+    const y2 = Number(b.cy.toFixed(1));
+    const dx = Math.max(28, (x2 - x1) * 0.52);
+    const d = `M ${x1} ${y1} C ${(x1 + dx).toFixed(1)} ${y1}, ${(x2 - dx).toFixed(1)} ${y2}, ${x2} ${y2}`;
+
+    const active = selectedNodeId === conn.from || selectedNodeId === conn.to;
+    const cls = active ? 'is-active-edge' : '';
+    edgeHtml.push(`<path class="topo-edge ${cls}" data-from="${conn.from}" data-to="${conn.to}" d="${d}"/>`);
+    anchorHtml.push(`<circle class="topo-anchor ${cls}" cx="${x1}" cy="${y1}" r="3.2"/>`);
+    anchorHtml.push(`<circle class="topo-anchor ${cls}" cx="${x2}" cy="${y2}" r="3.2"/>`);
+    pulseHtml.push(
+      `<circle r="${conn.r}" fill="${conn.color}"><animateMotion dur="${conn.dur}" begin="${conn.begin}" repeatCount="indefinite" path="${d}"/></circle>`,
+    );
+  }
+
+  edgesG.innerHTML = edgeHtml.join('');
+  anchorsG.innerHTML = anchorHtml.join('');
+  pulsesG.innerHTML = pulseHtml.join('');
+}
 
 function renderNodeInspector(nodeId) {
   selectedNodeId = nodeId;
@@ -579,63 +1094,49 @@ function renderNodeInspector(nodeId) {
       `).join('')}
     </div>
   `;
+  layoutProjectMapConnectors();
 }
 
-/* ==================== 4. DEEP FEATURE SHOWCASE ==================== */
+/* ==================== 8. UNIFIED WORKSPACE MODULES ==================== */
 const FEATURE_TABS = {
+  browser: {
+    eyebrow: { en: 'BROWSER TOOLBAR', id: 'BROWSER TOOLBAR' },
+    title: { en: 'Inspect the page while it runs.', id: 'Periksa halaman langsung di browser.' },
+    desc: {
+      en: 'Find the element causing horizontal overflow with Layout Doctor, edit your code, then see the change with Smart Live Reload.',
+      id: 'Temukan elemen yang membuat halaman melebar dengan Layout Doctor. Edit kodenya, lalu lihat perubahan lewat Smart Live Reload.',
+    },
+    bullets: {
+      en: ['Inspect the layout of a local site', 'Record and replay browser scenarios', 'Explore Laravel models and their relationships in Eloquent Explorer'],
+      id: ['Periksa tata letak situs lokal', 'Rekam dan putar ulang skenario browser', 'Telusuri model dan relasi Laravel di Eloquent Explorer'],
+    },
+    mock: '<button class="browser-preview" data-screenshot="browser"><img src="./images/browser.webp" alt="Layout Doctor" loading="lazy"><span>Browser Toolbar ↗</span></button>',
+  },
   sites: {
     eyebrow: { en: 'SITES & LOCAL HTTPS', id: 'SITES & HTTPS LOKAL' },
     title: { en: 'Zero-config .test domains with trusted HTTPS.', id: 'Domain .test instan dengan HTTPS tepercaya.' },
     desc: {
-      en: 'Spin up Laravel, Next.js, React, WordPress, or 19+ scaffolded projects with automatic wildcard DNS, mkcert certificates, custom HTTPS routes, and isolated runtime versions.',
-      id: 'Jalankan proyek Laravel, Next.js, React, WordPress, atau 19+ template instan lengkap dengan DNS wildcard otomatis, sertifikat mkcert, rute HTTPS khusus, dan versi runtime terisolasi.',
+      en: 'Spin up Laravel, Next.js, React, WordPress, or other starter projects with automatic wildcard DNS, mkcert certificates, custom HTTPS routes, and isolated runtime versions.',
+      id: 'Jalankan proyek Laravel, Next.js, React, WordPress, atau template lain lengkap dengan DNS wildcard otomatis, sertifikat mkcert, rute HTTPS khusus, dan versi runtime terisolasi.',
     },
     bullets: {
       en: [
         'One-click Web Server swap between Nginx, Caddy, and Apache with automatic rollback',
         'Per-site PHP, Node.js, Bun, Deno, or Python version pinning',
-        'Built-in Live Reload, rewrite rules, Reverb WebSockets, and Queue/Cron managers',
+        'Built-in Live Reload, rewrite rules, custom proxy routes, and Queue/Cron managers',
       ],
       id: [
         'Ganti Web Server antara Nginx, Caddy, dan Apache dalam satu klik dengan rollback otomatis',
         'Pengaturan versi PHP, Node.js, Bun, Deno, atau Python terpisah per situs',
-        'Live Reload bawaan, aturan rewrite, WebSocket Reverb, serta pengelola Queue & Cron',
+        'Live Reload bawaan, aturan rewrite, rute proxy khusus, serta pengelola Queue & Cron',
       ],
     },
     mock: `
       <div class="feature-mock">
         <div class="mock-row"><strong>https://commerce.test</strong><span class="state-chip state-chip--running">TLS 1.3 Trusted</span></div>
-        <div class="mock-row"><span class="muted">Runtime</span><span class="mono">PHP 8.4.5 · Node 22.14</span></div>
-        <div class="mock-row"><span class="muted">Custom Routes</span><span class="mono">/api → :8081 · /ws → Reverb</span></div>
-        <div class="mock-row"><span class="muted">Workers</span><span class="mono">queue:work · schedule:work</span></div>
-      </div>
-    `,
-  },
-  databases: {
-    eyebrow: { en: 'DATABASES & OBJECT STORAGE', id: 'DATABASE & PENYIMPANAN OBJEK' },
-    title: { en: 'PostgreSQL with pgvector, MySQL, Redis, MinIO & more.', id: 'PostgreSQL + pgvector, MySQL, Redis, MinIO & lainnya.' },
-    desc: {
-      en: 'Install and run multiple database engines side by side with verified checksums, automatic random local passwords, snapshot backups, and bundled Adminer / pgAdmin / phpMyAdmin.',
-      id: 'Pasang dan jalankan berbagai mesin database berdampingan dengan verifikasi checksum, sandi acak lokal otomatis, cadangan snapshot, serta Adminer / pgAdmin / phpMyAdmin.',
-    },
-    bullets: {
-      en: [
-        'One-click pgvector & PostGIS activation per PostgreSQL database',
-        'PostgreSQL, MySQL, MariaDB, MongoDB, SQLite, Redis, Valkey, Memcached',
-        'Local S3-compatible storage with MinIO & RustFS plus Meilisearch / Typesense',
-      ],
-      id: [
-        'Aktivasi satu klik pgvector & PostGIS pada setiap database PostgreSQL',
-        'PostgreSQL, MySQL, MariaDB, MongoDB, SQLite, Redis, Valkey, Memcached',
-        'Penyimpanan kompatibel S3 lokal dengan MinIO & RustFS plus Meilisearch / Typesense',
-      ],
-    },
-    mock: `
-      <div class="feature-mock">
-        <div class="mock-row"><strong>PostgreSQL 17.4</strong><span class="mono accent-text">pgvector · PostGIS</span></div>
-        <div class="mock-row"><strong>Redis 7.4.2 / Valkey</strong><span class="mono">:6379 · 11 MB</span></div>
-        <div class="mock-row"><strong>MinIO S3 Local</strong><span class="mono">:9000 · buckets ready</span></div>
-        <div class="mock-row"><strong>Typesense / Meilisearch</strong><span class="state-chip state-chip--running">Indexed</span></div>
+        <div class="mock-row"><span class="muted">Runtime</span><span class="mono">PHP 8.4.5 - Node 22.14</span></div>
+        <div class="mock-row"><span class="muted">Custom Routes</span><span class="mono">/api → :8081 - /ws → Reverb</span></div>
+        <div class="mock-row"><span class="muted">Workers</span><span class="mono">queue:work - schedule:work</span></div>
       </div>
     `,
   },
@@ -660,10 +1161,10 @@ const FEATURE_TABS = {
     },
     mock: `
       <div class="feature-mock">
-        <div class="mock-row"><strong>Mailpit Inbox</strong><span class="state-chip state-chip--running">3 unread · :1025</span></div>
+        <div class="mock-row"><strong>Mailpit Inbox</strong><span class="state-chip state-chip--running">3 unread - :1025</span></div>
         <div class="mock-row"><strong>Var Dumps Inspector</strong><span class="mono">OrderController.php:84</span></div>
-        <div class="mock-row"><strong>Cron Scheduler</strong><span class="mono">*/5 * * * * · Next 02:14</span></div>
-        <div class="mock-row"><strong>Resource Monitor</strong><span class="mono">CPU 1.8% · RAM 184 MB</span></div>
+        <div class="mock-row"><strong>Cron Scheduler</strong><span class="mono">*/5 * * * * - Next 02:14</span></div>
+        <div class="mock-row"><strong>Resource Monitor</strong><span class="mono">CPU 1.8% - RAM 184 MB</span></div>
       </div>
     `,
   },
@@ -678,50 +1179,22 @@ const FEATURE_TABS = {
       en: [
         'Pair MCP clients with project-scoped permissions & human approval gates',
         'Run local LLMs with Ollama alongside Codex and OpenCode CLI tools',
-        'Zero external cloud sync — all keys and context stay on your machine',
+        'Review requested actions and check the agent activity history',
       ],
       id: [
         'Pasangkan klien MCP dengan izin per proyek & konfirmasi persetujuan eksplisit',
         'Jalankan LLM lokal dengan Ollama bersama alat CLI Codex dan OpenCode',
-        'Tanpa sinkronisasi cloud eksternal — seluruh kunci dan konteks tetap di mesin Anda',
+        'Tinjau tindakan yang diminta dan periksa riwayat aktivitas agen',
       ],
     },
-    mock: `
+    get mock() { return `
       <div class="feature-mock">
         <div class="mock-row"><strong>MCP Bridge Server</strong><span class="state-chip state-chip--running">Connected</span></div>
         <div class="mock-row"><span class="muted">Scoped Project</span><span class="mono">commerce.test</span></div>
-        <div class="mock-row"><span class="muted">Local LLM Runtime</span><span class="mono">Ollama · :11434</span></div>
-        <div class="mock-row"><span class="muted">Approval Policy</span><span class="mono accent-text">Confirm writes</span></div>
+        <div class="mock-row"><span class="mono">logs → commerce.test</span><button class="detail-link" data-screenshot="agents">Agents ↗</button></div>
+        <div class="mock-row"><span class="mono">Demo · Restart Redis</span><button class="svc-toggle-btn" data-approve>${currentLang === "id" ? "Setujui" : "Approve"}</button><output class="mono accent-text" hidden></output></div>
       </div>
-    `,
-  },
-  extensions: {
-    eyebrow: { en: 'EXTENSION PLATFORM v2', id: 'PLATFORM EKSTENSI v2' },
-    title: { en: 'Extend Asterisk with TypeScript plugins — no login needed.', id: 'Perluas Asterisk dengan plugin TypeScript — tanpa login.' },
-    desc: {
-      en: 'Sync official plugins directly from GitHub inside Tools → Extensions, or craft your own workspace modules with the Extension Platform v2 TypeScript SDK.',
-      id: 'Sinkronkan plugin resmi langsung dari GitHub di Tools → Extensions, atau bangun modul workspace Anda sendiri menggunakan SDK TypeScript Extension Platform v2.',
-    },
-    bullets: {
-      en: [
-        'Project Guard, Data Masking & Database Seeder Studio out of the box',
-        'Local Payment Sandbox & GitHub Integration plugins',
-        'One-click GitHub release sync without signing into any store account',
-      ],
-      id: [
-        'Project Guard, Data Masking & Database Seeder Studio siap pakai',
-        'Plugin Payment Sandbox lokal & Integrasi GitHub',
-        'Sinkronisasi rilis GitHub satu klik tanpa perlu akun toko aplikasi',
-      ],
-    },
-    mock: `
-      <div class="feature-mock">
-        <div class="mock-row"><strong>Project Guard</strong><span class="state-chip state-chip--running">Installed</span></div>
-        <div class="mock-row"><strong>Database Seeder Studio</strong><span class="state-chip state-chip--running">Installed</span></div>
-        <div class="mock-row"><strong>Data Masking</strong><span class="mono">PII Safe</span></div>
-        <div class="mock-row"><strong>Payment Sandbox</strong><span class="mono">Webhooks Local</span></div>
-      </div>
-    `,
+    `; },
   },
   deploy: {
     eyebrow: { en: 'SERVERS, TUNNELS & SNAPSHOTS', id: 'SERVER, TUNNEL & SNAPSHOT' },
@@ -745,7 +1218,7 @@ const FEATURE_TABS = {
     mock: `
       <div class="feature-mock">
         <div class="mock-row"><strong>Cloudflare Tunnel</strong><span class="mono accent-text">*.trycloudflare.com</span></div>
-        <div class="mock-row"><strong>SSH Deployment</strong><span class="mono">prod-eu-1 · OpenSSH</span></div>
+        <div class="mock-row"><strong>SSH Deployment</strong><span class="mono">prod-eu-1 - OpenSSH</span></div>
         <div class="mock-row"><strong>Environment Doctor</strong><span class="state-chip state-chip--running">0 Conflicts</span></div>
         <div class="mock-row"><strong>Offline Archive</strong><span class="mono">Portable .tar.gz</span></div>
       </div>
@@ -787,19 +1260,10 @@ function renderFeatureTab(tabKey, animate = true) {
     `;
   };
 
-  if (!animate) {
-    draw();
-    return;
-  }
-
-  stage.classList.add('is-swapping');
-  setTimeout(() => {
-    draw();
-    stage.classList.remove('is-swapping');
-  }, 115);
+  swapPanel(stage, draw, animate);
 }
 
-/* ==================== 5. 56+ ECOSYSTEM WALL ==================== */
+/* ==================== 9. ECOSYSTEM WALL ==================== */
 const ECOSYSTEM_ITEMS = [
   { name: 'Nginx', icon: 'logo-nginx', cat: 'web', tone: '#34d399' },
   { name: 'Caddy', icon: 'logo-caddy', cat: 'web', tone: '#34d399' },
@@ -845,19 +1309,17 @@ const ECOSYSTEM_ITEMS = [
   { name: 'Flarum', icon: 'logo-flarum', cat: 'framework', tone: '#f59847' },
 ];
 
-async function renderEcosystemGrid(cat = 'all') {
-  currentEcoCat = cat;
+function renderEcosystemGrid(cat = 'all') {
   const grid = document.getElementById('eco-grid');
   if (!grid) return;
 
   const list = cat === 'all' ? ECOSYSTEM_ITEMS : ECOSYSTEM_ITEMS.filter((i) => i.cat === cat);
-  const icons = await Promise.all(list.map((item) => getIconSvg(item.icon)));
 
   grid.innerHTML = list
     .map(
-      (item, idx) => `
+      (item) => `
       <div class="eco-tile" style="--tile-tone:${item.tone}">
-        <span class="eco-icon">${icons[idx]}</span>
+        <span class="eco-icon" data-svg-icon="${item.icon}" aria-hidden="true"></span>
         <div>
           <span class="eco-name">${item.name}</span>
           <span class="eco-cat mono">${item.cat}</span>
@@ -866,22 +1328,29 @@ async function renderEcosystemGrid(cat = 'all') {
     `,
     )
     .join('');
+  if (ecoVisible) hydrateStaticIcons(grid);
 }
 
-/* ==================== 7. GLOBAL ⌘K COMMAND PALETTE ==================== */
+/* ==================== GLOBAL ⌘K COMMAND PALETTE ==================== */
 let cmdIndex = 0;
 
 function getCommands() {
   const isId = currentLang === 'id';
   return [
-    { label: isId ? 'Unduh Asterisk Desktop v0.3.25' : 'Download Asterisk Desktop v0.3.25', hint: 'GitHub Release', run: () => window.open(RELEASE_URL, '_blank', 'noopener') },
+    { label: DICT[currentLang]['news.title'], hint: '#whats-new', run: () => document.getElementById('whats-new').scrollIntoView() },
+    { label: DICT[currentLang]['nav.download'], hint: '#download', run: () => document.getElementById('download').scrollIntoView() },
+    { label: DICT[currentLang]['hero.ctaPrimary'], hint: 'Demo', run: () => document.getElementById('start-demo').click() },
+    { label: DICT[currentLang]['hero.ctaExplore'], hint: '0:36', run: () => document.querySelector('[data-film]').click() },
     { label: isId ? 'Ganti Tema (Amber Dark / Light)' : 'Toggle Theme (Amber Dark / Light)', hint: currentTheme, run: () => applyTheme(currentTheme === 'amber-dark' ? 'amber-light' : 'amber-dark', true) },
     { label: isId ? 'Ganti Bahasa ke English (EN)' : 'Switch Language to Bahasa Indonesia (ID)', hint: currentLang.toUpperCase(), run: () => applyLanguage(currentLang === 'en' ? 'id' : 'en', true) },
-    { label: isId ? 'Lompat ke Mesin Supervisor Go' : 'Jump to Go Supervisor Engine', hint: '#performance', run: () => document.getElementById('performance')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: isId ? 'Lompat ke Peta Proyek Interaktif' : 'Jump to Interactive Project Map', hint: '#project-map', run: () => document.getElementById('project-map')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: isId ? 'Lompat ke 15 Modul Fitur' : 'Jump to 15 Workspace Features', hint: '#features', run: () => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: isId ? 'Lompat ke Ekosistem 56+ Runtime' : 'Jump to 56+ Runtimes Ecosystem', hint: '#ecosystem', run: () => document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'smooth' }) },
-    { label: isId ? 'Lompat ke Theme Studio' : 'Jump to Theme Studio', hint: '#themes', run: () => document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth' }) },
+    { label: isId ? 'Lompat ke Laravel Workspace (Octane, Reverb, N+1)' : 'Jump to Laravel Workspace (Octane, Reverb, N+1)', hint: '#laravel', run: () => document.getElementById('laravel')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke API, Brokers & OTLP Studio' : 'Jump to API, Brokers & OTLP Studio', hint: '#api-studio', run: () => document.getElementById('api-studio')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Database Explorer & Visual Schema' : 'Jump to Database Explorer & Visual Schema', hint: '#database-studio', run: () => document.getElementById('database-studio')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Mesin Supervisor Go' : 'Jump to Go Supervisor Engine', hint: '#performance', run: () => document.getElementById('performance')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Peta Proyek Interaktif' : 'Jump to Interactive Project Map', hint: '#project-map', run: () => document.getElementById('project-map')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Modul Workspace' : 'Jump to Workspace Modules', hint: '#features', run: () => document.getElementById('features')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Ekosistem Runtime' : 'Jump to Runtimes Ecosystem', hint: '#ecosystem', run: () => document.getElementById('ecosystem')?.scrollIntoView({ behavior: 'auto' }) },
+    { label: isId ? 'Lompat ke Theme Studio' : 'Jump to Theme Studio', hint: '#themes', run: () => document.getElementById('themes')?.scrollIntoView({ behavior: 'auto' }) },
     { label: isId ? 'Buka Lisensi Open-Source & Runtime' : 'Open Open-Source & Runtime Licenses', hint: 'Attribution', run: () => openLicensesModal() },
     { label: 'GitHub Repository (rullyarifiandi/asterisk-desktop)', hint: 'External', run: () => window.open(REPO_URL, '_blank', 'noopener') },
   ];
@@ -891,26 +1360,26 @@ function openCmdPalette() {
   const backdrop = document.getElementById('cmd-backdrop');
   const input = document.getElementById('cmd-input');
   if (!backdrop || !input) return;
-  backdrop.hidden = false;
+  backdrop.showModal();
   input.value = '';
   cmdIndex = 0;
   renderCmdList('');
-  setTimeout(() => input.focus(), 20);
+  input.focus();
 }
 
 function closeCmdPalette() {
   const backdrop = document.getElementById('cmd-backdrop');
-  if (backdrop) backdrop.hidden = true;
+  backdrop?.close();
 }
 
 function openLicensesModal() {
   const modal = document.getElementById('license-backdrop');
-  if (modal) modal.hidden = false;
+  modal?.showModal();
 }
 
 function closeLicensesModal() {
   const modal = document.getElementById('license-backdrop');
-  if (modal) modal.hidden = true;
+  modal?.close();
 }
 
 function renderCmdList(query) {
@@ -933,19 +1402,154 @@ function renderCmdList(query) {
 
   listEl.querySelectorAll('.cmd-item').forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      filtered[idx]?.run();
       closeCmdPalette();
+      filtered[idx]?.run();
     });
   });
 
   listEl._filtered = filtered;
+  listEl.querySelector('.is-active')?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 
-/* ==================== SPRING-DAMPED GLASS SPOTLIGHT & SCROLL REVEAL ==================== */
+/* ==================== SCROLL NAVIGATION & TEXT RIBBONS ==================== */
+function initScrollChoreography() {
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const frame = document.getElementById('live-app-frame');
+  const ribbon1 = document.getElementById('ribbon-track-1');
+  const ribbon2 = document.getElementById('ribbon-track-2');
+  // Repeat each row enough to cover wide displays through the full travel.
+  const ribbonRows = [ribbon1, ribbon2].filter(Boolean).map(row => ({row, labels:[...row.children]}));
+  function fillRibbons() {
+    for (const {row, labels} of ribbonRows) {
+      const repeats = row.childElementCount / labels.length;
+      const period = row.offsetWidth / repeats;
+      if (!period) continue;
+      const total = Math.max(2, Math.ceil((innerWidth * 1.4 + innerHeight) / period));
+      for (let i = repeats; i < total; i++) row.append(...labels.map(label => label.cloneNode(true)));
+    }
+  }
+  fillRibbons();
+  document.fonts.ready.then(fillRibbons);
+  window.addEventListener('resize', fillRibbons, {passive:true});
+  const ambientCanvas = document.getElementById('ambient-canvas');
+  const storySteps = Array.from(document.querySelectorAll('[data-story-step]'));
+  const moodSections = Array.from(document.querySelectorAll('main > section'));
+  const railDots = Array.from(document.querySelectorAll('[data-rail]'));
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const reduced = syncMotion();
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const vh = window.innerHeight || 900;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+    const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+
+    // 1. Top Scroll Progress Bar
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+
+    if (!reduced) {
+      const top = frame.parentElement.getBoundingClientRect().top;
+      const amount = (1 - Math.min(1,Math.max(0,(vh * .88 - top) / (vh * .62)))) ** 3;
+      frame.style.transform = `rotateX(${amount*7.5}deg) scale(${1 - amount*.038}) translateY(${14*amount}px)`;
+      // Opposing text tracks respond to native scroll in both directions.
+      if (ribbon1 && ribbon2) {
+        // Equal displacement in opposite directions, relative to the viewport.
+        const row = ribbon1.parentElement.getBoundingClientRect();
+        const delta = vh / 2 - row.top - row.height / 2;
+        const ribbonShift = Math.min(vh, Math.max(-vh, delta)) * .42;
+        ribbon1.style.setProperty('--ribbon-x', `${ribbonShift.toFixed(1)}px`);
+        ribbon2.style.setProperty('--ribbon-x', `${ribbonShift.toFixed(1)}px`);
+      }
+
+    }
+
+    // Laravel timeline and active chapter
+    if (storySteps.length && !reduced) {
+      const targetY = vh * 0.44;
+      const track = document.getElementById('laravel-rail-track');
+      const railFill = document.getElementById('laravel-rail-fill');
+      const beamHead = document.getElementById('laravel-beam-head');
+      if (track && railFill) {
+        const tr = track.getBoundingClientRect();
+        const beamP = tr.height > 1 ? Math.min(1, Math.max(0, (targetY - tr.top) / tr.height)) : 0;
+        railFill.style.transform = `scaleY(${beamP.toFixed(4)})`;
+        if (beamHead) {
+          beamHead.style.top = `${(beamP * 100).toFixed(2)}%`;
+          beamHead.style.opacity = beamP > 0.005 && beamP < 0.998 ? '1' : '0';
+        }
+      }
+
+      // Keep a manual selection through small layout changes until scrolling resumes.
+      if (Math.abs(scrollY - laravelPickedAt) > 110) laravelPickedAt = undefined;
+      if (window.innerWidth > 1024 && laravelPickedAt === undefined) {
+        let bestIdx = currentLaravelStep;
+        let bestDist = Infinity;
+        const container = document.getElementById('laravel-story');
+        if (container) {
+          const cRect = container.getBoundingClientRect();
+          if (cRect.top < vh * 0.72 && cRect.bottom > vh * 0.2) {
+            storySteps.forEach((step, idx) => {
+              const orb = step.querySelector('.story-orb') || step;
+              const r = orb.getBoundingClientRect();
+              const mid = r.top + r.height / 2;
+              const dist = Math.abs(mid - targetY);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = idx;
+              }
+            });
+            if (bestIdx !== currentLaravelStep) {
+              renderLaravelStage(bestIdx, true);
+            }
+          }
+        }
+      }
+    }
+
+    // 8. Active Section Spy + Ambient Mood Shift + Floating Rail Sync
+    let activeId = 'top';
+    let activeMood = 'amber';
+    const pivot = vh * 0.38;
+    for (const sec of moodSections) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= pivot && r.bottom >= pivot) {
+        activeId = sec.id || 'top';
+        activeMood = sec.dataset.mood || 'amber';
+        break;
+      }
+    }
+    if (ambientCanvas && ambientCanvas.dataset.mood !== activeMood) {
+      ambientCanvas.dataset.mood = activeMood;
+    }
+    railDots.forEach((dot) => dot.classList.toggle('is-active', dot.dataset.rail === activeId));
+    navLinks.forEach((link) => link.classList.toggle('is-current', link.dataset.navSection === activeId));
+  };
+
+  const requestTick = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  initMarks();
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick, { passive: true });
+  update();
+}
+
+/* ==================== CARD SPOTLIGHT ==================== */
 function initSpotlightCards() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   document.querySelectorAll('.spotlight-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
+      if (syncMotion()) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
       card.style.setProperty('--my', `${e.clientY - rect.top}px`);
@@ -968,32 +1572,67 @@ function initScrollReveals() {
         }
       });
     },
-    { rootMargin: '0px 0px -64px 0px', threshold: 0.08 },
+    { rootMargin: '0px 0px -60px 0px', threshold: 0.06 },
   );
   blocks.forEach((b) => io.observe(b));
 }
 
 /* ==================== WIRE ALL EVENTS ON BOOT ==================== */
 document.addEventListener('DOMContentLoaded', () => {
-  detectedOs = detectUserOS();
+  initMedia();
+  enhancePanels();
   applyLanguage(currentLang, false);
   applyTheme(currentTheme, false);
   hydrateStaticIcons();
-  renderAppPane('dashboard', false);
-  renderNodeInspector('site');
-  renderFeatureTab('sites', false);
+
+  // Reserve the complete layout before loading the runtime logos.
   renderEcosystemGrid('all');
+  const grid = document.getElementById('eco-grid');
+  const iconObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    iconObserver.disconnect();
+    ecoVisible = true;
+    hydrateStaticIcons(grid);
+  }, {rootMargin: '480px'});
+  iconObserver.observe(grid);
   initSpotlightCards();
   initScrollReveals();
 
-  // Position sliding feature tab indicator cleanly after fonts load
+  initScrollChoreography();
+
+  // Position sliding feature tab indicator + Project Map SVG connectors + Laravel Spine cleanly
   const syncIndicator = () => {
     const activeTab = document.querySelector('.feature-tab.is-active');
     if (activeTab) moveTabIndicator(activeTab);
+    layoutProjectMapConnectors();
+    layoutLaravelTimelineSpine();
   };
   requestAnimationFrame(syncIndicator);
   window.addEventListener('resize', syncIndicator);
   if (document.fonts?.ready) document.fonts.ready.then(syncIndicator);
+  const topoStage = document.getElementById('topology-stage');
+  if (topoStage && 'ResizeObserver' in window) {
+    new ResizeObserver(() => layoutProjectMapConnectors()).observe(topoStage);
+  }
+  const laravelStepsWrap = document.getElementById('laravel-story-steps');
+  if (laravelStepsWrap && 'ResizeObserver' in window) {
+    new ResizeObserver(() => layoutLaravelTimelineSpine()).observe(laravelStepsWrap);
+  }
+
+  // Arrow keys keep tab navigation within the current panel.
+  for (const list of document.querySelectorAll('[role=tablist]')) {
+    list.addEventListener('keydown', event => {
+      const tabs = [...list.querySelectorAll('[role=tab]')];
+      const i = tabs.indexOf(event.target);
+      if (i < 0) return;
+      const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1}[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      const tab = tabs[(next + tabs.length) % tabs.length];
+      tab.focus();
+      tab.click();
+    });
+  }
 
   // Language switcher
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
@@ -1020,7 +1659,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Interactive Hero App Frame navigation + Start/Stop toggles
+  // Interactive Hero App Frame navigation + controls
   document.querySelectorAll('[data-app-view]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-app-view]').forEach((b) => b.classList.remove('is-active'));
@@ -1031,11 +1670,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('app-pane')?.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('[data-toggle-svc]');
-    if (!toggleBtn) return;
-    const svc = servicesState.find((s) => s.id === toggleBtn.dataset.toggleSvc);
-    if (!svc) return;
-    svc.running = !svc.running;
-    renderAppPane(currentAppView, false);
+    if (toggleBtn) {
+      const svc = servicesState.find((s) => s.id === toggleBtn.dataset.toggleSvc);
+      if (!svc) return;
+      svc.running = !svc.running;
+      renderAppPane(currentAppView, false);
+      return;
+    }
+    if (e.target.closest('[data-hero-send-api]')) {
+      heroApiSentCount += 1;
+      renderAppPane('api', false);
+    }
+  });
+
+  // Laravel Scrollytelling manual click / keyboard activation + interactive Stage controls
+  document.querySelectorAll('[data-story-step]').forEach((stepEl) => {
+    const activate = () => {
+      pickLaravelStep(Number(stepEl.dataset.storyStep));
+      if (window.innerWidth <= 1024) {
+        document.getElementById('laravel-stage-wrap').scrollIntoView({block:'center'});
+      }
+    };
+    stepEl.addEventListener('click', activate);
+    stepEl.querySelector('.story-card')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+  document.querySelectorAll('[data-laravel-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.laravelJump);
+      pickLaravelStep(idx);
+    });
+  });
+  document.getElementById('laravel-stage-body')?.addEventListener('click', (e) => {
+    const octBtn = e.target.closest('[data-octane-driver]');
+    if (octBtn) {
+      selectedOctaneDriver = octBtn.dataset.octaneDriver;
+      renderLaravelStage(1, false);
+      return;
+    }
+    if (e.target.closest('[data-toggle-n1]')) {
+      laravelN1Fixed = !laravelN1Fixed;
+      renderLaravelStage(2, false);
+    }
+  });
+
+  // API Studio workbench tabs
+  document.querySelectorAll('[data-api-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-api-tab]').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      renderApiStudio(btn.dataset.apiTab, true);
+    });
+  });
+
+  // DB Studio panels, ERD and PostgreSQL controls
+  document.querySelectorAll('[data-db-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-db-tab]').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      renderDbStudio(btn.dataset.dbTab, true);
+    });
+  });
+
+  document.getElementById('db-studio-stage')?.addEventListener('click', (e) => {
+    const schemaCard = e.target.closest('[data-schema-table]');
+    if (schemaCard) {
+      selectedSchemaTable = schemaCard.dataset.schemaTable;
+      renderDbStudio('schema', false);
+      return;
+    }
+    const extBtn = e.target.closest('[data-pg-module]');
+    if (extBtn) {
+      const key = extBtn.dataset.pgModule;
+      dbToolsState[key] = !dbToolsState[key];
+      renderDbStudio('ops', false);
+    }
   });
 
   // Interactive Project Map nodes
@@ -1076,7 +1797,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('[data-preview-theme]').forEach((s) => s.classList.remove('is-active'));
       swatch.classList.add('is-active');
       const preview = document.getElementById('studio-preview');
-      if (preview) preview.setAttribute('data-studio', swatch.dataset.previewTheme);
+      if (preview) {
+        preview.dataset.studio = swatch.dataset.previewTheme;
+        const captures = {amber: 'Default-Dark', aqua: 'aqua-Light', editorial: 'editorial-Light', cyberpunk: 'cyberpunk-Dark'};
+        preview.querySelector('[data-screenshot]').dataset.screenshot = 'theme-' + captures[preview.dataset.studio];
+      }
     });
   });
 
@@ -1099,30 +1824,23 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      const licBackdrop = document.getElementById('license-backdrop');
-    if (licBackdrop && !licBackdrop.hidden && e.key === 'Escape') {
-      e.preventDefault();
-      closeLicensesModal();
+    if (document.querySelector('dialog[open]:not(#cmd-backdrop)')) return;
+    if (e.key === 'Escape' && !mobileDrawer.hidden) {
+      mobileDrawer.hidden = true;
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.focus();
       return;
     }
-
-    const backdrop = document.getElementById('cmd-backdrop');
-      if (backdrop?.hidden) openCmdPalette();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const backdrop = document.getElementById('cmd-backdrop');
+      if (!backdrop?.open) openCmdPalette();
       else closeCmdPalette();
       return;
     }
 
-    const licBackdrop = document.getElementById('license-backdrop');
-    if (licBackdrop && !licBackdrop.hidden && e.key === 'Escape') {
-      e.preventDefault();
-      closeLicensesModal();
-      return;
-    }
-
     const backdrop = document.getElementById('cmd-backdrop');
-    if (!backdrop || backdrop.hidden) return;
+    if (!backdrop?.open) return;
 
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -1134,13 +1852,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!items.length) return;
       cmdIndex = e.key === 'ArrowDown' ? (cmdIndex + 1) % items.length : (cmdIndex - 1 + items.length) % items.length;
       renderCmdList(cmdInput?.value || '');
-    } else if (e.key === 'Enter') {
+    } else if (e.key === 'Enter' && e.target === cmdInput) {
       e.preventDefault();
       const listEl = document.getElementById('cmd-list');
       const items = listEl?._filtered || [];
       if (items[cmdIndex]) {
-        items[cmdIndex].run();
         closeCmdPalette();
+        items[cmdIndex].run();
       }
     }
   });
