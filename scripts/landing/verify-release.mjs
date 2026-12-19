@@ -14,7 +14,14 @@ const architectures = {
   arm64: /(?:^|[-_ .])(arm64|aarch64)(?=[-_ .]|$)/i,
   universal: /(?:^|[-_ .])universal(?=[-_ .]|$)/i,
 };
-export async function verify(candidate, lookup = fetch) {
+async function lookupRelease(url) {
+  const token = process.env.GITHUB_TOKEN;
+  return fetch(url, {
+    redirect: "error",
+    headers: token ? { Authorization: "Bearer " + token } : {},
+  });
+}
+export async function verify(candidate, lookup = lookupRelease) {
   if (candidate === null) return false;
   const { tag, assets } = candidate;
   assert.match(tag, /^v\d+\.\d+\.\d+(?:[-+][a-z0-9.+-]+)?$/i);
@@ -28,7 +35,7 @@ export async function verify(candidate, lookup = fetch) {
   const response = await lookup(
     "https://api.github.com/repos/" + repo + "/releases/tags/" + encodeURIComponent(tag),
   );
-  assert(response.ok, "Release lookup failed");
+  assert(response.ok, "Release lookup failed with HTTP " + response.status);
   const release = await response.json();
   assert(
     !release.draft && release.published_at && release.tag_name === tag,

@@ -11,25 +11,42 @@ const pictures = {
   tray: "tray.png",
 };
 
+let nearGallery;
+
 function highlights(lang) {
   const dict = DICT[lang];
   const buttons = [...document.querySelectorAll("[data-highlight]")];
   const enlarge = document.querySelector("#news-enlarge");
   const image = enlarge.querySelector("img");
-  const select = (key) => {
+  const select = (key, immediate = true) => {
     for (const btn of buttons) {
       btn.setAttribute("aria-pressed", String(btn.dataset.highlight === key));
     }
     const label = dict["news." + key];
     const src = "./images/" + pictures[key];
-    if (image.getAttribute("src") !== src) image.src = src;
+    const load = () => {
+      nearGallery?.disconnect();
+      if (image.getAttribute("src") !== src) image.src = src;
+    };
+    if (immediate || image.hasAttribute("src") || !("IntersectionObserver" in window)) {
+      load();
+    } else {
+      nearGallery?.disconnect();
+      nearGallery = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) load();
+      }, { rootMargin: "280px 0px" });
+      nearGallery.observe(enlarge);
+    }
     image.alt = label;
     enlarge.setAttribute("aria-label", dict["hero.enlarge"] + " · " + label);
-    enlarge.onclick = () => showScreenshot(image, label, enlarge);
+    enlarge.onclick = () => {
+      load();
+      showScreenshot(image, label, enlarge);
+    };
     document.getElementById("news-detail").textContent = dict["news." + key + ".detail"];
   };
   for (const btn of buttons) btn.onclick = () => select(btn.dataset.highlight);
-  select(buttons.find((btn) => btn.getAttribute("aria-pressed") === "true").dataset.highlight);
+  select(buttons.find((btn) => btn.getAttribute("aria-pressed") === "true").dataset.highlight, false);
 }
 
 export function renderRelease(lang) {
