@@ -1,4 +1,4 @@
-import { build, edition } from "./version.mjs?v=076&setup=1";
+import { build, edition } from "./version.mjs?v=076&setup=2";
 import { DICT } from "./language.js?v=076&setup=1";
 
 export function renderRelease(lang) {
