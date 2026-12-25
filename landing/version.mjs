@@ -14,8 +14,8 @@ export const build = {
       "platform": "macOS",
       "arch": "arm64",
       "file": "Asterisk-0.76.0-arm64.dmg",
-      "sha256": "1f9a833c12115e0c719c51c9cdd912013baee6664218b4b4a8002c130d1aca42",
-      "bytes": 52056496
+      "sha256": "9cc459e47c71a3f9d2dbbc63817ca6e5ae92ecedb3af2d95f4577a499ad323a7",
+      "bytes": 52063292
     },
     {
       "platform": "Windows",
