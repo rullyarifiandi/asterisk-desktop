@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Asterisk Paste 0.1.8 | The Clipboard, As It Should Be</title>
-  <meta name="description" content="Fast, local-first clipboard manager for macOS and Windows. Instant direct paste, multi-card delimiters, URL banners, Touch ID &amp; Windows Hello pinboards, autostart, and SQLCipher encryption.">
+  <title>Asterisk Paste 0.1.9 | The Clipboard, As It Should Be</title>
+  <meta name="description" content="Fast, local-first clipboard manager for macOS and Windows. macOS Tahoe Liquid Glass, Quick Actions (⌘K), Paste Previous, Quick-Fill templates, Smart Secret Guard, Lite Mode, and SQLCipher encryption.">
   <meta name="theme-color" content="#0a0714">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" as="font" href="../assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="./images/quick-panel.png">
+  <link rel="preload" as="image" href="./images/hero-poster.png">
   <script>
     (function () {
       try {
@@ -53,11 +53,23 @@
   <header class="site-header" id="top">
     <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="Asterisk Paste Home">
-        <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
-        <span class="brand-name">Asterisk Paste</span>
-        <span class="brand-ver">v0.1.8</span>
-      </a>
+      <div class="brand-cluster">
+        <a class="brand" href="#top" aria-label="Asterisk Paste Home">
+          <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
+          <span class="brand-name">Asterisk Paste</span>
+          <span class="brand-ver">v0.1.9</span>
+        </a>
+        <div class="product-switch" role="navigation" aria-label="Asterisk Suite">
+          <a class="product-pill" href="../">
+            <img src="../assets/dock.svg" alt="" width="15" height="15">
+            <span>Asterisk Desktop</span>
+          </a>
+          <a class="product-pill is-active" href="./" aria-current="page">
+            <img src="./assets/mark.svg" alt="" width="15" height="15">
+            <span>Asterisk Paste</span>
+          </a>
+        </div>
+      </div>
 
       <nav class="nav-links" aria-label="Section scroll navigation">
         <a href="#cards" data-i18n="nav.cards">Visual Cards</a>
@@ -96,11 +108,11 @@
             Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten cards, press Enter, and paste straight into any app.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.8/Asterisk-Paste-0.1.8-arm64.dmg">
+            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.9/Asterisk-Paste-0.1.9-arm64.dmg">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="hero.downloadMac">Download macOS (.dmg)</span>
             </a>
-            <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.8/Asterisk-Paste-0.1.8-win-x64-setup.exe">
+            <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.9/Asterisk-Paste-0.1.9-win-x64-setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="hero.downloadWin">Download Windows (.exe)</span>
             </a>
@@ -113,8 +125,22 @@
 
         <div class="hero-stage" id="hero-stage" data-enter>
           <div class="stage-glow" aria-hidden="true"></div>
-          <div class="app-frame">
-            <img src="./images/quick-panel.png" alt="Asterisk Paste Quick Panel showing text, URL banner, image, and color cards" width="2240" height="712">
+          <div class="app-frame video-frame">
+            <video id="hero-video" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="./images/hero-poster.png" width="1280" height="720">
+              <source src="./media/hero-demo.webm" type="video/webm">
+              <source src="./media/hero-demo.mp4" type="video/mp4">
+            </video>
+            <div class="video-hud">
+              <button type="button" class="video-toggle" id="hero-video-toggle" aria-label="Pause demo">
+                <span id="hero-video-toggle-label" data-i18n="hero.pause">Pause</span>
+              </button>
+              <div class="video-chapters" id="hero-chapters">
+                <button type="button" class="v-chap is-active" data-seek="0.6" data-start="0" data-end="4" data-i18n="hero.ch1">1. ⇧⌘V Summon</button>
+                <button type="button" class="v-chap" data-seek="4.8" data-start="4" data-end="8" data-i18n="hero.ch2">2. ⌘K Clean URL</button>
+                <button type="button" class="v-chap" data-seek="8.8" data-start="8" data-end="12" data-i18n="hero.ch3">3. Multi-Paste</button>
+                <button type="button" class="v-chap" data-seek="12.9" data-start="12" data-end="16" data-i18n="hero.ch4">4. Quick-Fill</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -259,7 +285,7 @@
       </div>
     </section>
 
-    <!-- Section 5: Built for Real Workflows (Bento Grid) -->
+    <!-- Section 5: Built for Real Workflows (Auto-Tab Interactive Carousel) -->
     <section class="section feature-section" id="workflows" data-section="workflows">
       <div class="wrap">
         <div class="section-head reveal">
@@ -270,27 +296,150 @@
           </p>
         </div>
 
-        <div class="bento-grid reveal">
-          <article class="bento-card bento-card--wide">
-            <span class="bento-tag" data-i18n="wf.b1tag">Engineering</span>
-            <h3 data-i18n="wf.b1t">Keep deploy commands, stack traces, and API tokens organized</h3>
-            <p data-i18n="wf.b1d">Search any snippet from weeks ago in under 1 ms with FTS5 trigram indexing. Keep production credentials safely tucked inside a biometric-locked pinboard.</p>
-          </article>
-          <article class="bento-card">
-            <span class="bento-tag" data-i18n="wf.b2tag">Spreadsheets &amp; Ops</span>
-            <h3 data-i18n="wf.b2t">Multi-paste straight into Excel columns</h3>
-            <p data-i18n="wf.b2d">Set your delimiter to Tab or Newline, select five invoice IDs, press Enter, and fill five cells in one stroke.</p>
-          </article>
-          <article class="bento-card">
-            <span class="bento-tag" data-i18n="wf.b3tag">Design</span>
-            <h3 data-i18n="wf.b3t">Visual color swatches &amp; Retina screenshots</h3>
-            <p data-i18n="wf.b3d">Copy HEX codes and Figma frames freely. Every image and swatch stays scannable in your visual shelf.</p>
-          </article>
-          <article class="bento-card bento-card--wide">
-            <span class="bento-tag" data-i18n="wf.b4tag">Writing &amp; Support</span>
-            <h3 data-i18n="wf.b4t">Reusable replies &amp; Paste Stack queue</h3>
-            <p data-i18n="wf.b4d">Group canned responses in color-coded pinboards or queue several links into Paste Stack to paste them one by one into emails and docs.</p>
-          </article>
+        <div class="uc-carousel reveal" id="uc-carousel">
+          <div class="uc-tabs" role="tablist" aria-label="Use cases">
+            <button type="button" class="uc-tab is-active" role="tab" aria-selected="true" data-uc="0">
+              <span class="uc-tab-label" data-i18n="wf.b1tag">Engineering</span>
+              <span class="uc-progress"><i></i></span>
+            </button>
+            <button type="button" class="uc-tab" role="tab" aria-selected="false" data-uc="1">
+              <span class="uc-tab-label" data-i18n="wf.b2tag">Spreadsheets &amp; Ops</span>
+              <span class="uc-progress"><i></i></span>
+            </button>
+            <button type="button" class="uc-tab" role="tab" aria-selected="false" data-uc="2">
+              <span class="uc-tab-label" data-i18n="wf.b3tag">Design</span>
+              <span class="uc-progress"><i></i></span>
+            </button>
+            <button type="button" class="uc-tab" role="tab" aria-selected="false" data-uc="3">
+              <span class="uc-tab-label" data-i18n="wf.b4tag">Support &amp; Admin</span>
+              <span class="uc-progress"><i></i></span>
+            </button>
+            <button type="button" class="uc-tab" role="tab" aria-selected="false" data-uc="4">
+              <span class="uc-tab-label" data-i18n="wf.b5tag">Research &amp; Docs</span>
+              <span class="uc-progress"><i></i></span>
+            </button>
+          </div>
+
+          <div class="uc-stage">
+            <!-- Slide 0: Engineering -->
+            <div class="uc-slide is-active" role="tabpanel" data-uc-panel="0">
+              <div class="uc-copy">
+                <span class="bento-tag" data-i18n="wf.b1tag">Engineering</span>
+                <h3 data-i18n="wf.b1t">Format JSON, guard tokens, and prevent terminal pastejacking</h3>
+                <p data-i18n="wf.b1d">Press ⌘K to pretty-print or minify JSON in place. Smart Secret Guard auto-masks copied Private Keys and API tokens (expiring in 60s), while Terminal rules block hidden control characters.</p>
+                <ul class="uc-points">
+                  <li data-i18n="wf.p1a">⌘K Quick Actions: JSON Pretty / Minify &amp; URL Encode</li>
+                  <li data-i18n="wf.p1b">Smart Secret Guard: Private Keys, AWS, GitHub &amp; OpenAI tokens</li>
+                  <li data-i18n="wf.p1c">Pastejacking Guard: blocks hidden \r, ANSI &amp; Unicode Bidi in Terminal</li>
+                </ul>
+              </div>
+              <div class="uc-visual">
+                <div class="mock-win">
+                  <div class="mock-head"><span>⌘K Quick Actions</span><kbd>JSON</kbd></div>
+                  <div class="mock-box mock-box--muted">{"env":"prod","arm64":true,"x64":true}</div>
+                  <div class="mock-arrow">↓ Format JSON (Pretty)</div>
+                  <div class="mock-box mock-box--code">{\n  "env": "prod",\n  "arm64": true,\n  "x64": true\n}</div>
+                  <div class="mock-alert">🛡 Smart Secret Guard · ghp_•••••• auto-expires in 60s</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 1: Spreadsheets & Ops -->
+            <div class="uc-slide" role="tabpanel" data-uc-panel="1" hidden>
+              <div class="uc-copy">
+                <span class="bento-tag" data-i18n="wf.b2tag">Spreadsheets &amp; Ops</span>
+                <h3 data-i18n="wf.b2t">Multi-paste cells &amp; map Excel columns into forms</h3>
+                <p data-i18n="wf.b2d">Select multiple cards with Shift+→ and paste with Tab or Newline delimiters, or map copied Excel rows into Paste Stack to fill web forms field by field without column drift.</p>
+                <ul class="uc-points">
+                  <li data-i18n="wf.p2a">Multi-Select Direct Paste with Tab, Pipe, Comma, or Newline</li>
+                  <li data-i18n="wf.p2b">Paste Stack Excel Column Mapping preserves leading zeros</li>
+                  <li data-i18n="wf.p2c">⌥⇧⌘V Paste Previous swaps your last two values without opening panel</li>
+                </ul>
+              </div>
+              <div class="uc-visual">
+                <div class="mock-win">
+                  <div class="mock-head"><span>Paste Stack · Excel Mapping</span><kbd>⇧⌘C</kbd></div>
+                  <div class="mock-stack-row"><b>1</b><span>Site ID</span><code>SUL-0042</code></div>
+                  <div class="mock-stack-row"><b>2</b><span>PLN ID</span><code>00819273</code></div>
+                  <div class="mock-stack-row"><b>3</b><span>Status</span><code>Verified</code></div>
+                  <div class="mock-alert">✓ Press ⌘V to paste next item sequentially</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Design -->
+            <div class="uc-slide" role="tabpanel" data-uc-panel="2" hidden>
+              <div class="uc-copy">
+                <span class="bento-tag" data-i18n="wf.b3tag">Design</span>
+                <h3 data-i18n="wf.b3t">Live color swatches &amp; instant HEX / RGB / HSL / OKLCH conversion</h3>
+                <p data-i18n="wf.b3d">Copy #RGB, #RRGGBB, or Figma frames freely. Convert any color card to HEX, RGB, HSL, or OKLCH via ⌘K, with automatic light/dark swatch contrast and crisp JPEG thumbnails.</p>
+                <ul class="uc-points">
+                  <li data-i18n="wf.p3a">Instant HEX ↔ RGB ↔ HSL ↔ OKLCH conversion in ⌘K</li>
+                  <li data-i18n="wf.p3b">Adaptive contrast text on bright swatches (#FFF, #FF0)</li>
+                  <li data-i18n="wf.p3c">Native drag-out of images &amp; files straight into Figma or Keynote</li>
+                </ul>
+              </div>
+              <div class="uc-visual">
+                <div class="mock-win">
+                  <div class="mock-head"><span>Color Card · Smart Convert</span><kbd>⌘K</kbd></div>
+                  <div class="mock-swatch">#8844EE</div>
+                  <div class="mock-chips-grid">
+                    <span>rgb(136, 68, 238)</span>
+                    <span>hsl(264, 83%, 60%)</span>
+                    <span>oklch(55.4% 0.228 293)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Support & Admin -->
+            <div class="uc-slide" role="tabpanel" data-uc-panel="3" hidden>
+              <div class="uc-copy">
+                <span class="bento-tag" data-i18n="wf.b4tag">Support &amp; Admin</span>
+                <h3 data-i18n="wf.b4t">Quick-Fill templates, WhatsApp jump &amp; PDF paragraph cleaner</h3>
+                <p data-i18n="wf.b4d">Press Enter on any template to fill variables like {name|title} in a compact popup. Copy a phone number to open WhatsApp directly, or fix broken PDF line breaks in one click.</p>
+                <ul class="uc-points">
+                  <li data-i18n="wf.p4a">Inline Quick-Fill templates with {var|upper}, {var:A|B}, {date}</li>
+                  <li data-i18n="wf.p4b">Auto-detect phone numbers (08… → wa.me/628…) &amp; email (mailto:)</li>
+                  <li data-i18n="wf.p4c">One-click Clean PDF Paragraph reconnects hyphenated lines</li>
+                </ul>
+              </div>
+              <div class="uc-visual">
+                <div class="mock-win">
+                  <div class="mock-head"><span>Inline Quick-Fill Template</span><kbd>↵</kbd></div>
+                  <div class="mock-field"><span>name</span><strong>rully arifiandi</strong></div>
+                  <div class="mock-field"><span>status</span><strong>Ready to Ship ▾</strong></div>
+                  <div class="mock-box mock-box--code">Hi Rully Arifiandi, your order is Ready to Ship!</div>
+                  <div class="mock-alert">💬 0812-3456-7890 → Open in WhatsApp (wa.me/628…)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Research & Docs -->
+            <div class="uc-slide" role="tabpanel" data-uc-panel="4" hidden>
+              <div class="uc-copy">
+                <span class="bento-tag" data-i18n="wf.b5tag">Research &amp; Docs</span>
+                <h3 data-i18n="wf.b5t">Clean tracking URLs, instant filter chips &amp; cached link previews</h3>
+                <p data-i18n="wf.b5d">Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.</p>
+                <ul class="uc-points">
+                  <li data-i18n="wf.p5a">Clean URL removes tracking params while keeping ?v= and ?q=</li>
+                  <li data-i18n="wf.p5b">1-Click Quick Filter Chips (⌥0–6) &amp; HeroUI DateRangePicker</li>
+                  <li data-i18n="wf.p5c">Local encrypted link_cache avoids re-fetching URLs from the web</li>
+                </ul>
+              </div>
+              <div class="uc-visual">
+                <div class="mock-win">
+                  <div class="mock-head"><span>Quick Filter Chips &amp; Link Cache</span><kbd>⌥3</kbd></div>
+                  <div class="mock-chips-grid">
+                    <span>✦ All</span><span class="on">🔗 Links</span><span>🖼 Images</span><span>★ Favorites</span>
+                  </div>
+                  <div class="mock-box mock-box--muted">https://youtu.be/xyz?si=track&amp;utm_source=x&amp;t=42</div>
+                  <div class="mock-arrow">↓ ⌘K Clean URL</div>
+                  <div class="mock-box mock-box--code">https://youtu.be/xyz?t=42</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -341,12 +490,16 @@
         </div>
 
         <div class="shortcut-grid reveal" id="shortcut-grid">
-          <div class="shortcut-item"><kbd data-mac="⇧⌘V" data-win="Ctrl+Shift+V">⇧⌘V</kbd><span data-i18n="keys.k1">Open Quick Panel anywhere</span></div>
+          <div class="shortcut-item"><kbd data-mac="⇧⌘V" data-win="Ctrl+Shift+V">⇧⌘V</kbd><span data-i18n="keys.k1">Open default view anywhere</span></div>
+          <div class="shortcut-item"><kbd data-mac="⌥⇧⌘V" data-win="Ctrl+Alt+Shift+V">⌥⇧⌘V</kbd><span data-i18n="keys.k9">Paste Previous (2nd item, headless)</span></div>
+          <div class="shortcut-item"><kbd data-mac="⌘K" data-win="Ctrl+K">⌘K</kbd><span data-i18n="keys.k10">Quick Actions (Clean URL, PDF, JSON, WA)</span></div>
+          <div class="shortcut-item"><kbd data-mac="⌘D" data-win="Ctrl+D">⌘D</kbd><span data-i18n="keys.k11">Toggle 1-click Favorite (with Undo)</span></div>
           <div class="shortcut-item"><kbd data-mac="⇧⌘C" data-win="Ctrl+Shift+C">⇧⌘C</kbd><span data-i18n="keys.k2">Open or capture to Paste Stack</span></div>
           <div class="shortcut-item"><kbd data-mac="Shift + ← / →" data-win="Shift + ← / →">Shift + ← / →</kbd><span data-i18n="keys.k3">Select multiple cards in order</span></div>
-          <div class="shortcut-item"><kbd data-mac="Enter" data-win="Enter">Enter</kbd><span data-i18n="keys.k4">Direct paste into previous app</span></div>
+          <div class="shortcut-item"><kbd data-mac="Enter" data-win="Enter">Enter</kbd><span data-i18n="keys.k4">Direct paste / Quick-Fill template</span></div>
           <div class="shortcut-item"><kbd data-mac="Shift + Enter" data-win="Shift + Enter">Shift + Enter</kbd><span data-i18n="keys.k5">Paste as clean plain text</span></div>
           <div class="shortcut-item"><kbd data-mac="⌘1 – ⌘9" data-win="Ctrl+1 – Ctrl+9">⌘1 – ⌘9</kbd><span data-i18n="keys.k6">Instant quick-paste by slot</span></div>
+          <div class="shortcut-item"><kbd data-mac="⌥0 – ⌥6" data-win="Alt+0 – Alt+6">⌥0 – ⌥6</kbd><span data-i18n="keys.k12">Quick Filter Chips by type/favorite</span></div>
           <div class="shortcut-item"><kbd data-mac="⌘F" data-win="Ctrl+F">⌘F</kbd><span data-i18n="keys.k7">Focus search / toggle filters</span></div>
           <div class="shortcut-item"><kbd data-mac="⌘E" data-win="Ctrl+E">⌘E</kbd><span data-i18n="keys.k8">Edit snippet before pasting</span></div>
         </div>
@@ -369,12 +522,12 @@
           </p>
           <ul class="feature-list">
             <li>
-              <strong data-i18n="priv.f1t">Adaptive background sleep &amp; Autostart</strong>
-              <span data-i18n="priv.f1d">Starts automatically at boot, backs off to ~0% CPU when idle, and wakes in 0 ms when you press your shortcut.</span>
+              <strong data-i18n="priv.f1t">Lazy Dialog WebView &amp; Lite Mode</strong>
+              <span data-i18n="priv.f1d">Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.</span>
             </li>
             <li>
-              <strong data-i18n="priv.f2t">Automatic password &amp; OTP protection</strong>
-              <span data-i18n="priv.f2d">Respects macOS concealed markers and Windows privacy formats to ignore password managers and one-time codes.</span>
+              <strong data-i18n="priv.f2t">Smart Secret Guard &amp; Pastejacking Defense</strong>
+              <span data-i18n="priv.f2d">Auto-masks Private Keys &amp; API tokens (60s expiry), blocks SSRF ports &amp; hidden Terminal \r/ANSI/Bidi chars, and wipes locked temp files immediately.</span>
             </li>
             <li>
               <strong data-i18n="priv.f3t">27 languages built in</strong>
@@ -396,16 +549,16 @@
             <div class="download-head">
               <img src="./assets/mark.svg" alt="" width="60" height="60" class="download-icon">
               <div>
-                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.8</h2>
+                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.9</h2>
                 <p data-i18n="dl.sub">macOS 13+ Apple Silicon (DMG) &amp; Windows 10/11 x64 (Setup EXE)</p>
               </div>
             </div>
             <div class="download-actions">
-              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.8/Asterisk-Paste-0.1.8-arm64.dmg">
+              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.9/Asterisk-Paste-0.1.9-arm64.dmg">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span data-i18n="dl.btnMac">macOS Apple Silicon (.dmg)</span>
               </a>
-              <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.8/Asterisk-Paste-0.1.8-win-x64-setup.exe">
+              <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.9/Asterisk-Paste-0.1.9-win-x64-setup.exe">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span data-i18n="dl.btnWin">Windows 10/11 x64 (.exe)</span>
               </a>
@@ -415,7 +568,7 @@
                 <button type="button" class="sha-tab is-active" data-sha-os="mac">macOS</button>
                 <button type="button" class="sha-tab" data-sha-os="win">Windows</button>
               </div>
-              <code id="sha-text">d6554aa0633d8f4286df6977d555872d6e7754b00657359f3ba9c21a562658d7</code>
+              <code id="sha-text">b6d1dd2723529480831f0f90c959ad12286cbb46560beb4018014346edc29059</code>
               <button type="button" class="copy-sha" id="copy-sha" data-i18n="dl.copy">Copy</button>
             </div>
           </div>
@@ -446,7 +599,10 @@
         <img src="./assets/mark.svg" alt="" width="20" height="20">
         <span>Asterisk Paste by Rully Arifiandi</span>
       </div>
-      <a class="back-top" href="#top" data-i18n="footer.top">Back to top ↑</a>
+      <div class="footer-links">
+        <a class="back-top" href="../" data-i18n="footer.desktop">Asterisk Desktop →</a>
+        <a class="back-top" href="#top" data-i18n="footer.top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 

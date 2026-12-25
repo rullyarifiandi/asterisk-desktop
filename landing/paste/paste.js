@@ -24,6 +24,12 @@ const DICT = {
     "hero.downloadMac": "Download macOS (.dmg)",
     "hero.downloadWin": "Download Windows (.exe)",
     "hero.scroll": "Scroll to explore",
+    "hero.pause": "Pause",
+    "hero.play": "Play",
+    "hero.ch1": "1. ⇧⌘V Summon",
+    "hero.ch2": "2. ⌘K Clean URL",
+    "hero.ch3": "3. Multi-Paste",
+    "hero.ch4": "4. Quick-Fill",
     "cards.eyebrow": "Visual Clipboard History",
     "cards.title": "Everything you copy, turned into visual cards.",
     "cards.desc":
@@ -66,17 +72,35 @@ const DICT = {
     "wf.desc":
       "Whether you write code, ship designs, reconcile spreadsheets, or answer customers, Asterisk Paste removes repetitive context switching.",
     "wf.b1tag": "Engineering",
-    "wf.b1t": "Keep deploy commands, stack traces, and API tokens organized",
-    "wf.b1d": "Search any snippet from weeks ago in under 1 ms with FTS5 trigram indexing. Keep production credentials safely tucked inside a biometric-locked pinboard.",
+    "wf.b1t": "Format JSON, guard tokens, and prevent terminal pastejacking",
+    "wf.b1d": "Press ⌘K to pretty-print or minify JSON in place. Smart Secret Guard auto-masks copied Private Keys and API tokens (expiring in 60s), while Terminal rules block hidden control characters.",
+    "wf.p1a": "⌘K Quick Actions: JSON Pretty / Minify & URL Encode",
+    "wf.p1b": "Smart Secret Guard: Private Keys, AWS, GitHub & OpenAI tokens",
+    "wf.p1c": "Pastejacking Guard: blocks hidden \\r, ANSI & Unicode Bidi in Terminal",
     "wf.b2tag": "Spreadsheets & Ops",
-    "wf.b2t": "Multi-paste straight into Excel columns",
-    "wf.b2d": "Set your delimiter to Tab or Newline, select five invoice IDs, press Enter, and fill five cells in one stroke.",
+    "wf.b2t": "Multi-paste cells & map Excel columns into forms",
+    "wf.b2d": "Select multiple cards with Shift+→ and paste with Tab or Newline delimiters, or map copied Excel rows into Paste Stack to fill web forms field by field without column drift.",
+    "wf.p2a": "Multi-Select Direct Paste with Tab, Pipe, Comma, or Newline",
+    "wf.p2b": "Paste Stack Excel Column Mapping preserves leading zeros",
+    "wf.p2c": "⌥⇧⌘V Paste Previous swaps your last two values without opening panel",
     "wf.b3tag": "Design",
-    "wf.b3t": "Visual color swatches & Retina screenshots",
-    "wf.b3d": "Copy HEX codes and Figma frames freely. Every image and swatch stays scannable in your visual shelf.",
-    "wf.b4tag": "Writing & Support",
-    "wf.b4t": "Reusable replies & Paste Stack queue",
-    "wf.b4d": "Group canned responses in color-coded pinboards or queue several links into Paste Stack to paste them one by one into emails and docs.",
+    "wf.b3t": "Live color swatches & instant HEX / RGB / HSL / OKLCH conversion",
+    "wf.b3d": "Copy #RGB, #RRGGBB, or Figma frames freely. Convert any color card to HEX, RGB, HSL, or OKLCH via ⌘K, with automatic light/dark swatch contrast and crisp JPEG thumbnails.",
+    "wf.p3a": "Instant HEX ↔ RGB ↔ HSL ↔ OKLCH conversion in ⌘K",
+    "wf.p3b": "Adaptive contrast text on bright swatches (#FFF, #FF0)",
+    "wf.p3c": "Native drag-out of images & files straight into Figma or Keynote",
+    "wf.b4tag": "Support & Admin",
+    "wf.b4t": "Quick-Fill templates, WhatsApp jump & PDF paragraph cleaner",
+    "wf.b4d": "Press Enter on any template to fill variables like {name|title} in a compact popup. Copy a phone number to open WhatsApp directly, or fix broken PDF line breaks in one click.",
+    "wf.p4a": "Inline Quick-Fill templates with {var|upper}, {var:A|B}, {date}",
+    "wf.p4b": "Auto-detect phone numbers (08… → wa.me/628…) & email (mailto:)",
+    "wf.p4c": "One-click Clean PDF Paragraph reconnects hyphenated lines",
+    "wf.b5tag": "Research & Docs",
+    "wf.b5t": "Clean tracking URLs, instant filter chips & cached link previews",
+    "wf.b5d": "Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.",
+    "wf.p5a": "Clean URL removes tracking params while keeping ?v= and ?q=",
+    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & HeroUI DateRangePicker",
+    "wf.p5c": "Local encrypted link_cache avoids re-fetching URLs from the web",
     "stack.eyebrow": "Instant Recall",
     "stack.title": "Sub-millisecond search & sequential Paste Stack.",
     "stack.desc":
@@ -91,25 +115,29 @@ const DICT = {
     "keys.title": "Never reach for your mouse. Ready the moment you boot.",
     "keys.desc":
       "Asterisk Paste starts automatically at login by default (configurable in Settings) and stays persistent with near-zero CPU until you call it.",
-    "keys.k1": "Open Quick Panel anywhere",
+    "keys.k1": "Open default view anywhere",
     "keys.k2": "Open or capture to Paste Stack",
     "keys.k3": "Select multiple cards in order",
-    "keys.k4": "Direct paste into previous app",
+    "keys.k4": "Direct paste / Quick-Fill template",
     "keys.k5": "Paste as clean plain text",
     "keys.k6": "Instant quick-paste by slot",
     "keys.k7": "Focus search / toggle filters",
     "keys.k8": "Edit snippet before pasting",
+    "keys.k9": "Paste Previous (2nd item, headless)",
+    "keys.k10": "Quick Actions (Clean URL, PDF, JSON, WA)",
+    "keys.k11": "Toggle 1-click Favorite (with Undo)",
+    "keys.k12": "Quick Filter Chips by type/favorite",
     "priv.eyebrow": "Privacy & Localization",
     "priv.title": "Private by architecture. Silent in the background.",
     "priv.desc":
       "Zero cloud sync, zero telemetry, zero accounts. Your clipboard database is encrypted on disk with SQLCipher using a 256-bit key stored in macOS Keychain or Windows Credential Manager.",
-    "priv.f1t": "Adaptive background sleep & Autostart",
-    "priv.f1d": "Starts automatically at boot, backs off to ~0% CPU when idle, and wakes in 0 ms when you press your shortcut.",
-    "priv.f2t": "Automatic password & OTP protection",
-    "priv.f2d": "Respects macOS concealed markers and Windows privacy formats to ignore password managers and one-time codes.",
+    "priv.f1t": "Lazy Dialog WebView & Lite Mode",
+    "priv.f1d": "Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.",
+    "priv.f2t": "Smart Secret Guard & Pastejacking Defense",
+    "priv.f2d": "Auto-masks Private Keys & API tokens (60s expiry), blocks SSRF ports & hidden Terminal \\r/ANSI/Bidi chars, and wipes locked temp files immediately.",
     "priv.f3t": "27 languages built in",
     "priv.f3d": "Instant lazy-loaded localization including full RTL layout support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.8",
+    "dl.title": "Download Asterisk Paste 0.1.9",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -122,6 +150,7 @@ const DICT = {
     "faq.a2": "Yes. Launch at startup is enabled by default on both macOS and Windows, and you can toggle it anytime in Settings under General.",
     "faq.q3": "How does direct paste on Enter work?",
     "faq.a3": "When you press Enter, Asterisk Paste writes your selected card(s) to the clipboard, returns focus to your previous app, and triggers Paste automatically.",
+    "footer.desktop": "Asterisk Desktop →",
     "footer.top": "Back to top ↑",
   },
   id: {
@@ -149,6 +178,12 @@ const DICT = {
     "hero.downloadMac": "Unduh macOS (.dmg)",
     "hero.downloadWin": "Unduh Windows (.exe)",
     "hero.scroll": "Gulir untuk menjelajah",
+    "hero.pause": "Jeda",
+    "hero.play": "Putar",
+    "hero.ch1": "1. ⇧⌘V Buka Panel",
+    "hero.ch2": "2. ⌘K Bersihkan URL",
+    "hero.ch3": "3. Multi-Paste",
+    "hero.ch4": "4. Quick-Fill",
     "cards.eyebrow": "Riwayat Clipboard Visual",
     "cards.title": "Semua yang Anda salin, hadir sebagai kartu visual.",
     "cards.desc":
@@ -191,17 +226,35 @@ const DICT = {
     "wf.desc":
       "Baik menulis kode, merancang UI, mengolah spreadsheet, maupun membalas pelanggan, Asterisk Paste memangkas perpindahan jendela berulang.",
     "wf.b1tag": "Engineering",
-    "wf.b1t": "Simpan perintah deploy, stack trace, dan token API dengan rapi",
-    "wf.b1d": "Cari cuplikan berminggu-minggu lalu dalam <1 ms lewat indeks trigram FTS5. Simpan kredensial sensitif di pinboard terkunci biometrik.",
+    "wf.b1t": "Format JSON, jaga token rahasia, dan tangkal pastejacking Terminal",
+    "wf.b1d": "Tekan ⌘K untuk memformat atau minify JSON langsung. Smart Secret Guard otomatis menyamarkan Private Key & API token (hapus otomatis 60 detik), sementara aturan Terminal menahan karakter kontrol tersembunyi.",
+    "wf.p1a": "⌘K Aksi Cepat: Format JSON Rapi / Minify & URL Encode",
+    "wf.p1b": "Smart Secret Guard: Private Key, token AWS, GitHub & OpenAI",
+    "wf.p1c": "Pastejacking Guard: tahan \\r, ANSI & Unicode Bidi di Terminal",
     "wf.b2tag": "Spreadsheet & Operasional",
-    "wf.b2t": "Multi-paste langsung ke sel Excel",
-    "wf.b2d": "Atur pemisah ke Tab atau Baris Baru, pilih lima nomor invoice, tekan Enter, dan isi lima sel sekaligus.",
+    "wf.b2t": "Multi-paste sel & petakan kolom Excel ke formulir",
+    "wf.b2d": "Pilih banyak kartu dengan Shift+→ lalu tempel dengan pemisah Tab/Baris Baru, atau petakan baris Excel ke Paste Stack untuk mengisi formulir kolom per kolom tanpa bergeser.",
+    "wf.p2a": "Multi-Select Direct Paste dengan pemisah Tab, Pipa, Koma, atau Baris Baru",
+    "wf.p2b": "Pemetaan Kolom Excel di Paste Stack menjaga angka nol di depan",
+    "wf.p2c": "⌥⇧⌘V Tempel Sebelumnya menukar 2 nilai terakhir tanpa buka panel",
     "wf.b3tag": "Desain",
-    "wf.b3t": "Swatch warna visual & screenshot Retina",
-    "wf.b3d": "Salin kode HEX dan frame Figma dengan bebas. Setiap gambar dan warna tetap rapi di rak visual Anda.",
-    "wf.b4tag": "Menulis & Support",
-    "wf.b4t": "Balasan siap pakai & antrean Paste Stack",
-    "wf.b4d": "Kelompokkan template balasan dalam pinboard berwarna atau antrekan beberapa tautan di Paste Stack untuk ditempel satu per satu.",
+    "wf.b3t": "Swatch warna langsung & konversi HEX / RGB / HSL / OKLCH instan",
+    "wf.b3d": "Salin #RGB, #RRGGBB, atau frame Figma dengan bebas. Ubah kartu warna ke HEX, RGB, HSL, atau OKLCH lewat ⌘K dengan kontras otomatis dan thumbnail JPEG tajam.",
+    "wf.p3a": "Konversi instan HEX ↔ RGB ↔ HSL ↔ OKLCH lewat ⌘K",
+    "wf.p3b": "Kontras teks adaptif otomatis pada warna terang (#FFF, #FF0)",
+    "wf.p3c": "Seret gambar & file native langsung ke Figma atau Keynote",
+    "wf.b4tag": "Support & Admin",
+    "wf.b4t": "Template Quick-Fill, buka WhatsApp langsung & rapikan paragraf PDF",
+    "wf.b4d": "Tekan Enter pada template untuk mengisi variabel seperti {nama|title} di popup ringkas. Salin nomor HP untuk langsung buka WhatsApp, atau rapikan baris patah hasil salinan PDF dalam 1 klik.",
+    "wf.p4a": "Inline Quick-Fill template mendukung {var|upper}, {var:A|B}, {date}",
+    "wf.p4b": "Deteksi otomatis nomor HP (08… → wa.me/628…) & email (mailto:)",
+    "wf.p4c": "Rapikan Paragraf PDF 1-klik menyambung kata terpotong tanda hubung",
+    "wf.b5tag": "Riset & Dokumentasi",
+    "wf.b5t": "Bersihkan tracking URL, chip filter 1-klik & cache pratinjau lokal",
+    "wf.b5d": "Hapus parameter utm_* dan fbclid lewat ⌘K sebelum dibagikan. Saring ribuan salinan dalam 1 klik dengan Quick Filter Chips (⌥0–6), DateRangePicker, dan cache pratinjau URL lokal terenkripsi.",
+    "wf.p5a": "Bersihkan URL menghapus tracking sambil menjaga ?v= dan ?q=",
+    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & HeroUI DateRangePicker",
+    "wf.p5c": "Cache lokal terenkripsi link_cache mencegah muat ulang dari internet",
     "stack.eyebrow": "Akses Instan",
     "stack.title": "Pencarian sub-milidetik & antrean Paste Stack.",
     "stack.desc":
@@ -216,25 +269,29 @@ const DICT = {
     "keys.title": "Tanpa perlu menyentuh mouse. Aktif sejak perangkat menyala.",
     "keys.desc":
       "Asterisk Paste aktif otomatis saat perangkat menyala secara default (dapat diubah di Pengaturan) dan berjalan hening dengan konsumsi CPU mendekati nol.",
-    "keys.k1": "Buka Quick Panel di mana saja",
+    "keys.k1": "Buka tampilan default di mana saja",
     "keys.k2": "Buka atau tambah ke Paste Stack",
     "keys.k3": "Pilih banyak kartu berurutan",
-    "keys.k4": "Tempel langsung ke aplikasi sebelumnya",
+    "keys.k4": "Tempel langsung / Quick-Fill template",
     "keys.k5": "Tempel sebagai teks polos bersih",
     "keys.k6": "Tempel cepat sesuai nomor urut",
     "keys.k7": "Fokus pencarian / buka filter",
     "keys.k8": "Edit cuplikan sebelum menempel",
+    "keys.k9": "Tempel Sebelumnya (item ke-2, tanpa panel)",
+    "keys.k10": "Aksi Cepat (Bersihkan URL, PDF, JSON, WA)",
+    "keys.k11": "Toggle Favorit 1-klik (dengan Undo)",
+    "keys.k12": "Quick Filter Chips per jenis/favorit",
     "priv.eyebrow": "Privasi & Lokalisasi",
     "priv.title": "Privat sejak arsitektur. Hening di latar belakang.",
     "priv.desc":
       "Tanpa cloud sync, tanpa telemetri, tanpa akun. Database clipboard terenkripsi di disk dengan SQLCipher menggunakan kunci 256-bit di Keychain macOS atau Windows Credential Manager.",
-    "priv.f1t": "Adaptive background sleep & Autostart",
-    "priv.f1d": "Otomatis menyala saat boot, menurunkan CPU hingga ~0% saat idle, dan bangun dalam 0 ms saat pintasan ditekan.",
-    "priv.f2t": "Perlindungan otomatis kata sandi & OTP",
-    "priv.f2d": "Menghormati penanda privasi macOS dan Windows agar password manager dan kode OTP tidak pernah tersimpan.",
+    "priv.f1t": "Lazy Dialog WebView & Mode Ringan",
+    "priv.f1d": "Menghemat ~40–50% RAM idle di laptop low-end, mendukung Mode Ringan (tanpa blur/animasi), navbar Ringkas, dan ~0% CPU saat idle.",
+    "priv.f2t": "Smart Secret Guard & Proteksi Pastejacking",
+    "priv.f2d": "Otomatis menyamarkan Private Key & API token (hapus 60 dtk), memblokir port SSRF & karakter tersembunyi \\r/ANSI/Bidi di Terminal, serta menghapus temp terkunci seketika.",
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d": "Lokalisasi lazy-loaded instan termasuk dukungan penuh tata letak RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.8",
+    "dl.title": "Unduh Asterisk Paste 0.1.9",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -247,6 +304,7 @@ const DICT = {
     "faq.a2": "Ya. Fitur jalankan otomatis saat startup aktif secara default di macOS maupun Windows, dan bisa dimatikan kapan saja lewat Pengaturan → Umum.",
     "faq.q3": "Bagaimana cara kerja tempel langsung saat tekan Enter?",
     "faq.a3": "Saat Anda menekan Enter, Asterisk Paste menyalin kartu terpilih ke clipboard, mengembalikan fokus ke aplikasi sebelumnya, lalu memicu Paste secara otomatis.",
+    "footer.desktop": "Asterisk Desktop →",
     "footer.top": "Kembali ke atas ↑",
   },
 };
@@ -385,8 +443,8 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
 
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
-  mac: "d6554aa0633d8f4286df6977d555872d6e7754b00657359f3ba9c21a562658d7",
-  win: "4d44cec259054a6a2af5651d89219516d0ed10634f31c591939dea5a2578245f",
+  mac: "b6d1dd2723529480831f0f90c959ad12286cbb46560beb4018014346edc29059",
+  win: "bdc509c3299ad741c549cf46e486d1e43690967366c7b1d83f63787e10080603",
 };
 const copyBtn = document.getElementById("copy-sha");
 const shaText = document.getElementById("sha-text");
@@ -423,3 +481,97 @@ copyBtn?.addEventListener("click", async () => {
     }, 1500);
   } catch {}
 });
+
+// Hero hands-on video controls & chapter sync
+const heroVideo = document.getElementById("hero-video");
+const heroToggle = document.getElementById("hero-video-toggle");
+const heroToggleLbl = document.getElementById("hero-video-toggle-label");
+const heroChapters = [...document.querySelectorAll("#hero-chapters .v-chap")];
+if (heroVideo) {
+  if (reduced) heroVideo.pause();
+  const syncToggle = () => {
+    const lang = document.documentElement.dataset.lang === "id" ? "id" : "en";
+    if (heroToggleLbl)
+      heroToggleLbl.textContent = DICT[lang][heroVideo.paused ? "hero.play" : "hero.pause"];
+  };
+  heroToggle?.addEventListener("click", () => {
+    if (heroVideo.paused) void heroVideo.play();
+    else heroVideo.pause();
+    syncToggle();
+  });
+  heroVideo.addEventListener("play", syncToggle);
+  heroVideo.addEventListener("pause", syncToggle);
+  heroVideo.addEventListener("timeupdate", () => {
+    const t = heroVideo.currentTime || 0;
+    for (const btn of heroChapters) {
+      const s = Number(btn.dataset.start || 0);
+      const e = Number(btn.dataset.end || 16);
+      btn.classList.toggle("is-active", t >= s && t < e);
+    }
+  });
+  for (const btn of heroChapters) {
+    btn.addEventListener("click", () => {
+      heroVideo.currentTime = Number(btn.dataset.seek || 0);
+      if (heroVideo.paused) void heroVideo.play();
+    });
+  }
+}
+
+// Auto-tab interactive Use-Case Carousel
+const ucCarousel = document.getElementById("uc-carousel");
+const ucTabs = [...document.querySelectorAll(".uc-tab")];
+const ucSlides = [...document.querySelectorAll(".uc-slide")];
+if (ucCarousel && ucTabs.length) {
+  let ucIndex = 0;
+  let ucPaused = false;
+  let ucTimer = null;
+  const DURATION = 5500;
+
+  function showUc(idx) {
+    ucIndex = ((idx % ucTabs.length) + ucTabs.length) % ucTabs.length;
+    ucTabs.forEach((tab, i) => {
+      const on = i === ucIndex;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      const bar = tab.querySelector(".uc-progress i");
+      if (bar) {
+        bar.style.animation = "none";
+        if (on && !reduced && !ucPaused) {
+          void bar.offsetWidth;
+          bar.style.animation = `ucFill ${DURATION}ms linear forwards`;
+        }
+      }
+    });
+    ucSlides.forEach((slide, i) => {
+      const on = i === ucIndex;
+      slide.classList.toggle("is-active", on);
+      slide.hidden = !on;
+    });
+  }
+
+  function startUc() {
+    clearInterval(ucTimer);
+    if (reduced || ucPaused) return;
+    ucTimer = setInterval(() => showUc(ucIndex + 1), DURATION);
+  }
+
+  ucTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      showUc(i);
+      startUc();
+    });
+  });
+  ucCarousel.addEventListener("mouseenter", () => {
+    ucPaused = true;
+    clearInterval(ucTimer);
+    const bar = ucTabs[ucIndex]?.querySelector(".uc-progress i");
+    if (bar) bar.style.animationPlayState = "paused";
+  });
+  ucCarousel.addEventListener("mouseleave", () => {
+    ucPaused = false;
+    showUc(ucIndex);
+    startUc();
+  });
+  showUc(0);
+  startUc();
+}
