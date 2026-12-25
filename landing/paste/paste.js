@@ -2,6 +2,7 @@ const DICT = {
   en: {
     skip: "Skip to content",
     "rail.top": "Overview",
+    "rail.notch": "Dynamic Island",
     "rail.cards": "Visual Cards",
     "rail.multi": "Multi-Paste",
     "rail.pinboards": "Pinboards",
@@ -10,6 +11,7 @@ const DICT = {
     "rail.shortcuts": "Shortcuts",
     "rail.privacy": "Privacy",
     "rail.download": "Download",
+    "nav.notch": "Dynamic Island",
     "nav.cards": "Visual Cards",
     "nav.multi": "Multi-Paste",
     "nav.pinboards": "Pinboards",
@@ -17,12 +19,33 @@ const DICT = {
     "nav.shortcuts": "Shortcuts",
     "nav.privacy": "Privacy",
     "nav.get": "Download",
-    "hero.badge": "macOS 26+ Native Swift 6 (Liquid Glass) & Windows 10/11 x64",
+    "hero.badge": "v0.2.0 Native Swift 6 macOS (Dynamic Island) · Windows v0.1.11",
     "hero.title": "The clipboard, as it should be.",
     "hero.lead":
-      "Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten cards, press Enter, and paste straight into any app.",
-    "hero.downloadMac": "Download macOS (.dmg)",
-    "hero.downloadWin": "Download Windows (.exe)",
+      "Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V to expand straight out of your MacBook Notch as a Dynamic Island, pick one or ten cards, press Enter, and paste into any app.",
+    "hero.downloadMac": "Download macOS v0.2.0 (.dmg)",
+    "hero.downloadWin": "Download Windows v0.1.11 (.exe)",
+    "notch.eyebrow": "New in v0.2.0 · macOS Native Swift",
+    "notch.title": "Born from your MacBook Notch. Try it live.",
+    "notch.desc":
+      "Click the Notch below to summon Asterisk Paste just like on your Mac. Smooth 2-stage spring morphing, notch-aligned controls, Pitch Black or Liquid Glass finish, and optional flipped bottom navbar.",
+    "notch.clickHint": "Click Notch · ⇧⌘V",
+    "notch.tabHistory": "History",
+    "notch.tabFav": "★ Favorites",
+    "notch.btnCollapse": "Collapse to Notch (Esc)",
+    "notch.btnOpen": "Expand from Notch (⇧⌘V)",
+    "notch.btnGlass": "Switch to Liquid Glass",
+    "notch.btnBlack": "Switch to Pitch Black (#000)",
+    "notch.btnFlip": "Flip Navbar to Bottom",
+    "notch.btnTopNav": "Align Navbar with Notch",
+    "notch.h1t": "100% Native macOS, Zero WebView",
+    "notch.h1d": "Rewritten natively in Swift 6 & AppKit for instant ⇧⌘V launch, 120Hz ProMotion spring physics, and ultra-low Deep Sleep RAM (~5.6 MB DMG).",
+    "notch.h2t": "Your Notch, your finish",
+    "notch.h2d": "Merge seamlessly into your hardware notch with OLED Pitch Black (#000) or enable macOS 26 Liquid Glass directly in Settings.",
+    "notch.h3t": "Matches your Mac accent",
+    "notch.h3d": "Automatically follows macOS System Settings accent color by default, or pick any preset swatch or custom HEX.",
+    "notch.h4t": "Download-once OG & 28px scroll shadows",
+    "notch.h4d": "Open Graph link banners are fetched once and stored permanently in SQLCipher, paired with smooth 28px horizontal scroll shadows.",
     "hero.scroll": "Scroll to explore",
     "hero.pause": "Pause",
     "hero.play": "Play",
@@ -60,7 +83,7 @@ const DICT = {
     "lib.eyebrow": "Pinboards & Library",
     "lib.title": "Organize permanent snippets. Virtualized for thousands of clips.",
     "lib.desc":
-      "Keep templates, SQL queries, and brand assets in color-coded Pinboards. Native lazy rendering & 2-tier image caching keep scrolling silky smooth across thousands of clips.",
+      "Keep templates, SQL queries, and brand assets in color-coded Pinboards. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling stays silky smooth at any history size.",
     "lib.f1t": "Per-pinboard Touch ID & Windows Hello",
     "lib.f1d": "Lock sensitive pinboards individually with your fingerprint or Windows Hello directly from the board menu.",
     "lib.f2t": "Auto-bump recently pasted",
@@ -99,7 +122,7 @@ const DICT = {
     "wf.b5t": "Clean tracking URLs, instant filter chips & cached link previews",
     "wf.b5d": "Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.",
     "wf.p5a": "Clean URL removes tracking params while keeping ?v= and ?q=",
-    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & Date Range Filter",
+    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & HeroUI DateRangePicker",
     "wf.p5c": "Local encrypted link_cache avoids re-fetching URLs from the web",
     "stack.eyebrow": "Instant Recall",
     "stack.title": "Sub-millisecond search & sequential Paste Stack.",
@@ -131,16 +154,16 @@ const DICT = {
     "priv.title": "Private by architecture. Silent in the background.",
     "priv.desc":
       "Zero cloud sync, zero telemetry, zero accounts. Your clipboard database is encrypted on disk with SQLCipher using a 256-bit key stored in macOS Keychain or Windows Credential Manager.",
-    "priv.f1t": "Native Swift 6 on macOS & Adaptive Deep Sleep",
-    "priv.f1d": "Built natively with Swift 6 + SwiftUI Liquid Glass on macOS (5.4 MB DMG) with 4-state adaptive sleep, zero-flash 2-tier image cache, Lite Mode, and ~0% idle CPU.",
+    "priv.f1t": "Lazy Dialog WebView & Lite Mode",
+    "priv.f1d": "Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.",
     "priv.f2t": "Smart Secret Guard & Pastejacking Defense",
     "priv.f2d": "Auto-masks Private Keys & API tokens (60s expiry), blocks SSRF ports & hidden Terminal \\r/ANSI/Bidi chars, and wipes locked temp files immediately.",
     "priv.f3t": "27 languages built in",
     "priv.f3d": "Instant lazy-loaded localization including full RTL layout support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.11",
-    "dl.sub": "macOS 26+ Apple Silicon Native Swift (5.4 MB DMG) & Windows 10/11 x64 (Setup EXE)",
-    "dl.btnMac": "macOS Apple Silicon (.dmg)",
-    "dl.btnWin": "Windows 10/11 x64 (.exe)",
+    "dl.title": "Download Asterisk Paste 0.2.0",
+    "dl.sub": "macOS 26+ Native Swift (v0.2.0 DMG) · Windows 10/11 x64 (v0.1.11 EXE)",
+    "dl.btnMac": "macOS Apple Silicon v0.2.0 (.dmg)",
+    "dl.btnWin": "Windows 10/11 x64 v0.1.11 (.exe)",
     "dl.copy": "Copy",
     "dl.copied": "Copied",
     "faq.label": "Quick answers",
@@ -156,6 +179,7 @@ const DICT = {
   id: {
     skip: "Loncat ke konten",
     "rail.top": "Ringkasan",
+    "rail.notch": "Dynamic Island",
     "rail.cards": "Kartu Visual",
     "rail.multi": "Multi-Paste",
     "rail.pinboards": "Pinboard",
@@ -164,6 +188,7 @@ const DICT = {
     "rail.shortcuts": "Pintasan",
     "rail.privacy": "Privasi",
     "rail.download": "Unduh",
+    "nav.notch": "Dynamic Island",
     "nav.cards": "Kartu Visual",
     "nav.multi": "Multi-Paste",
     "nav.pinboards": "Pinboard",
@@ -171,12 +196,33 @@ const DICT = {
     "nav.shortcuts": "Pintasan",
     "nav.privacy": "Privasi",
     "nav.get": "Unduh",
-    "hero.badge": "macOS 26+ Native Swift 6 (Liquid Glass) & Windows 10/11 x64",
+    "hero.badge": "v0.2.0 Native Swift 6 macOS (Dynamic Island) · Windows v0.1.11",
     "hero.title": "Clipboard, sebagaimana mestinya.",
     "hero.lead":
-      "Tak pernah lagi kehilangan tautan, cuplikan, atau tangkapan layar yang sudah disalin. Tekan ⇧⌘V di macOS atau Ctrl+Shift+V di Windows, pilih satu atau sepuluh kartu, tekan Enter, dan langsung tempel ke aplikasi mana pun.",
-    "hero.downloadMac": "Unduh macOS (.dmg)",
-    "hero.downloadWin": "Unduh Windows (.exe)",
+      "Tak pernah lagi kehilangan tautan, cuplikan, atau tangkapan layar yang sudah disalin. Tekan ⇧⌘V untuk memunculkannya langsung dari Notch MacBook ala Dynamic Island, pilih satu atau sepuluh kartu, tekan Enter, dan langsung tempel.",
+    "hero.downloadMac": "Unduh macOS v0.2.0 (.dmg)",
+    "hero.downloadWin": "Unduh Windows v0.1.11 (.exe)",
+    "notch.eyebrow": "Baru di v0.2.0 · Native Swift macOS",
+    "notch.title": "Lahir dari Notch MacBook Anda. Coba langsung.",
+    "notch.desc":
+      "Klik Notch di bawah untuk memanggil Asterisk Paste persis seperti di Mac. Animasi spring 2-tahap super mulus, navbar sejajar notch, pilihan Hitam Pekat atau Liquid Glass, serta opsi flip navbar ke bawah.",
+    "notch.clickHint": "Klik Notch · ⇧⌘V",
+    "notch.tabHistory": "Riwayat",
+    "notch.tabFav": "★ Favorit",
+    "notch.btnCollapse": "Tutup ke Notch (Esc)",
+    "notch.btnOpen": "Buka dari Notch (⇧⌘V)",
+    "notch.btnGlass": "Ganti ke Liquid Glass",
+    "notch.btnBlack": "Ganti ke Hitam Pekat (#000)",
+    "notch.btnFlip": "Pindah Navbar ke Bawah",
+    "notch.btnTopNav": "Sejajarkan Navbar di Notch",
+    "notch.h1t": "100% Native macOS, Tanpa WebView",
+    "notch.h1d": "Dibangun ulang native dengan Swift 6 & AppKit untuk buka ⇧⌘V instan, animasi spring 120Hz ProMotion, dan RAM Deep Sleep super irit (~5.6 MB DMG).",
+    "notch.h2t": "Notch Anda, gaya Anda",
+    "notch.h2d": "Menyatu sempurna dengan hardware notch memakai OLED Hitam Pekat (#000) atau aktifkan efek Liquid Glass macOS 26 langsung dari Pengaturan.",
+    "notch.h3t": "Mengikuti warna aksen Mac",
+    "notch.h3d": "Otomatis mengikuti warna aksen System Settings macOS sebagai default, atau pilih warna preset maupun HEX khusus.",
+    "notch.h4t": "OG diunduh sekali & scroll shadow 28px",
+    "notch.h4d": "Banner Open Graph tautan diunduh sekali lalu disimpan permanen di SQLCipher, lengkap dengan bayangan scroll horizontal 28px.",
     "hero.scroll": "Gulir untuk menjelajah",
     "hero.pause": "Jeda",
     "hero.play": "Putar",
@@ -214,7 +260,7 @@ const DICT = {
     "lib.eyebrow": "Pinboard & Library",
     "lib.title": "Rapikan cuplikan permanen. Tervirtualisasi untuk ribuan salinan.",
     "lib.desc":
-      "Simpan template, query SQL, dan aset merek dalam Pinboard berwarna. Rendering lazy native & cache gambar 2-tier menjaga scroll tetap mulus di ribuan salinan.",
+      "Simpan template, query SQL, dan aset merek dalam Pinboard berwarna. Didukung React Aria Virtualizer dengan auto-fetch 25 kartu agar scroll selalu mulus.",
     "lib.f1t": "Touch ID & Windows Hello per pinboard",
     "lib.f1d": "Kunci pinboard sensitif satu per satu menggunakan sidik jari atau Windows Hello langsung dari menu pinboard.",
     "lib.f2t": "Kartu baru ditempel naik ke #1",
@@ -253,7 +299,7 @@ const DICT = {
     "wf.b5t": "Bersihkan tracking URL, chip filter 1-klik & cache pratinjau lokal",
     "wf.b5d": "Hapus parameter utm_* dan fbclid lewat ⌘K sebelum dibagikan. Saring ribuan salinan dalam 1 klik dengan Quick Filter Chips (⌥0–6), DateRangePicker, dan cache pratinjau URL lokal terenkripsi.",
     "wf.p5a": "Bersihkan URL menghapus tracking sambil menjaga ?v= dan ?q=",
-    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & Filter Rentang Tanggal",
+    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & HeroUI DateRangePicker",
     "wf.p5c": "Cache lokal terenkripsi link_cache mencegah muat ulang dari internet",
     "stack.eyebrow": "Akses Instan",
     "stack.title": "Pencarian sub-milidetik & antrean Paste Stack.",
@@ -285,16 +331,16 @@ const DICT = {
     "priv.title": "Privat sejak arsitektur. Hening di latar belakang.",
     "priv.desc":
       "Tanpa cloud sync, tanpa telemetri, tanpa akun. Database clipboard terenkripsi di disk dengan SQLCipher menggunakan kunci 256-bit di Keychain macOS atau Windows Credential Manager.",
-    "priv.f1t": "Native Swift 6 di macOS & Adaptive Deep Sleep",
-    "priv.f1d": "Dibangun native dengan Swift 6 + SwiftUI Liquid Glass di macOS (DMG 5,4 MB) lengkap dengan adaptive sleep 4-tahap, cache gambar 2-tier, Mode Ringan, dan ~0% CPU saat idle.",
+    "priv.f1t": "Lazy Dialog WebView & Mode Ringan",
+    "priv.f1d": "Menghemat ~40–50% RAM idle di laptop low-end, mendukung Mode Ringan (tanpa blur/animasi), navbar Ringkas, dan ~0% CPU saat idle.",
     "priv.f2t": "Smart Secret Guard & Proteksi Pastejacking",
     "priv.f2d": "Otomatis menyamarkan Private Key & API token (hapus 60 dtk), memblokir port SSRF & karakter tersembunyi \\r/ANSI/Bidi di Terminal, serta menghapus temp terkunci seketika.",
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d": "Lokalisasi lazy-loaded instan termasuk dukungan penuh tata letak RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.11",
-    "dl.sub": "macOS 26+ Apple Silicon Native Swift (DMG 5,4 MB) & Windows 10/11 x64 (Setup EXE)",
-    "dl.btnMac": "macOS Apple Silicon (.dmg)",
-    "dl.btnWin": "Windows 10/11 x64 (.exe)",
+    "dl.title": "Unduh Asterisk Paste 0.2.0",
+    "dl.sub": "macOS 26+ Native Swift (v0.2.0 DMG) · Windows 10/11 x64 (v0.1.11 EXE)",
+    "dl.btnMac": "macOS Apple Silicon v0.2.0 (.dmg)",
+    "dl.btnWin": "Windows 10/11 x64 v0.1.11 (.exe)",
     "dl.copy": "Salin",
     "dl.copied": "Disalin",
     "faq.label": "Pertanyaan singkat",
@@ -443,7 +489,7 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
 
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
-  mac: "711ccd1731e723ca8a6de5820bd8721741482a134ed35bcf13fb1dcc2faa2920",
+  mac: "3a9234b2b5b676ff6fc0420ab8c428dd5b2a93bd2760e75c9af9b3fa638b78e2",
   win: "e62a8efb992c47a4db9290e43faded714dd1efeb49ea816d12b6f4232f5e130c",
 };
 const copyBtn = document.getElementById("copy-sha");
@@ -574,4 +620,96 @@ if (ucCarousel && ucTabs.length) {
   });
   showUc(0);
   startUc();
+}
+
+// Interactive Dynamic Island / Notch Showcase (Boring.Notch style)
+const notchDemo = document.getElementById("notch-demo");
+if (notchDemo) {
+  const trigger = document.getElementById("di-notch-trigger");
+  const btnToggle = document.getElementById("di-btn-toggle");
+  const btnGlass = document.getElementById("di-btn-glass");
+  const btnFlip = document.getElementById("di-btn-flip");
+  const searchInput = document.getElementById("di-search-input");
+  const cardsWrap = document.getElementById("di-cards-wrap");
+  const cards = [...document.querySelectorAll("#di-cards .di-card")];
+  const boardTabs = [...document.querySelectorAll("[data-di-board]")];
+  let activeBoard = "all";
+
+  function syncNotchLabels() {
+    const lang = document.documentElement.dataset.lang === "id" ? "id" : "en";
+    const isOpen = notchDemo.dataset.open === "true";
+    const isGlass = notchDemo.dataset.glass === "true";
+    const isBottom = notchDemo.dataset.bottom === "true";
+    if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
+    if (btnToggle) {
+      btnToggle.textContent = DICT[lang][isOpen ? "notch.btnCollapse" : "notch.btnOpen"];
+      btnToggle.classList.toggle("is-active", isOpen);
+    }
+    if (btnGlass) {
+      btnGlass.textContent = DICT[lang][isGlass ? "notch.btnBlack" : "notch.btnGlass"];
+      btnGlass.classList.toggle("is-active", isGlass);
+    }
+    if (btnFlip) {
+      btnFlip.textContent = DICT[lang][isBottom ? "notch.btnTopNav" : "notch.btnFlip"];
+      btnFlip.classList.toggle("is-active", isBottom);
+    }
+  }
+
+  function syncDemoScrollShadow() {
+    if (!cardsWrap) return;
+    cardsWrap.dataset.leftScroll = String(cardsWrap.scrollLeft > 4);
+    cardsWrap.dataset.rightScroll = String(
+      cardsWrap.scrollLeft + cardsWrap.clientWidth < cardsWrap.scrollWidth - 4,
+    );
+  }
+
+  function filterDemoCards() {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    for (const c of cards) {
+      const boards = (c.dataset.board || "").split(" ");
+      const text = (c.dataset.text || "").toLowerCase();
+      const matchBoard = activeBoard === "all" || boards.includes(activeBoard);
+      const matchQuery = !q || text.includes(q);
+      c.classList.toggle("is-hidden", !(matchBoard && matchQuery));
+    }
+    requestAnimationFrame(syncDemoScrollShadow);
+  }
+
+  const toggleOpen = () => {
+    notchDemo.dataset.open = notchDemo.dataset.open === "true" ? "false" : "true";
+    syncNotchLabels();
+    setTimeout(syncDemoScrollShadow, 360);
+  };
+
+  trigger?.addEventListener("click", toggleOpen);
+  btnToggle?.addEventListener("click", toggleOpen);
+  btnGlass?.addEventListener("click", () => {
+    notchDemo.dataset.glass = notchDemo.dataset.glass === "true" ? "false" : "true";
+    syncNotchLabels();
+  });
+  btnFlip?.addEventListener("click", () => {
+    notchDemo.dataset.bottom = notchDemo.dataset.bottom === "true" ? "false" : "true";
+    syncNotchLabels();
+  });
+
+  for (const tab of boardTabs) {
+    tab.addEventListener("click", () => {
+      activeBoard = tab.dataset.diBoard || "all";
+      for (const b of boardTabs) b.classList.toggle("is-active", b === tab);
+      filterDemoCards();
+    });
+  }
+  searchInput?.addEventListener("input", filterDemoCards);
+  for (const card of cards) {
+    card.addEventListener("click", () => {
+      for (const c of cards) c.classList.toggle("is-selected", c === card);
+    });
+  }
+  cardsWrap?.addEventListener("scroll", syncDemoScrollShadow, { passive: true });
+  window.addEventListener("resize", syncDemoScrollShadow);
+  for (const btn of document.querySelectorAll("[data-set-lang]")) {
+    btn.addEventListener("click", () => setTimeout(syncNotchLabels, 0));
+  }
+  syncNotchLabels();
+  requestAnimationFrame(syncDemoScrollShadow);
 }

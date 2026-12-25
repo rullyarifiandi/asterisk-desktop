@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Asterisk Paste 0.1.11 | The Clipboard, As It Should Be</title>
-  <meta name="description" content="Fast, local-first clipboard manager for macOS (Native Swift 6 + SwiftUI Liquid Glass) and Windows. Quick Actions (⌘K), Paste Previous, Quick-Fill templates, Smart Secret Guard, Adaptive Deep Sleep, and SQLCipher encryption.">
+  <title>Asterisk Paste 0.2.0 | Native Swift macOS, Dynamic Island &amp; Liquid Glass</title>
+  <meta name="description" content="Fast, local-first clipboard manager. Native Swift 6 + SwiftUI Liquid Glass &amp; Dynamic Island Notch mode on macOS, Quick Actions (⌘K), Paste Previous, Quick-Fill templates, Smart Secret Guard, and SQLCipher encryption.">
   <meta name="theme-color" content="#0a0714">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" as="font" href="../assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
@@ -40,6 +40,7 @@
 
   <aside class="chapter-rail" aria-label="Section navigation">
     <a href="#top" class="rail-dot is-active" data-rail="top"><span data-i18n="rail.top">Overview</span></a>
+    <a href="#notch" class="rail-dot" data-rail="notch"><span data-i18n="rail.notch">Dynamic Island</span></a>
     <a href="#cards" class="rail-dot" data-rail="cards"><span data-i18n="rail.cards">Visual Cards</span></a>
     <a href="#multi-paste" class="rail-dot" data-rail="multi-paste"><span data-i18n="rail.multi">Multi-Paste</span></a>
     <a href="#pinboards" class="rail-dot" data-rail="pinboards"><span data-i18n="rail.pinboards">Pinboards</span></a>
@@ -57,7 +58,7 @@
         <a class="brand" href="#top" aria-label="Asterisk Paste Home">
           <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
           <span class="brand-name">Asterisk Paste</span>
-          <span class="brand-ver">v0.1.11</span>
+          <span class="brand-ver">v0.2.0</span>
         </a>
         <div class="product-switch" role="navigation" aria-label="Asterisk Suite">
           <a class="product-pill" href="../">
@@ -72,6 +73,7 @@
       </div>
 
       <nav class="nav-links" aria-label="Section scroll navigation">
+        <a href="#notch" data-i18n="nav.notch">Dynamic Island</a>
         <a href="#cards" data-i18n="nav.cards">Visual Cards</a>
         <a href="#multi-paste" data-i18n="nav.multi">Multi-Paste</a>
         <a href="#pinboards" data-i18n="nav.pinboards">Pinboards</a>
@@ -101,23 +103,23 @@
         <div class="hero-copy" data-enter>
           <div class="hero-pill">
             <span class="dot"></span>
-            <span data-i18n="hero.badge">macOS 26+ Native Swift 6 (Liquid Glass) &amp; Windows 10/11 x64</span>
+            <span data-i18n="hero.badge">v0.2.0 Native Swift 6 macOS (Dynamic Island) · Windows v0.1.11</span>
           </div>
           <h1 data-i18n="hero.title">The clipboard, as it should be.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten cards, press Enter, and paste straight into any app.
+            Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V to expand straight out of your MacBook Notch as a Dynamic Island, pick one or ten cards, press Enter, and paste into any app.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-arm64.dmg">
+            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.2.0/Asterisk-Paste-0.2.0-arm64.dmg">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.downloadMac">Download macOS (.dmg)</span>
+              <span data-i18n="hero.downloadMac">Download macOS v0.2.0 (.dmg)</span>
             </a>
             <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-win-x64-setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.downloadWin">Download Windows (.exe)</span>
+              <span data-i18n="hero.downloadWin">Download Windows v0.1.11 (.exe)</span>
             </a>
           </div>
-          <a class="scroll-cue" href="#cards">
+          <a class="scroll-cue" href="#notch">
             <span data-i18n="hero.scroll">Scroll to explore</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
@@ -142,6 +144,181 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Interactive Dynamic Island / Notch Showcase (v0.2.0 macOS) -->
+    <section class="section feature-section notch-section" id="notch" data-section="notch">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="notch.eyebrow">New in v0.2.0 · macOS Native Swift</span>
+          <h2 data-i18n="notch.title">Born from your MacBook Notch. Try it live.</h2>
+          <p data-i18n="notch.desc">
+            Click the Notch below to summon Asterisk Paste just like on your Mac. Smooth 2-stage spring morphing, notch-aligned controls, Pitch Black or Liquid Glass finish, and optional flipped bottom navbar.
+          </p>
+        </div>
+
+        <div class="notch-stage reveal" id="notch-demo" data-open="true" data-glass="false" data-bottom="false">
+          <div class="mac-display">
+            <!-- macOS Native Menu Bar -->
+            <div class="mac-menubar" aria-hidden="true">
+              <div class="mac-mb-left">
+                <span class="mac-apple"></span>
+                <strong>Xcode</strong>
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+              </div>
+              <div class="mac-mb-right">
+                <span>Wi‑Fi</span>
+                <span>98%</span>
+                <span>Thu 01:42</span>
+              </div>
+            </div>
+
+            <!-- Interactive Dynamic Island Container -->
+            <div class="di-anchor">
+              <div class="di-shell" id="di-shell" role="region" aria-label="Interactive Dynamic Island demo">
+                <svg class="di-ear di-ear--left" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 0H0C9.92 0 16 6.08 16 16V0Z"/></svg>
+                <svg class="di-ear di-ear--right" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0H16C6.08 0 0 6.08 0 16V0Z"/></svg>
+
+                <!-- Hardware Camera Notch Pill (Clickable trigger) -->
+                <button type="button" class="di-notch-trigger" id="di-notch-trigger" aria-expanded="true" aria-label="Toggle Dynamic Island demo">
+                  <span class="di-cam-lens"></span>
+                  <span class="di-notch-hint" data-i18n="notch.clickHint">Click Notch · ⇧⌘V</span>
+                </button>
+
+                <!-- Expanded Island Inner UI -->
+                <div class="di-inner">
+                  <!-- Stage 1: Notch-aligned Header -->
+                  <div class="di-header">
+                    <div class="di-wing di-wing--left">
+                      <span class="di-icon-pill" title="Settings">⚙</span>
+                      <label class="di-search">
+                        <span class="di-search-ico">⌕</span>
+                        <input type="text" id="di-search-input" placeholder="Search…" autocomplete="off" aria-label="Filter demo cards">
+                        <kbd>⌘F</kbd>
+                      </label>
+                      <span class="di-pill">Filter</span>
+                    </div>
+                    <div class="di-notch-gap" aria-hidden="true"></div>
+                    <div class="di-wing di-wing--right">
+                      <button type="button" class="di-tab is-active" data-di-board="all" data-i18n="notch.tabHistory">History</button>
+                      <button type="button" class="di-tab" data-di-board="fav" data-i18n="notch.tabFav">★ Favorites</button>
+                      <button type="button" class="di-tab" data-di-board="work"><i class="di-dot"></i>Work</button>
+                      <span class="di-icon-pill">⏸</span>
+                      <span class="di-icon-pill">＋</span>
+                    </div>
+                  </div>
+
+                  <!-- Stage 2: Cards Strip with 28px Scroll Shadow -->
+                  <div class="di-cards-wrap" id="di-cards-wrap" data-right-scroll="true">
+                    <div class="di-cards" id="di-cards">
+                      <article class="di-card is-selected" data-board="all work" data-text="asterisk paste swiftui dynamic island github.com">
+                        <div class="di-card-head di-head--blue">
+                          <div><strong>Link</strong><span>2m ago</span></div>
+                          <span class="di-app-badge">S</span>
+                        </div>
+                        <div class="di-card-body di-body--link">
+                          <div class="di-og-banner">
+                            <span>OG Banner · Cached Once</span>
+                          </div>
+                          <div class="di-link-meta">
+                            <strong>Asterisk Paste v0.2.0 Release</strong>
+                            <small>github.com/rullyarifiandi/asterisk-paste</small>
+                          </div>
+                        </div>
+                        <div class="di-card-foot"><span>≡</span><span>Safari</span><span>★</span></div>
+                      </article>
+
+                      <article class="di-card" data-board="all fav" data-text="screenshot image full bleed preview figma">
+                        <div class="di-card-head di-head--pink">
+                          <div><strong>Image</strong><span>5m ago</span></div>
+                          <span class="di-app-badge">F</span>
+                        </div>
+                        <div class="di-card-body di-body--image">
+                          <img src="./images/hero-poster.png" alt="Full-bleed image preview inside card" loading="lazy">
+                        </div>
+                        <div class="di-card-foot"><span>≡</span><span>1280 × 720 PNG</span><span>•••</span></div>
+                      </article>
+
+                      <article class="di-card" data-board="all fav work" data-text="swiftui spring dynamic island code snippet">
+                        <div class="di-card-head di-head--indigo">
+                          <div><strong>Text</strong><span>9m ago</span></div>
+                          <span class="di-app-badge">X</span>
+                        </div>
+                        <div class="di-card-body di-body--text">
+                          <code>.spring(response: 0.30, dampingFraction: 0.78)</code>
+                          <p>Native Swift 6 + SQLCipher AES-256 local vault with instant wake.</p>
+                        </div>
+                        <div class="di-card-foot"><span>≡</span><span>118 chars</span><span>★</span></div>
+                      </article>
+
+                      <article class="di-card" data-board="all" data-text="color hex swatch #7770ed accent">
+                        <div class="di-card-head di-head--violet">
+                          <div><strong>Color</strong><span>14m ago</span></div>
+                          <span class="di-app-badge">C</span>
+                        </div>
+                        <div class="di-card-body di-body--color">
+                          <span>#7770ED</span>
+                        </div>
+                        <div class="di-card-foot"><span>≡</span><span>HEX · OKLCH</span><span>•••</span></div>
+                      </article>
+
+                      <article class="di-card" data-board="all work" data-text="file pdf release dmg finder">
+                        <div class="di-card-head di-head--emerald">
+                          <div><strong>File</strong><span>21m ago</span></div>
+                          <span class="di-app-badge">F</span>
+                        </div>
+                        <div class="di-card-body di-body--text">
+                          <strong>Asterisk-Paste-0.2.0-arm64.dmg</strong>
+                          <p>5.6 MB · Native Apple Silicon Universal App Bundle</p>
+                        </div>
+                        <div class="di-card-foot"><span>≡</span><span>Finder</span><span>•••</span></div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Desktop Content Hint -->
+            <div class="mac-wallpaper-caption" aria-hidden="true">
+              <span>Asterisk Paste v0.2.0 · Native macOS Swift 6</span>
+            </div>
+          </div>
+
+          <!-- Interactive Demo Controls -->
+          <div class="notch-controls" role="toolbar" aria-label="Dynamic Island demo controls">
+            <button type="button" class="notch-ctrl-btn is-active" id="di-btn-toggle" data-i18n="notch.btnCollapse">Collapse to Notch (Esc)</button>
+            <button type="button" class="notch-ctrl-btn" id="di-btn-glass" data-i18n="notch.btnGlass">Switch to Liquid Glass</button>
+            <button type="button" class="notch-ctrl-btn" id="di-btn-flip" data-i18n="notch.btnFlip">Flip Navbar to Bottom</button>
+          </div>
+        </div>
+
+        <!-- New v0.2.0 Highlights Grid -->
+        <div class="type-grid notch-highlights reveal">
+          <article class="type-card">
+            <div class="type-chip type-chip--violet">Swift 6 + SwiftUI</div>
+            <h3 data-i18n="notch.h1t">100% Native macOS, Zero WebView</h3>
+            <p data-i18n="notch.h1d">Rewritten natively in Swift 6 &amp; AppKit for instant ⇧⌘V launch, 120Hz ProMotion spring physics, and ultra-low Deep Sleep RAM (~5.6 MB DMG).</p>
+          </article>
+          <article class="type-card">
+            <div class="type-chip type-chip--blue">Pitch Black or Glass</div>
+            <h3 data-i18n="notch.h2t">Your Notch, your finish</h3>
+            <p data-i18n="notch.h2d">Merge seamlessly into your hardware notch with OLED Pitch Black (#000) or enable macOS 26 Liquid Glass directly in Settings.</p>
+          </article>
+          <article class="type-card">
+            <div class="type-chip type-chip--pink">System Accent</div>
+            <h3 data-i18n="notch.h3t">Matches your Mac accent</h3>
+            <p data-i18n="notch.h3d">Automatically follows macOS System Settings accent color by default, or pick any preset swatch or custom HEX.</p>
+          </article>
+          <article class="type-card">
+            <div class="type-chip type-chip--emerald">Smart Caching</div>
+            <h3 data-i18n="notch.h4t">Download-once OG &amp; 28px scroll shadows</h3>
+            <p data-i18n="notch.h4d">Open Graph link banners are fetched once and stored permanently in SQLCipher, paired with smooth 28px horizontal scroll shadows.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -260,7 +437,7 @@
           <span class="eyebrow" data-i18n="lib.eyebrow">Pinboards &amp; Library</span>
           <h2 data-i18n="lib.title">Organize permanent snippets. Virtualized for thousands of clips.</h2>
           <p data-i18n="lib.desc">
-            Keep templates, SQL queries, and brand assets in color-coded Pinboards. Native lazy rendering &amp; 2-tier image caching keep scrolling silky smooth across thousands of clips.
+            Keep templates, SQL queries, and brand assets in color-coded Pinboards. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling stays silky smooth at any history size.
           </p>
           <ul class="feature-list">
             <li>
@@ -423,7 +600,7 @@
                 <p data-i18n="wf.b5d">Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.</p>
                 <ul class="uc-points">
                   <li data-i18n="wf.p5a">Clean URL removes tracking params while keeping ?v= and ?q=</li>
-                  <li data-i18n="wf.p5b">1-Click Quick Filter Chips (⌥0–6) &amp; Date Range Filter</li>
+                  <li data-i18n="wf.p5b">1-Click Quick Filter Chips (⌥0–6) &amp; HeroUI DateRangePicker</li>
                   <li data-i18n="wf.p5c">Local encrypted link_cache avoids re-fetching URLs from the web</li>
                 </ul>
               </div>
@@ -522,8 +699,8 @@
           </p>
           <ul class="feature-list">
             <li>
-              <strong data-i18n="priv.f1t">Native Swift 6 on macOS &amp; Adaptive Deep Sleep</strong>
-              <span data-i18n="priv.f1d">Built natively with Swift 6 + SwiftUI Liquid Glass on macOS (5.4 MB DMG) with 4-state adaptive sleep, zero-flash 2-tier image cache, Lite Mode, and ~0% idle CPU.</span>
+              <strong data-i18n="priv.f1t">Lazy Dialog WebView &amp; Lite Mode</strong>
+              <span data-i18n="priv.f1d">Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.</span>
             </li>
             <li>
               <strong data-i18n="priv.f2t">Smart Secret Guard &amp; Pastejacking Defense</strong>
@@ -549,26 +726,26 @@
             <div class="download-head">
               <img src="./assets/mark.svg" alt="" width="60" height="60" class="download-icon">
               <div>
-                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.11</h2>
-                <p data-i18n="dl.sub">macOS 26+ Apple Silicon Native Swift (5.4 MB DMG) &amp; Windows 10/11 x64 (Setup EXE)</p>
+                <h2 data-i18n="dl.title">Download Asterisk Paste 0.2.0</h2>
+                <p data-i18n="dl.sub">macOS 26+ Native Swift (v0.2.0 DMG) · Windows 10/11 x64 (v0.1.11 EXE)</p>
               </div>
             </div>
             <div class="download-actions">
-              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-arm64.dmg">
+              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.2.0/Asterisk-Paste-0.2.0-arm64.dmg">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="dl.btnMac">macOS Apple Silicon (.dmg)</span>
+                <span data-i18n="dl.btnMac">macOS Apple Silicon v0.2.0 (.dmg)</span>
               </a>
               <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-win-x64-setup.exe">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="dl.btnWin">Windows 10/11 x64 (.exe)</span>
+                <span data-i18n="dl.btnWin">Windows 10/11 x64 v0.1.11 (.exe)</span>
               </a>
             </div>
             <div class="checksum-box">
               <div class="sha-tabs" role="group" aria-label="Checksum platform">
-                <button type="button" class="sha-tab is-active" data-sha-os="mac">macOS</button>
-                <button type="button" class="sha-tab" data-sha-os="win">Windows</button>
+                <button type="button" class="sha-tab is-active" data-sha-os="mac">macOS v0.2.0</button>
+                <button type="button" class="sha-tab" data-sha-os="win">Windows v0.1.11</button>
               </div>
-              <code id="sha-text">711ccd1731e723ca8a6de5820bd8721741482a134ed35bcf13fb1dcc2faa2920</code>
+              <code id="sha-text">3a9234b2b5b676ff6fc0420ab8c428dd5b2a93bd2760e75c9af9b3fa638b78e2</code>
               <button type="button" class="copy-sha" id="copy-sha" data-i18n="dl.copy">Copy</button>
             </div>
           </div>
