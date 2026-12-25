@@ -17,7 +17,7 @@ const DICT = {
     "nav.shortcuts": "Shortcuts",
     "nav.privacy": "Privacy",
     "nav.get": "Download",
-    "hero.badge": "macOS 13+ Apple Silicon & Windows 10/11 x64",
+    "hero.badge": "macOS 26+ Native Swift 6 (Liquid Glass) & Windows 10/11 x64",
     "hero.title": "The clipboard, as it should be.",
     "hero.lead":
       "Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten cards, press Enter, and paste straight into any app.",
@@ -60,7 +60,7 @@ const DICT = {
     "lib.eyebrow": "Pinboards & Library",
     "lib.title": "Organize permanent snippets. Virtualized for thousands of clips.",
     "lib.desc":
-      "Keep templates, SQL queries, and brand assets in color-coded Pinboards. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling stays silky smooth at any history size.",
+      "Keep templates, SQL queries, and brand assets in color-coded Pinboards. Native lazy rendering & 2-tier image caching keep scrolling silky smooth across thousands of clips.",
     "lib.f1t": "Per-pinboard Touch ID & Windows Hello",
     "lib.f1d": "Lock sensitive pinboards individually with your fingerprint or Windows Hello directly from the board menu.",
     "lib.f2t": "Auto-bump recently pasted",
@@ -99,7 +99,7 @@ const DICT = {
     "wf.b5t": "Clean tracking URLs, instant filter chips & cached link previews",
     "wf.b5d": "Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.",
     "wf.p5a": "Clean URL removes tracking params while keeping ?v= and ?q=",
-    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & HeroUI DateRangePicker",
+    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & Date Range Filter",
     "wf.p5c": "Local encrypted link_cache avoids re-fetching URLs from the web",
     "stack.eyebrow": "Instant Recall",
     "stack.title": "Sub-millisecond search & sequential Paste Stack.",
@@ -131,14 +131,14 @@ const DICT = {
     "priv.title": "Private by architecture. Silent in the background.",
     "priv.desc":
       "Zero cloud sync, zero telemetry, zero accounts. Your clipboard database is encrypted on disk with SQLCipher using a 256-bit key stored in macOS Keychain or Windows Credential Manager.",
-    "priv.f1t": "Lazy Dialog WebView & Lite Mode",
-    "priv.f1d": "Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.",
+    "priv.f1t": "Native Swift 6 on macOS & Adaptive Deep Sleep",
+    "priv.f1d": "Built natively with Swift 6 + SwiftUI Liquid Glass on macOS (5.4 MB DMG) with 4-state adaptive sleep, zero-flash 2-tier image cache, Lite Mode, and ~0% idle CPU.",
     "priv.f2t": "Smart Secret Guard & Pastejacking Defense",
     "priv.f2d": "Auto-masks Private Keys & API tokens (60s expiry), blocks SSRF ports & hidden Terminal \\r/ANSI/Bidi chars, and wipes locked temp files immediately.",
     "priv.f3t": "27 languages built in",
     "priv.f3d": "Instant lazy-loaded localization including full RTL layout support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.10",
-    "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
+    "dl.title": "Download Asterisk Paste 0.1.11",
+    "dl.sub": "macOS 26+ Apple Silicon Native Swift (5.4 MB DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
     "dl.copy": "Copy",
@@ -171,7 +171,7 @@ const DICT = {
     "nav.shortcuts": "Pintasan",
     "nav.privacy": "Privasi",
     "nav.get": "Unduh",
-    "hero.badge": "macOS 13+ Apple Silicon & Windows 10/11 x64",
+    "hero.badge": "macOS 26+ Native Swift 6 (Liquid Glass) & Windows 10/11 x64",
     "hero.title": "Clipboard, sebagaimana mestinya.",
     "hero.lead":
       "Tak pernah lagi kehilangan tautan, cuplikan, atau tangkapan layar yang sudah disalin. Tekan ⇧⌘V di macOS atau Ctrl+Shift+V di Windows, pilih satu atau sepuluh kartu, tekan Enter, dan langsung tempel ke aplikasi mana pun.",
@@ -214,7 +214,7 @@ const DICT = {
     "lib.eyebrow": "Pinboard & Library",
     "lib.title": "Rapikan cuplikan permanen. Tervirtualisasi untuk ribuan salinan.",
     "lib.desc":
-      "Simpan template, query SQL, dan aset merek dalam Pinboard berwarna. Didukung React Aria Virtualizer dengan auto-fetch 25 kartu agar scroll selalu mulus.",
+      "Simpan template, query SQL, dan aset merek dalam Pinboard berwarna. Rendering lazy native & cache gambar 2-tier menjaga scroll tetap mulus di ribuan salinan.",
     "lib.f1t": "Touch ID & Windows Hello per pinboard",
     "lib.f1d": "Kunci pinboard sensitif satu per satu menggunakan sidik jari atau Windows Hello langsung dari menu pinboard.",
     "lib.f2t": "Kartu baru ditempel naik ke #1",
@@ -253,7 +253,7 @@ const DICT = {
     "wf.b5t": "Bersihkan tracking URL, chip filter 1-klik & cache pratinjau lokal",
     "wf.b5d": "Hapus parameter utm_* dan fbclid lewat ⌘K sebelum dibagikan. Saring ribuan salinan dalam 1 klik dengan Quick Filter Chips (⌥0–6), DateRangePicker, dan cache pratinjau URL lokal terenkripsi.",
     "wf.p5a": "Bersihkan URL menghapus tracking sambil menjaga ?v= dan ?q=",
-    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & HeroUI DateRangePicker",
+    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & Filter Rentang Tanggal",
     "wf.p5c": "Cache lokal terenkripsi link_cache mencegah muat ulang dari internet",
     "stack.eyebrow": "Akses Instan",
     "stack.title": "Pencarian sub-milidetik & antrean Paste Stack.",
@@ -285,14 +285,14 @@ const DICT = {
     "priv.title": "Privat sejak arsitektur. Hening di latar belakang.",
     "priv.desc":
       "Tanpa cloud sync, tanpa telemetri, tanpa akun. Database clipboard terenkripsi di disk dengan SQLCipher menggunakan kunci 256-bit di Keychain macOS atau Windows Credential Manager.",
-    "priv.f1t": "Lazy Dialog WebView & Mode Ringan",
-    "priv.f1d": "Menghemat ~40–50% RAM idle di laptop low-end, mendukung Mode Ringan (tanpa blur/animasi), navbar Ringkas, dan ~0% CPU saat idle.",
+    "priv.f1t": "Native Swift 6 di macOS & Adaptive Deep Sleep",
+    "priv.f1d": "Dibangun native dengan Swift 6 + SwiftUI Liquid Glass di macOS (DMG 5,4 MB) lengkap dengan adaptive sleep 4-tahap, cache gambar 2-tier, Mode Ringan, dan ~0% CPU saat idle.",
     "priv.f2t": "Smart Secret Guard & Proteksi Pastejacking",
     "priv.f2d": "Otomatis menyamarkan Private Key & API token (hapus 60 dtk), memblokir port SSRF & karakter tersembunyi \\r/ANSI/Bidi di Terminal, serta menghapus temp terkunci seketika.",
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d": "Lokalisasi lazy-loaded instan termasuk dukungan penuh tata letak RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.10",
-    "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
+    "dl.title": "Unduh Asterisk Paste 0.1.11",
+    "dl.sub": "macOS 26+ Apple Silicon Native Swift (DMG 5,4 MB) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
     "dl.copy": "Salin",
@@ -443,8 +443,8 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
 
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
-  mac: "c76a19de88158489ed72409ce392fe4a5895dc4cfaa2407e41aad38f0270f7bd",
-  win: "2de0af8ec67805c576bdfacfbb0703bf19c383871df59bf5656281ef435dd11c",
+  mac: "711ccd1731e723ca8a6de5820bd8721741482a134ed35bcf13fb1dcc2faa2920",
+  win: "e62a8efb992c47a4db9290e43faded714dd1efeb49ea816d12b6f4232f5e130c",
 };
 const copyBtn = document.getElementById("copy-sha");
 const shaText = document.getElementById("sha-text");

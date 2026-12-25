@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Asterisk Paste 0.1.10 | The Clipboard, As It Should Be</title>
-  <meta name="description" content="Fast, local-first clipboard manager for macOS and Windows. macOS Tahoe Liquid Glass, Quick Actions (⌘K), Paste Previous, Quick-Fill templates, Smart Secret Guard, Lite Mode, and SQLCipher encryption.">
+  <title>Asterisk Paste 0.1.11 | The Clipboard, As It Should Be</title>
+  <meta name="description" content="Fast, local-first clipboard manager for macOS (Native Swift 6 + SwiftUI Liquid Glass) and Windows. Quick Actions (⌘K), Paste Previous, Quick-Fill templates, Smart Secret Guard, Adaptive Deep Sleep, and SQLCipher encryption.">
   <meta name="theme-color" content="#0a0714">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" as="font" href="../assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
@@ -57,7 +57,7 @@
         <a class="brand" href="#top" aria-label="Asterisk Paste Home">
           <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
           <span class="brand-name">Asterisk Paste</span>
-          <span class="brand-ver">v0.1.10</span>
+          <span class="brand-ver">v0.1.11</span>
         </a>
         <div class="product-switch" role="navigation" aria-label="Asterisk Suite">
           <a class="product-pill" href="../">
@@ -101,18 +101,18 @@
         <div class="hero-copy" data-enter>
           <div class="hero-pill">
             <span class="dot"></span>
-            <span data-i18n="hero.badge">macOS 13+ Apple Silicon &amp; Windows 10/11 x64</span>
+            <span data-i18n="hero.badge">macOS 26+ Native Swift 6 (Liquid Glass) &amp; Windows 10/11 x64</span>
           </div>
           <h1 data-i18n="hero.title">The clipboard, as it should be.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
             Never lose a copied link, snippet, or screenshot again. Press ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten cards, press Enter, and paste straight into any app.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.10/Asterisk-Paste-0.1.10-arm64.dmg">
+            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-arm64.dmg">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="hero.downloadMac">Download macOS (.dmg)</span>
             </a>
-            <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.10/Asterisk-Paste-0.1.10-win-x64-setup.exe">
+            <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-win-x64-setup.exe">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="hero.downloadWin">Download Windows (.exe)</span>
             </a>
@@ -260,7 +260,7 @@
           <span class="eyebrow" data-i18n="lib.eyebrow">Pinboards &amp; Library</span>
           <h2 data-i18n="lib.title">Organize permanent snippets. Virtualized for thousands of clips.</h2>
           <p data-i18n="lib.desc">
-            Keep templates, SQL queries, and brand assets in color-coded Pinboards. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling stays silky smooth at any history size.
+            Keep templates, SQL queries, and brand assets in color-coded Pinboards. Native lazy rendering &amp; 2-tier image caching keep scrolling silky smooth across thousands of clips.
           </p>
           <ul class="feature-list">
             <li>
@@ -423,7 +423,7 @@
                 <p data-i18n="wf.b5d">Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.</p>
                 <ul class="uc-points">
                   <li data-i18n="wf.p5a">Clean URL removes tracking params while keeping ?v= and ?q=</li>
-                  <li data-i18n="wf.p5b">1-Click Quick Filter Chips (⌥0–6) &amp; HeroUI DateRangePicker</li>
+                  <li data-i18n="wf.p5b">1-Click Quick Filter Chips (⌥0–6) &amp; Date Range Filter</li>
                   <li data-i18n="wf.p5c">Local encrypted link_cache avoids re-fetching URLs from the web</li>
                 </ul>
               </div>
@@ -522,8 +522,8 @@
           </p>
           <ul class="feature-list">
             <li>
-              <strong data-i18n="priv.f1t">Lazy Dialog WebView &amp; Lite Mode</strong>
-              <span data-i18n="priv.f1d">Cuts idle RAM by ~40–50% on low-end laptops, supports Lite Mode (zero blur/animations), Compact navbar, and ~0% idle CPU.</span>
+              <strong data-i18n="priv.f1t">Native Swift 6 on macOS &amp; Adaptive Deep Sleep</strong>
+              <span data-i18n="priv.f1d">Built natively with Swift 6 + SwiftUI Liquid Glass on macOS (5.4 MB DMG) with 4-state adaptive sleep, zero-flash 2-tier image cache, Lite Mode, and ~0% idle CPU.</span>
             </li>
             <li>
               <strong data-i18n="priv.f2t">Smart Secret Guard &amp; Pastejacking Defense</strong>
@@ -549,16 +549,16 @@
             <div class="download-head">
               <img src="./assets/mark.svg" alt="" width="60" height="60" class="download-icon">
               <div>
-                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.10</h2>
-                <p data-i18n="dl.sub">macOS 13+ Apple Silicon (DMG) &amp; Windows 10/11 x64 (Setup EXE)</p>
+                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.11</h2>
+                <p data-i18n="dl.sub">macOS 26+ Apple Silicon Native Swift (5.4 MB DMG) &amp; Windows 10/11 x64 (Setup EXE)</p>
               </div>
             </div>
             <div class="download-actions">
-              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.10/Asterisk-Paste-0.1.10-arm64.dmg">
+              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-arm64.dmg">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span data-i18n="dl.btnMac">macOS Apple Silicon (.dmg)</span>
               </a>
-              <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.10/Asterisk-Paste-0.1.10-win-x64-setup.exe">
+              <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.11/Asterisk-Paste-0.1.11-win-x64-setup.exe">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span data-i18n="dl.btnWin">Windows 10/11 x64 (.exe)</span>
               </a>
@@ -568,7 +568,7 @@
                 <button type="button" class="sha-tab is-active" data-sha-os="mac">macOS</button>
                 <button type="button" class="sha-tab" data-sha-os="win">Windows</button>
               </div>
-              <code id="sha-text">c76a19de88158489ed72409ce392fe4a5895dc4cfaa2407e41aad38f0270f7bd</code>
+              <code id="sha-text">711ccd1731e723ca8a6de5820bd8721741482a134ed35bcf13fb1dcc2faa2920</code>
               <button type="button" class="copy-sha" id="copy-sha" data-i18n="dl.copy">Copy</button>
             </div>
           </div>
