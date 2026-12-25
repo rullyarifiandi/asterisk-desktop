@@ -3290,3 +3290,78 @@ a {
     animation: none !important;
   }
 }
+
+/* Multi-product switcher (Asterisk Desktop <-> Asterisk Paste) */
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.site-header .nav-links {
+  gap: 2px;
+}
+.site-header .nav-links a {
+  padding: 6px 8px;
+  font-size: 0.81rem;
+}
+.site-header .brand-ver {
+  display: none;
+}
+.product-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+[data-theme="amber-light"] .product-switch {
+  background: rgba(20, 16, 12, 0.05);
+  border-color: rgba(20, 16, 12, 0.1);
+}
+.product-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: inherit;
+  opacity: 0.72;
+  text-decoration: none;
+  transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+.product-pill:hover {
+  opacity: 1;
+}
+.product-pill.is-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+[data-theme="amber-light"] .product-pill.is-active {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.product-pill--paste:hover {
+  background: rgba(136, 68, 238, 0.18);
+  color: #c4b5fd;
+}
+[data-theme="amber-light"] .product-pill--paste:hover {
+  background: rgba(136, 68, 238, 0.12);
+  color: #6d28d9;
+}
+.product-pill img {
+  border-radius: 4px;
+  display: block;
+}
+@media (max-width: 720px) {
+  .product-switch {
+    display: none;
+  }
+}

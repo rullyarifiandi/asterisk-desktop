@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="violet-dark" data-type="software">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Asterisk Paste 0.1.5 | Fast, Local-First Clipboard Manager for macOS</title>
+  <meta name="description" content="Instant direct paste, multi-card selection with custom delimiters, URL banners, Touch ID pinboards, React Aria virtualization, and SQLCipher local encryption for macOS.">
+  <meta name="theme-color" content="#0b0814">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="preload" as="font" href="../assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="./images/quick-panel.png">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('asterisk-paste-theme');
+        var theme = saved === 'violet-light' || saved === 'violet-dark' ? saved : 'violet-dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'violet-light' ? '#faf8ff' : '#0b0814');
+        var savedLang = localStorage.getItem('asterisk-landing-lang');
+        var lang = savedLang === 'id' || savedLang === 'en' ? savedLang : ((navigator.language || 'en').toLowerCase().indexOf('id') === 0 ? 'id' : 'en');
+        document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./paste.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1" id="orb-1"></div>
+    <div class="ambient-orb ambient-orb--2" id="orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <aside class="chapter-rail" aria-label="Section navigation">
+    <a href="#top" class="rail-dot is-active" data-rail="top"><span>Overview</span></a>
+    <a href="#multi-paste" class="rail-dot" data-rail="multi-paste"><span>Multi-Paste</span></a>
+    <a href="#library" class="rail-dot" data-rail="library"><span>Library</span></a>
+    <a href="#privacy" class="rail-dot" data-rail="privacy"><span>Privacy</span></a>
+    <a href="#download" class="rail-dot" data-rail="download"><span>Download</span></a>
+  </aside>
+
+  <header class="site-header" id="top">
+    <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="wrap header-inner">
+      <div class="brand-cluster">
+        <a class="brand" href="#top" aria-label="Asterisk Paste Home">
+          <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
+          <span class="brand-name">Asterisk Paste</span>
+          <span class="brand-ver">v0.1.5</span>
+        </a>
+        <nav class="product-switch" aria-label="Switch Asterisk product">
+          <a class="product-pill" href="../">Desktop</a>
+          <a class="product-pill is-active" href="./" aria-current="page">
+            <img src="./assets/mark.svg" alt="" width="14" height="14">
+            Paste
+          </a>
+        </nav>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#multi-paste" data-i18n="nav.multi">Multi-Paste</a>
+        <a href="#library" data-i18n="nav.library">Library</a>
+        <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="id">ID</button>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.get">Download macOS</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Screen 1: Hero -->
+    <section class="hero section" data-section="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy" data-enter>
+          <div class="hero-pill">
+            <span class="dot"></span>
+            <span data-i18n="hero.badge">macOS 13+ Apple Silicon, 6.9 MB native</span>
+          </div>
+          <h1 data-i18n="hero.title">Your macOS clipboard, ready in one keystroke.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Open Quick Panel with ⇧⌘V, pick one or ten items, press Enter, and paste directly into Excel, VS Code, or any app. Encrypted locally with SQLCipher.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/Asterisk-Paste-0.1.5-arm64.dmg">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.download">Download DMG v0.1.5</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#multi-paste" data-i18n="hero.explore">See it in action</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage" data-enter>
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="app-frame">
+            <img src="./images/quick-panel.png" alt="Asterisk Paste Quick Panel showing text, URL banner, image, and color cards" width="2240" height="712">
+          </div>
+        </div>
+
+        <div class="hero-metrics" data-enter>
+          <div class="metric">
+            <strong>&lt;1 ms</strong>
+            <span data-i18n="metric.search">FTS5 trigram search</span>
+          </div>
+          <div class="metric">
+            <strong>~0% CPU</strong>
+            <span data-i18n="metric.sleep">Adaptive background sleep</span>
+          </div>
+          <div class="metric">
+            <strong>27</strong>
+            <span data-i18n="metric.lang">Languages + RTL</span>
+          </div>
+          <div class="metric">
+            <strong>AES-256</strong>
+            <span data-i18n="metric.enc">SQLCipher + Keychain</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Multi-Select & Direct Paste -->
+    <section class="section feature-section" id="multi-paste" data-section="multi-paste">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 data-i18n="multi.title">Select multiple cards. Paste them in order.</h2>
+          <p data-i18n="multi.desc">
+            Hold Shift with arrow keys or Cmd-click across cards to queue items in exact order. Press Enter once to paste directly into Excel rows, Slack, or your editor using your preferred delimiter.
+          </p>
+        </div>
+
+        <div class="showcase-card reveal">
+          <img src="./images/multi-select.png" alt="Asterisk Paste multi-select with numbered order badges and floating ActionBar" width="2240" height="712" loading="lazy">
+        </div>
+
+        <div class="delim-strip reveal" role="region" aria-label="Delimiter preview">
+          <span class="delim-label" data-i18n="multi.delimLabel">Custom delimiter on Enter:</span>
+          <div class="delim-pills" id="delim-pills">
+            <button type="button" class="delim-btn is-active" data-sep="\n">Newline (\n)</button>
+            <button type="button" class="delim-btn" data-sep="\t">Tab (\t)</button>
+            <button type="button" class="delim-btn" data-sep=" | ">Pipe ( | )</button>
+            <button type="button" class="delim-btn" data-sep=", ">Comma (, )</button>
+          </div>
+          <code class="delim-out" id="delim-out">Deploy release\nheroui.com/docs\nINV-2026-0841</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Virtualized Library, URL Banners & Touch ID Pinboards -->
+    <section class="section feature-section" id="library" data-section="library">
+      <div class="wrap split-layout">
+        <div class="split-copy reveal">
+          <h2 data-i18n="lib.title">Rich previews, virtualized to thousands of clips.</h2>
+          <p data-i18n="lib.desc">
+            URLs automatically render with Open Graph banners and titles. Images fill their cards edge to edge. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling never stutters.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong data-i18n="lib.f1t">Per-pinboard Apple Touch ID</strong>
+              <span data-i18n="lib.f1d">Lock any pinboard with your fingerprint directly from its menu.</span>
+            </li>
+            <li>
+              <strong data-i18n="lib.f2t">Auto-bump recently pasted</strong>
+              <span data-i18n="lib.f2d">Cards you just pasted float straight to #1 the next time you press ⇧⌘V.</span>
+            </li>
+            <li>
+              <strong data-i18n="lib.f3t">Smart storage retention</strong>
+              <span data-i18n="lib.f3d">Keep history for 7, 30, 90, 120, 360 days, or forever — with optional pinboard protection.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="split-visual reveal">
+          <div class="app-frame app-frame--tall">
+            <img src="./images/library-grid.png" alt="Asterisk Paste Library Grid with URL banner, full-bleed image, color swatch, and Touch ID Vault pinboard" width="2240" height="1360" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 4: Local-First Privacy, Adaptive Sleep & 27 Languages -->
+    <section class="section feature-section" id="privacy" data-section="privacy">
+      <div class="wrap split-layout split-layout--reverse">
+        <div class="split-visual reveal">
+          <div class="app-frame app-frame--tall">
+            <img src="./images/settings.png" alt="Asterisk Paste vertical Settings sidebar showing language selector, recording controls, and multi-card delimiter" width="2040" height="1320" loading="lazy">
+          </div>
+        </div>
+        <div class="split-copy reveal">
+          <h2 data-i18n="priv.title">Private by architecture. Silent in the background.</h2>
+          <p data-i18n="priv.desc">
+            Zero cloud sync, zero telemetry. Your clipboard database is encrypted with SQLCipher using a key stored in macOS Keychain, and automatically ignores password managers and OTP codes.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong data-i18n="priv.f1t">Adaptive background sleep</strong>
+              <span data-i18n="priv.f1d">Backs off to near-zero CPU when idle, yet wakes in 0 ms the instant you press ⇧⌘V.</span>
+            </li>
+            <li>
+              <strong data-i18n="priv.f2t">Hideable menu bar icon</strong>
+              <span data-i18n="priv.f2d">Keep your menu bar clean while Asterisk Paste stays persistent in the background.</span>
+            </li>
+            <li>
+              <strong data-i18n="priv.f3t">27 languages built in</strong>
+              <span data-i18n="priv.f3d">Instant lazy-loaded localization including full RTL support for Arabic, Hebrew, Urdu, and Persian.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Download -->
+    <section class="section download-section" id="download" data-section="download">
+      <div class="wrap">
+        <div class="download-card reveal">
+          <div class="download-main">
+            <div class="download-head">
+              <img src="./assets/mark.svg" alt="" width="56" height="56" class="download-icon">
+              <div>
+                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.5</h2>
+                <p data-i18n="dl.sub">macOS 13 Ventura or later, Apple Silicon (arm64), 6.9 MB DMG</p>
+              </div>
+            </div>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/Asterisk-Paste-0.1.5-arm64.dmg">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl.btn">Download Asterisk-Paste-0.1.5-arm64.dmg</span>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.5" target="_blank" rel="noopener" data-i18n="dl.notes">Release notes</a>
+            </div>
+            <div class="checksum-box">
+              <span>SHA-256</span>
+              <code id="sha-text">5b0b8fdfe370d4d044f6742ddc8870ec8a20b2475b91799f01cf399932cf3554</code>
+              <button type="button" class="copy-sha" id="copy-sha" data-i18n="dl.copy">Copy</button>
+            </div>
+          </div>
+
+          <div class="companion-card">
+            <span class="companion-label" data-i18n="dl.suite">Also in Asterisk Suite</span>
+            <h3>Asterisk Desktop</h3>
+            <p data-i18n="dl.suiteDesc">Local HTTPS stacks, dual-pane SFTP servers, split terminals, API Studio, and 3M-row Database Studio.</p>
+            <a class="btn btn-outline btn-sm" href="../" data-i18n="dl.suiteCta">Explore Asterisk Desktop →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/mark.svg" alt="" width="20" height="20">
+        <span>Asterisk Paste by Rully Arifiandi</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">Asterisk Desktop</a>
+        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.5" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./paste.js" defer></script>
+</body>
+</html>
