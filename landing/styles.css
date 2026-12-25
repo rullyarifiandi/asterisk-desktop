@@ -273,7 +273,8 @@ a {
 }
 
 .rail-dot:hover span,
-.rail-dot:focus-visible span {
+.rail-dot:focus-visible span,
+.rail-dot.is-active span {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
@@ -3304,6 +3305,11 @@ a {
 .site-header .nav-links a {
   padding: 6px 8px;
   font-size: 0.81rem;
+}
+@media (max-width: 1240px) {
+  .site-header .cmd-label {
+    display: none;
+  }
 }
 .site-header .brand-ver {
   display: none;

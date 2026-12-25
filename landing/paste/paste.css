@@ -149,11 +149,11 @@ body {
   transition: width 60ms linear;
 }
 .header-inner {
-  height: 64px;
+  height: 66px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 .brand {
   display: inline-flex;
@@ -168,39 +168,36 @@ body {
   display: block;
 }
 .brand-name {
-  font-weight: 750;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: -0.025em;
 }
 .brand-ver {
-  font-size: 11px;
-  font-weight: 650;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  color: var(--accent-bright);
-  font-variant-numeric: tabular-nums;
-}
-[data-theme="violet-light"] .brand-ver {
-  color: var(--accent-deep);
+  display: none;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 2px;
 }
 .nav-links a {
-  font-size: 13.5px;
-  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 9px;
+  font-size: 0.81rem;
+  font-weight: 600;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 150ms ease;
+  transition: color 160ms ease, background-color 160ms ease;
 }
-.nav-links a:hover,
+.nav-links a:hover {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--fg) 6%, transparent);
+}
 .nav-links a.is-active {
   color: var(--fg);
+  background: color-mix(in oklab, var(--accent) 18%, transparent);
 }
 
 .header-actions {
@@ -297,45 +294,63 @@ body {
   background: var(--surface-2);
 }
 
-/* Chapter Rail */
+/* Chapter Rail (Unified Frosted Capsule + Active Text Pill) */
 .chapter-rail {
   position: fixed;
-  right: 20px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 40;
+  z-index: 80;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 8px;
+  padding: 10px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .rail-dot {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--border);
+  background: var(--border-strong, var(--border));
   position: relative;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  transition: transform 220ms var(--ease-out), background-color 220ms ease, height 220ms var(--ease-out);
 }
 .rail-dot span {
   position: absolute;
   right: 18px;
   top: 50%;
-  transform: translateY(-50%);
-  font-size: 11px;
+  transform: translateY(-50%) translateX(4px);
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--fg);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 140ms ease;
+  transition: opacity 160ms ease, transform 160ms var(--ease-out);
 }
 .rail-dot:hover span,
+.rail-dot:focus-visible span,
 .rail-dot.is-active span {
   opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 .rail-dot.is-active {
-  background: var(--accent-bright);
-  transform: scale(1.35);
+  height: 22px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+@media (max-width: 1280px) {
+  .chapter-rail {
+    display: none;
+  }
 }
 
 /* Sections */
@@ -1052,6 +1067,11 @@ h2 {
   transform: translateY(0);
 }
 
+@media (max-width: 1140px) {
+  .nav-links {
+    display: none;
+  }
+}
 @media (max-width: 980px) {
   .chapter-rail,
   .nav-links {
@@ -1119,12 +1139,12 @@ h2 {
 }
 
 
-/* Multi-product switcher (Asterisk Desktop <-> Asterisk Paste) */
+/* Multi-product switcher (Unified across Asterisk Desktop & Asterisk Paste) */
 .brand-cluster {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .product-switch {
   display: inline-flex;
@@ -1132,6 +1152,7 @@ h2 {
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -1143,25 +1164,29 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: inherit;
+  opacity: 0.72;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 140ms ease, color 140ms ease;
+  flex-shrink: 0;
+  transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .product-pill:hover {
-  color: var(--text);
+  opacity: 1;
 }
 .product-pill.is-active {
-  background: rgba(136, 68, 238, 0.18);
+  opacity: 1;
+  background: rgba(136, 68, 238, 0.22);
   color: #e9d5ff;
 }
 [data-theme="violet-light"] .product-pill.is-active {
-  background: rgba(136, 68, 238, 0.14);
+  background: #ffffff;
   color: #6d28d9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 .product-pill img {
   border-radius: 4px;
@@ -1172,7 +1197,7 @@ h2 {
   align-items: center;
   gap: 18px;
 }
-@media (max-width: 960px) {
+@media (max-width: 720px) {
   .product-switch {
     display: none;
   }
