@@ -29,7 +29,7 @@ const DICT = {
     "notch.title": "Born from your MacBook Notch. Try it live.",
     "notch.desc":
       "Click the Notch below to summon Asterisk Paste just like on your Mac. Smooth 2-stage spring morphing, notch-aligned controls, Pitch Black or Liquid Glass finish, and optional flipped bottom navbar.",
-    "notch.clickHint": "Click Notch · ⇧⌘V",
+    "notch.hoverCue": "Hover over the MacBook Notch to summon Dynamic Island",
     "notch.tabHistory": "History",
     "notch.tabFav": "★ Favorites",
     "notch.btnCollapse": "Collapse to Notch (Esc)",
@@ -206,7 +206,7 @@ const DICT = {
     "notch.title": "Lahir dari Notch MacBook Anda. Coba langsung.",
     "notch.desc":
       "Klik Notch di bawah untuk memanggil Asterisk Paste persis seperti di Mac. Animasi spring 2-tahap super mulus, navbar sejajar notch, pilihan Hitam Pekat atau Liquid Glass, serta opsi flip navbar ke bawah.",
-    "notch.clickHint": "Klik Notch · ⇧⌘V",
+    "notch.hoverCue": "Arahkan kursor ke Notch MacBook untuk memanggil Dynamic Island",
     "notch.tabHistory": "Riwayat",
     "notch.tabFav": "★ Favorit",
     "notch.btnCollapse": "Tutup ke Notch (Esc)",
@@ -622,9 +622,10 @@ if (ucCarousel && ucTabs.length) {
   startUc();
 }
 
-// Interactive Dynamic Island / Notch Showcase (Boring.Notch style)
+// Interactive Dynamic Island / Notch Showcase (Hover-to-open like Boring.Notch)
 const notchDemo = document.getElementById("notch-demo");
 if (notchDemo) {
+  const diShell = document.getElementById("di-shell");
   const trigger = document.getElementById("di-notch-trigger");
   const btnToggle = document.getElementById("di-btn-toggle");
   const btnGlass = document.getElementById("di-btn-glass");
@@ -634,6 +635,8 @@ if (notchDemo) {
   const cards = [...document.querySelectorAll("#di-cards .di-card")];
   const boardTabs = [...document.querySelectorAll("[data-di-board]")];
   let activeBoard = "all";
+  let pinnedOpen = false;
+  let leaveTimer = null;
 
   function syncNotchLabels() {
     const lang = document.documentElement.dataset.lang === "id" ? "id" : "en";
@@ -663,6 +666,12 @@ if (notchDemo) {
     );
   }
 
+  function setOpen(open) {
+    notchDemo.dataset.open = open ? "true" : "false";
+    syncNotchLabels();
+    if (open) setTimeout(syncDemoScrollShadow, 360);
+  }
+
   function filterDemoCards() {
     const q = (searchInput?.value || "").trim().toLowerCase();
     for (const c of cards) {
@@ -675,20 +684,40 @@ if (notchDemo) {
     requestAnimationFrame(syncDemoScrollShadow);
   }
 
-  const toggleOpen = () => {
-    notchDemo.dataset.open = notchDemo.dataset.open === "true" ? "false" : "true";
-    syncNotchLabels();
-    setTimeout(syncDemoScrollShadow, 360);
-  };
+  // Hover-to-open directly on the MacBook Notch / Dynamic Island shell
+  diShell?.addEventListener("mouseenter", () => {
+    clearTimeout(leaveTimer);
+    setOpen(true);
+  });
+  diShell?.addEventListener("mouseleave", () => {
+    if (pinnedOpen || document.activeElement === searchInput) return;
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(() => setOpen(false), 240);
+  });
 
-  trigger?.addEventListener("click", toggleOpen);
-  btnToggle?.addEventListener("click", toggleOpen);
+  // Click fallback / pin toggle
+  trigger?.addEventListener("click", () => {
+    pinnedOpen = notchDemo.dataset.open !== "true";
+    setOpen(pinnedOpen);
+  });
+  btnToggle?.addEventListener("click", () => {
+    pinnedOpen = notchDemo.dataset.open !== "true";
+    setOpen(pinnedOpen);
+  });
   btnGlass?.addEventListener("click", () => {
     notchDemo.dataset.glass = notchDemo.dataset.glass === "true" ? "false" : "true";
+    if (notchDemo.dataset.open !== "true") {
+      pinnedOpen = true;
+      setOpen(true);
+    }
     syncNotchLabels();
   });
   btnFlip?.addEventListener("click", () => {
     notchDemo.dataset.bottom = notchDemo.dataset.bottom === "true" ? "false" : "true";
+    if (notchDemo.dataset.open !== "true") {
+      pinnedOpen = true;
+      setOpen(true);
+    }
     syncNotchLabels();
   });
 
@@ -700,6 +729,11 @@ if (notchDemo) {
     });
   }
   searchInput?.addEventListener("input", filterDemoCards);
+  searchInput?.addEventListener("blur", () => {
+    if (!pinnedOpen && !diShell?.matches(":hover")) {
+      leaveTimer = setTimeout(() => setOpen(false), 220);
+    }
+  });
   for (const card of cards) {
     card.addEventListener("click", () => {
       for (const c of cards) c.classList.toggle("is-selected", c === card);
@@ -711,5 +745,102 @@ if (notchDemo) {
     btn.addEventListener("click", () => setTimeout(syncNotchLabels, 0));
   }
   syncNotchLabels();
-  requestAnimationFrame(syncDemoScrollShadow);
+}
+
+// Hands-On Interactive Multi-Select Demo
+const multiDemo = document.getElementById("multi-demo");
+if (multiDemo) {
+  const mCards = [...multiDemo.querySelectorAll(".ip-card")];
+  const mCount = document.getElementById("multi-paste-count");
+  const mBar = document.getElementById("multi-actionbar");
+  const mClear = document.getElementById("multi-clear");
+  const delimOutEl = document.getElementById("delim-out");
+  let queue = mCards.slice(0, 3);
+
+  function syncMulti() {
+    mCards.forEach((c) => {
+      const idx = queue.indexOf(c);
+      c.classList.toggle("is-queued", idx !== -1);
+      const badge = c.querySelector(".ip-badge");
+      if (badge) badge.textContent = idx !== -1 ? String(idx + 1) : "";
+    });
+    if (mCount) mCount.textContent = `Paste ${queue.length}`;
+    if (mBar) mBar.classList.toggle("is-empty", queue.length === 0);
+    if (delimOutEl) {
+      const activeSep = document.querySelector("#delim-pills .delim-btn.is-active")?.getAttribute("data-sep") || "\\n";
+      const vals = queue.length ? queue.map((c) => c.dataset.multiVal) : ["Select cards above…"];
+      delimOutEl.textContent = vals.join(activeSep);
+    }
+  }
+
+  mCards.forEach((c) => {
+    c.addEventListener("click", () => {
+      const idx = queue.indexOf(c);
+      if (idx !== -1) queue.splice(idx, 1);
+      else queue.push(c);
+      syncMulti();
+    });
+  });
+  mClear?.addEventListener("click", () => {
+    queue = [];
+    syncMulti();
+  });
+  for (const b of document.querySelectorAll("#delim-pills .delim-btn")) {
+    b.addEventListener("click", () => setTimeout(syncMulti, 0));
+  }
+  syncMulti();
+}
+
+// Hands-On Interactive Library & Touch ID Vault Demo
+const libDemo = document.getElementById("lib-demo");
+if (libDemo) {
+  const lTabs = [...libDemo.querySelectorAll("[data-lib-tab]")];
+  const lCards = [...libDemo.querySelectorAll(".ilib-card")];
+  const lLock = document.getElementById("ilib-lock");
+  const lUnlockBtn = document.getElementById("ilib-unlock-btn");
+  const lStatus = document.getElementById("ilib-status");
+  let vaultUnlocked = false;
+
+  function showLibTab(tab) {
+    lTabs.forEach((b) => b.classList.toggle("is-active", b.dataset.libTab === tab));
+    const isVaultLocked = tab === "vault" && !vaultUnlocked;
+    lLock?.classList.toggle("is-hidden", !isVaultLocked);
+    const targetCat = tab === "vault" ? (vaultUnlocked ? "vault-open" : "__none__") : tab;
+    let visible = 0;
+    lCards.forEach((c) => {
+      const show = c.dataset.libCat === targetCat;
+      c.classList.toggle("is-hidden", !show);
+      if (show) visible++;
+    });
+    if (lStatus) lStatus.textContent = isVaultLocked ? "Locked" : `${visible} clips`;
+  }
+
+  lTabs.forEach((b) => b.addEventListener("click", () => showLibTab(b.dataset.libTab)));
+  lUnlockBtn?.addEventListener("click", () => {
+    vaultUnlocked = true;
+    showLibTab("vault");
+  });
+  showLibTab("work");
+}
+
+// Hands-On Interactive Settings Demo
+const settingsDemo = document.getElementById("settings-demo");
+if (settingsDemo) {
+  const sNavs = [...settingsDemo.querySelectorAll("[data-set-tab]")];
+  const sPanes = [...settingsDemo.querySelectorAll("[data-set-pane]")];
+  const sSwatches = [...settingsDemo.querySelectorAll("[data-set-accent]")];
+
+  sNavs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.setTab;
+      sNavs.forEach((b) => b.classList.toggle("is-active", b === btn));
+      sPanes.forEach((p) => p.classList.toggle("is-hidden", p.dataset.setPane !== tab));
+    });
+  });
+  sSwatches.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sSwatches.forEach((b) => b.classList.toggle("is-active", b === btn));
+      settingsDemo.style.setProperty("--iset-accent", btn.dataset.setAccent || "#3b82f6");
+    });
+  });
 }

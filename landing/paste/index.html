@@ -159,34 +159,39 @@
           </p>
         </div>
 
-        <div class="notch-stage reveal" id="notch-demo" data-open="true" data-glass="false" data-bottom="false">
+        <div class="notch-stage reveal" id="notch-demo" data-open="false" data-glass="false" data-bottom="false">
           <div class="mac-display">
-            <!-- macOS Native Menu Bar -->
+            <!-- Authentic macOS Native Menu Bar -->
             <div class="mac-menubar" aria-hidden="true">
               <div class="mac-mb-left">
-                <span class="mac-apple"></span>
+                <svg class="mac-apple-svg" width="12" height="14" viewBox="0 0 170 170" fill="currentColor"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.03-7.88-9.16-17.01-12.41-27.39-3.24-10.38-4.86-20.43-4.86-30.15 0-11.17 2.8-20.66 8.39-28.47 5.59-7.82 12.62-11.83 21.09-12.05 4.25 0 9.4 1.32 15.46 3.94 6.06 2.63 9.95 3.97 11.69 4.02 1.34 0 5.64-1.56 12.89-4.67 7.26-3.11 13.39-4.41 18.41-3.9 13.62 1.1 23.86 6.48 30.71 16.14-12.17 7.38-18.15 17.7-17.92 30.96.22 10.33 3.97 18.92 11.24 25.75 3.35 3.18 7.2 5.64 11.55 7.38-.93 2.74-1.94 5.38-3.05 7.93zM119.22 31.01c0 8.1-2.96 15.66-8.88 22.67-7.15 8.36-15.79 13.19-25.17 12.43-.11-.95-.17-1.96-.17-3.03 0-7.77 3.38-16.08 9.46-22.97 3.02-3.46 6.86-6.34 11.52-8.63 4.65-2.29 9.06-3.56 13.21-3.8.11 1.12.17 2.24.03 3.33z"/></svg>
                 <strong>Xcode</strong>
                 <span>File</span>
                 <span>Edit</span>
                 <span>View</span>
+                <span>Find</span>
               </div>
               <div class="mac-mb-right">
-                <span>Wi‑Fi</span>
-                <span>98%</span>
-                <span>Thu 01:42</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" opacity="0.92"><circle cx="12" cy="12" r="10" opacity="0.22"/><path d="M12 5v14M5.9 8.5l12.2 7M18.1 8.5l-12.2 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <svg width="15" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2.5 6.5a14 14 0 0 1 19 0"/><path d="M6.2 10.2a9 9 0 0 1 11.6 0"/><path d="M9.8 13.8a4 4 0 0 1 4.4 0"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <span class="mac-battery">
+                  <span class="mac-batt-pct">98%</span>
+                  <svg width="23" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="1" width="20.5" height="10" rx="2.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/><rect x="2.4" y="2.6" width="16.8" height="6.8" rx="1.4" fill="currentColor"/><path d="M22.8 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor" fill-opacity="0.55"/></svg>
+                </span>
+                <svg width="14" height="13" viewBox="0 0 18 16" fill="none"><rect x="1" y="1" width="16" height="6" rx="3" stroke="currentColor" stroke-width="1.3"/><circle cx="13.5" cy="4" r="2" fill="currentColor"/><rect x="1" y="9" width="16" height="6" rx="3" stroke="currentColor" stroke-width="1.3"/><circle cx="4.5" cy="12" r="2" fill="currentColor"/></svg>
+                <span class="mac-clock">Fri 26 Dec &nbsp;01:50</span>
               </div>
             </div>
 
             <!-- Interactive Dynamic Island Container -->
-            <div class="di-anchor">
+            <div class="di-anchor" id="di-anchor">
               <div class="di-shell" id="di-shell" role="region" aria-label="Interactive Dynamic Island demo">
                 <svg class="di-ear di-ear--left" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 0H0C9.92 0 16 6.08 16 16V0Z"/></svg>
                 <svg class="di-ear di-ear--right" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0H16C6.08 0 0 6.08 0 16V0Z"/></svg>
 
-                <!-- Hardware Camera Notch Pill (Clickable trigger) -->
-                <button type="button" class="di-notch-trigger" id="di-notch-trigger" aria-expanded="true" aria-label="Toggle Dynamic Island demo">
+                <!-- Authentic MacBook Hardware Notch (Hover or Click) -->
+                <button type="button" class="di-notch-trigger" id="di-notch-trigger" aria-expanded="false" aria-label="Hover or click MacBook Notch to open Dynamic Island">
                   <span class="di-cam-lens"></span>
-                  <span class="di-notch-hint" data-i18n="notch.clickHint">Click Notch · ⇧⌘V</span>
                 </button>
 
                 <!-- Expanded Island Inner UI -->
@@ -283,6 +288,12 @@
               </div>
             </div>
 
+            <!-- Subtle Hover Prompt on Wallpaper (fades out when expanded) -->
+            <div class="mac-hover-cue" aria-hidden="true">
+              <span class="mac-cue-arrow">↑</span>
+              <span data-i18n="notch.hoverCue">Hover over the MacBook Notch to summon Dynamic Island</span>
+            </div>
+
             <!-- Subtle Desktop Content Hint -->
             <div class="mac-wallpaper-caption" aria-hidden="true">
               <span>Asterisk Paste v0.2.0 · Native macOS Swift 6</span>
@@ -291,7 +302,7 @@
 
           <!-- Interactive Demo Controls -->
           <div class="notch-controls" role="toolbar" aria-label="Dynamic Island demo controls">
-            <button type="button" class="notch-ctrl-btn is-active" id="di-btn-toggle" data-i18n="notch.btnCollapse">Collapse to Notch (Esc)</button>
+            <button type="button" class="notch-ctrl-btn" id="di-btn-toggle" data-i18n="notch.btnOpen">Expand from Notch (⇧⌘V)</button>
             <button type="button" class="notch-ctrl-btn" id="di-btn-glass" data-i18n="notch.btnGlass">Switch to Liquid Glass</button>
             <button type="button" class="notch-ctrl-btn" id="di-btn-flip" data-i18n="notch.btnFlip">Flip Navbar to Bottom</button>
           </div>
@@ -389,8 +400,37 @@
           </p>
         </div>
 
-        <div class="showcase-card reveal">
-          <img src="./images/multi-select.png" alt="Asterisk Paste multi-select with numbered order badges and floating ActionBar" width="2240" height="712" loading="lazy">
+        <!-- Interactive Multi-Select Hands-On Demo -->
+        <div class="interactive-panel reveal" id="multi-demo">
+          <div class="ip-hint" data-i18n="multi.tryHint">Click cards below in any order to build a multi-paste queue:</div>
+          <div class="ip-strip" id="multi-strip">
+            <button type="button" class="ip-card is-queued" data-multi-val="Deploy release v0.2.0">
+              <span class="ip-badge">1</span>
+              <div class="ip-head di-head--indigo"><strong>Text</strong><span>1m ago</span></div>
+              <div class="ip-body"><strong>Deploy release v0.2.0</strong><small>Terminal · 21 chars</small></div>
+            </button>
+            <button type="button" class="ip-card is-queued" data-multi-val="https://github.com/rullyarifiandi/asterisk-paste">
+              <span class="ip-badge">2</span>
+              <div class="ip-head di-head--blue"><strong>Link</strong><span>3m ago</span></div>
+              <div class="ip-body"><strong>github.com/rullyarifiandi</strong><small>Safari · URL</small></div>
+            </button>
+            <button type="button" class="ip-card is-queued" data-multi-val="INV-2026-0841">
+              <span class="ip-badge">3</span>
+              <div class="ip-head di-head--emerald"><strong>Text</strong><span>6m ago</span></div>
+              <div class="ip-body"><strong>INV-2026-0841</strong><small>Excel · 13 chars</small></div>
+            </button>
+            <button type="button" class="ip-card" data-multi-val="#7770ED">
+              <span class="ip-badge"></span>
+              <div class="ip-head di-head--violet"><strong>Color</strong><span>12m ago</span></div>
+              <div class="ip-body"><strong>#7770ED</strong><small>Figma · HEX</small></div>
+            </button>
+          </div>
+          <div class="ip-actionbar" id="multi-actionbar">
+            <span class="ip-ab-primary" id="multi-paste-count">Paste 3</span>
+            <span class="ip-ab-pill">Add to Stack</span>
+            <span class="ip-ab-pill">Export JSON</span>
+            <button type="button" class="ip-ab-clear" id="multi-clear" aria-label="Clear selection">✕</button>
+          </div>
         </div>
 
         <div class="delim-strip reveal" role="region" aria-label="Delimiter preview">
@@ -455,8 +495,55 @@
           </ul>
         </div>
         <div class="split-visual reveal">
-          <div class="app-frame app-frame--tall">
-            <img src="./images/library-grid.png" alt="Asterisk Paste Library Grid with URL banner, full-bleed image, color swatch, and biometric locked pinboard" width="2240" height="1360" loading="lazy">
+          <div class="app-frame interactive-lib" id="lib-demo">
+            <div class="ilib-top">
+              <div class="ilib-tabs" role="tablist">
+                <button type="button" class="ilib-tab is-active" data-lib-tab="work"><i class="di-dot"></i>Work</button>
+                <button type="button" class="ilib-tab" data-lib-tab="design"><i class="di-dot" style="background:#f472b6"></i>Design</button>
+                <button type="button" class="ilib-tab" data-lib-tab="vault">🔒 Vault</button>
+              </div>
+              <span class="ilib-badge" id="ilib-status">3 clips</span>
+            </div>
+
+            <div class="ilib-grid" id="ilib-grid">
+              <div class="ilib-card" data-lib-cat="work">
+                <div class="ip-head di-head--indigo"><strong>SQL Query</strong><span>Pinned</span></div>
+                <div class="ip-body"><code>SELECT id, title FROM clips ORDER BY at DESC;</code></div>
+              </div>
+              <div class="ilib-card" data-lib-cat="work">
+                <div class="ip-head di-head--blue"><strong>Link</strong><span>OG Cached</span></div>
+                <div class="ip-body"><strong>Swift 6 Concurrency Docs</strong><small>swift.org/documentation</small></div>
+              </div>
+              <div class="ilib-card" data-lib-cat="work">
+                <div class="ip-head di-head--emerald"><strong>Template</strong><span>Quick-Fill</span></div>
+                <div class="ip-body"><strong>Hi {name}, build {ver} is live!</strong><small>Press Enter to fill</small></div>
+              </div>
+
+              <div class="ilib-card is-hidden" data-lib-cat="design">
+                <div class="ip-head di-head--violet"><strong>Color</strong><span>OKLCH</span></div>
+                <div class="ip-body" style="background:#7770ed;color:#fff;align-items:center;justify-content:center;font-weight:700">#7770ED</div>
+              </div>
+              <div class="ilib-card is-hidden" data-lib-cat="design">
+                <div class="ip-head di-head--pink"><strong>Image</strong><span>PNG</span></div>
+                <div class="ip-body" style="padding:0"><img src="./images/hero-poster.png" alt="Design asset preview" style="width:100%;height:76px;object-fit:cover;display:block"></div>
+              </div>
+
+              <div class="ilib-lock-screen is-hidden" id="ilib-lock">
+                <div class="ilib-lock-ico">🔒</div>
+                <strong data-i18n="lib.lockedTitle">Locked Pinboard</strong>
+                <span data-i18n="lib.lockedSub">Authenticate with Touch ID to view encrypted secrets</span>
+                <button type="button" class="notch-ctrl-btn is-active" id="ilib-unlock-btn" data-i18n="lib.unlockBtn">Unlock with Touch ID</button>
+              </div>
+
+              <div class="ilib-card is-hidden" data-lib-cat="vault-open">
+                <div class="ip-head di-head--emerald"><strong>Secret</strong><span>Unlocked</span></div>
+                <div class="ip-body"><code>STRIPE_LIVE=sk_live_••••94a2</code><small>Auto-locks after idle</small></div>
+              </div>
+              <div class="ilib-card is-hidden" data-lib-cat="vault-open">
+                <div class="ip-head di-head--indigo"><strong>SSH Key</strong><span>Unlocked</span></div>
+                <div class="ip-body"><code>ssh-ed25519 AAAAC3Nza…prod</code><small>SQLCipher AES-256</small></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -687,8 +774,45 @@
     <section class="section feature-section" id="privacy" data-section="privacy">
       <div class="wrap split-layout split-layout--reverse">
         <div class="split-visual reveal">
-          <div class="app-frame app-frame--tall">
-            <img src="./images/settings.png" alt="Asterisk Paste vertical Settings sidebar showing language selector, autostart, recording controls, and multi-card delimiter" width="2040" height="1320" loading="lazy">
+          <div class="app-frame interactive-settings" id="settings-demo">
+            <div class="iset-sidebar">
+              <div class="iset-brand">
+                <img src="./assets/mark.svg" alt="" width="22" height="22">
+                <div><strong>Asterisk Paste</strong><small>v0.2.0 · Swift</small></div>
+              </div>
+              <button type="button" class="iset-nav is-active" data-set-tab="appearance">Appearance</button>
+              <button type="button" class="iset-nav" data-set-tab="privacy">Privacy</button>
+              <button type="button" class="iset-nav" data-set-tab="general">General</button>
+            </div>
+            <div class="iset-body">
+              <div class="iset-pane" data-set-pane="appearance">
+                <h4>Appearance &amp; Dynamic Island</h4>
+                <label class="iset-row"><span>Show panel at top (Dynamic Island)</span><input type="checkbox" checked></label>
+                <label class="iset-row"><span>Liquid Glass on Dynamic Island</span><input type="checkbox"></label>
+                <label class="iset-row"><span>Navigation bar at bottom</span><input type="checkbox"></label>
+                <div class="iset-row">
+                  <span>Accent color</span>
+                  <div class="iset-swatches">
+                    <button type="button" class="iset-mac is-active" data-set-accent="#3b82f6">Mac</button>
+                    <button type="button" class="iset-dot" style="background:#7770ed" data-set-accent="#7770ed" aria-label="Violet"></button>
+                    <button type="button" class="iset-dot" style="background:#ec4899" data-set-accent="#ec4899" aria-label="Pink"></button>
+                    <button type="button" class="iset-dot" style="background:#10b981" data-set-accent="#10b981" aria-label="Green"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="iset-pane is-hidden" data-set-pane="privacy">
+                <h4>Privacy &amp; Encryption</h4>
+                <label class="iset-row"><span>Smart Secret Guard (60s auto-mask)</span><input type="checkbox" checked></label>
+                <label class="iset-row"><span>Cache Open Graph link previews once</span><input type="checkbox" checked></label>
+                <label class="iset-row"><span>SQLCipher AES-256 + Keychain</span><span class="iset-pill-ok">Active</span></label>
+              </div>
+              <div class="iset-pane is-hidden" data-set-pane="general">
+                <h4>General</h4>
+                <label class="iset-row"><span>Record clipboard automatically</span><input type="checkbox" checked></label>
+                <label class="iset-row"><span>Launch at login</span><input type="checkbox" checked></label>
+                <label class="iset-row"><span>Close panel after paste</span><input type="checkbox" checked></label>
+              </div>
+            </div>
           </div>
         </div>
         <div class="split-copy reveal">
