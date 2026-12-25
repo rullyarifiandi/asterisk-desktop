@@ -13,30 +13,44 @@ export const build = {
     {
       "platform": "macOS",
       "arch": "arm64",
-      "file": "Asterisk-0.76.0-arm64.dmg",
-      "sha256": "9cc459e47c71a3f9d2dbbc63817ca6e5ae92ecedb3af2d95f4577a499ad323a7",
-      "bytes": 52063292
+      "file": "Asterisk_0.76.0_aarch64.dmg",
+      "sha256": "c190b1eecc6aa4fb4e76932bb22598639580a60f45baabb13c03aa92354eee08",
+      "bytes": 16609601
     },
     {
       "platform": "Windows",
       "arch": "x64",
-      "file": "Asterisk-Setup-0.76.0-win-x64.exe",
-      "sha256": "2226d4093ebcc104e0eb1427102c0f37139c37aa4b16c3d946b98201612743df",
-      "bytes": 126209214
+      "file": "Asterisk_0.76.0_x64-setup.exe",
+      "sha256": "006ecc57c1ddbee8860fb00784d6ded364a76c971e64fecd6b91b9c5e09c21f5",
+      "bytes": 13514939
+    },
+    {
+      "platform": "Windows",
+      "arch": "x64",
+      "file": "Asterisk_0.76.0_x64_en-US.msi",
+      "sha256": "c08269fbd22be087a93661bd7510331518d5699887afba0e7f19d6e2954523aa",
+      "bytes": 16957440
     },
     {
       "platform": "Linux",
       "arch": "x64",
-      "file": "Asterisk-0.76.0.AppImage",
-      "sha256": "2c14cd0c0c9de7ea8044f427e14f67961e73bb539d789f6504931b1e039cadca",
-      "bytes": 153700811
+      "file": "Asterisk_0.76.0_amd64.AppImage",
+      "sha256": "4e43cfbf3ec11c3f676f9fb621379b03d942f2ab2c24c52b5af8116e0c148df9",
+      "bytes": 94837240
     },
     {
       "platform": "Linux",
       "arch": "x64",
-      "file": "asterisk-desktop_0.76.0_amd64.deb",
-      "sha256": "15046719a2926a734f1560134d6d9f4505e80ec96b15afe4fe73ae8adf52afee",
-      "bytes": 153056978
+      "file": "Asterisk_0.76.0_amd64.deb",
+      "sha256": "48cb46e0b0834b05b775f8f794f72c266f41b921cd0d09c62dc7c04987efc418",
+      "bytes": 17288868
+    },
+    {
+      "platform": "Linux",
+      "arch": "x64",
+      "file": "Asterisk-0.76.0-1.x86_64.rpm",
+      "sha256": "9008bd2b0c03dfd1f4c552a020b010f01e634b26a9c980fc2cd25b4ce75651bb",
+      "bytes": 17292611
     }
   ]
 };
