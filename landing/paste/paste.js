@@ -137,7 +137,7 @@ const DICT = {
     "priv.f2d": "Auto-masks Private Keys & API tokens (60s expiry), blocks SSRF ports & hidden Terminal \\r/ANSI/Bidi chars, and wipes locked temp files immediately.",
     "priv.f3t": "27 languages built in",
     "priv.f3d": "Instant lazy-loaded localization including full RTL layout support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.9",
+    "dl.title": "Download Asterisk Paste 0.1.10",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -291,7 +291,7 @@ const DICT = {
     "priv.f2d": "Otomatis menyamarkan Private Key & API token (hapus 60 dtk), memblokir port SSRF & karakter tersembunyi \\r/ANSI/Bidi di Terminal, serta menghapus temp terkunci seketika.",
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d": "Lokalisasi lazy-loaded instan termasuk dukungan penuh tata letak RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.9",
+    "dl.title": "Unduh Asterisk Paste 0.1.10",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -443,8 +443,8 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
 
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
-  mac: "b6d1dd2723529480831f0f90c959ad12286cbb46560beb4018014346edc29059",
-  win: "bdc509c3299ad741c549cf46e486d1e43690967366c7b1d83f63787e10080603",
+  mac: "c76a19de88158489ed72409ce392fe4a5895dc4cfaa2407e41aad38f0270f7bd",
+  win: "2de0af8ec67805c576bdfacfbb0703bf19c383871df59bf5656281ef435dd11c",
 };
 const copyBtn = document.getElementById("copy-sha");
 const shaText = document.getElementById("sha-text");
