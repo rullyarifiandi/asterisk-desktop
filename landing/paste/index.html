@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
-  <title>Asterisk Paste 0.1.5 | Fast, Local-First Clipboard Manager for macOS</title>
-  <meta name="description" content="Instant direct paste, multi-card selection with custom delimiters, URL banners, Touch ID pinboards, React Aria virtualization, and SQLCipher local encryption for macOS.">
+  <title>Asterisk Paste 0.1.6 | Fast, Local-First Clipboard Manager for macOS &amp; Windows</title>
+  <meta name="description" content="Instant direct paste, multi-card selection with custom delimiters, URL banners, Touch ID &amp; Windows Hello pinboards, React Aria virtualization, and SQLCipher local encryption for macOS and Windows.">
   <meta name="theme-color" content="#0b0814">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <link rel="preload" as="font" href="../assets/fonts/jakarta.woff2" type="font/woff2" crossorigin>
@@ -52,7 +52,7 @@
         <a class="brand" href="#top" aria-label="Asterisk Paste Home">
           <img src="./assets/mark.svg" alt="" width="30" height="30" class="brand-icon">
           <span class="brand-name">Asterisk Paste</span>
-          <span class="brand-ver">v0.1.5</span>
+          <span class="brand-ver">v0.1.6</span>
         </a>
         <nav class="product-switch" aria-label="Switch Asterisk product">
           <a class="product-pill" href="../">Desktop</a>
@@ -79,7 +79,7 @@
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.get">Download macOS</a>
+        <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav.get">Download</a>
       </div>
     </div>
   </header>
@@ -91,18 +91,21 @@
         <div class="hero-copy" data-enter>
           <div class="hero-pill">
             <span class="dot"></span>
-            <span data-i18n="hero.badge">macOS 13+ Apple Silicon, 6.9 MB native</span>
+            <span data-i18n="hero.badge">macOS 13+ Apple Silicon &amp; Windows 10/11 x64</span>
           </div>
-          <h1 data-i18n="hero.title">Your macOS clipboard, ready in one keystroke.</h1>
+          <h1 data-i18n="hero.title">Your clipboard, ready in one keystroke.</h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            Open Quick Panel with ⇧⌘V, pick one or ten items, press Enter, and paste directly into Excel, VS Code, or any app. Encrypted locally with SQLCipher.
+            Open Quick Panel with ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten items, press Enter, and paste directly into Excel, VS Code, or any app. Encrypted locally with SQLCipher.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/Asterisk-Paste-0.1.5-arm64.dmg">
+            <a class="btn btn-primary btn-lg" id="hero-dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.6/Asterisk-Paste-0.1.6-arm64.dmg">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero.download">Download DMG v0.1.5</span>
+              <span data-i18n="hero.downloadMac">Download macOS (6.9 MB)</span>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#multi-paste" data-i18n="hero.explore">See it in action</a>
+            <a class="btn btn-ghost btn-lg" id="hero-dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.6/Asterisk-Paste-0.1.6-win-x64-setup.exe">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero.downloadWin">Download Windows (5.5 MB)</span>
+            </a>
           </div>
         </div>
 
@@ -231,20 +234,27 @@
             <div class="download-head">
               <img src="./assets/mark.svg" alt="" width="56" height="56" class="download-icon">
               <div>
-                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.5</h2>
-                <p data-i18n="dl.sub">macOS 13 Ventura or later, Apple Silicon (arm64), 6.9 MB DMG</p>
+                <h2 data-i18n="dl.title">Download Asterisk Paste 0.1.6</h2>
+                <p data-i18n="dl.sub">macOS 13+ Apple Silicon (6.9 MB DMG) &amp; Windows 10/11 x64 (5.5 MB EXE)</p>
               </div>
             </div>
             <div class="download-actions">
-              <a class="btn btn-primary btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/Asterisk-Paste-0.1.5-arm64.dmg">
+              <a class="btn btn-primary btn-lg" id="dl-mac" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.6/Asterisk-Paste-0.1.6-arm64.dmg">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="dl.btn">Download Asterisk-Paste-0.1.5-arm64.dmg</span>
+                <span data-i18n="dl.btnMac">macOS Apple Silicon (.dmg)</span>
               </a>
-              <a class="btn btn-ghost btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.5" target="_blank" rel="noopener" data-i18n="dl.notes">Release notes</a>
+              <a class="btn btn-ghost btn-lg" id="dl-win" href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.6/Asterisk-Paste-0.1.6-win-x64-setup.exe">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl.btnWin">Windows 10/11 x64 (.exe)</span>
+              </a>
+              <a class="btn btn-outline btn-lg" href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.6" target="_blank" rel="noopener" data-i18n="dl.notes">Release notes</a>
             </div>
             <div class="checksum-box">
-              <span>SHA-256</span>
-              <code id="sha-text">5b0b8fdfe370d4d044f6742ddc8870ec8a20b2475b91799f01cf399932cf3554</code>
+              <div class="sha-tabs" role="group" aria-label="Checksum platform">
+                <button type="button" class="sha-tab is-active" data-sha-os="mac">macOS</button>
+                <button type="button" class="sha-tab" data-sha-os="win">Windows</button>
+              </div>
+              <code id="sha-text">2786b1fa5d26b165aad5bbc74f691fae812adfe477bc5d49afa0d21c0f0a8c19</code>
               <button type="button" class="copy-sha" id="copy-sha" data-i18n="dl.copy">Copy</button>
             </div>
           </div>
@@ -268,8 +278,8 @@
       </div>
       <div class="footer-links">
         <a href="../">Asterisk Desktop</a>
-        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.5" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.5/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>
+        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/tag/v0.1.6" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/rullyarifiandi/asterisk-paste/releases/download/v0.1.6/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>
       </div>
     </div>
   </footer>

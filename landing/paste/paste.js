@@ -5,13 +5,13 @@ const DICT = {
     "nav.library": "Library",
     "nav.privacy": "Privacy",
     "nav.download": "Download",
-    "nav.get": "Download macOS",
-    "hero.badge": "macOS 13+ Apple Silicon, 6.9 MB native",
-    "hero.title": "Your macOS clipboard, ready in one keystroke.",
+    "nav.get": "Download",
+    "hero.badge": "macOS 13+ Apple Silicon & Windows 10/11 x64",
+    "hero.title": "Your clipboard, ready in one keystroke.",
     "hero.lead":
-      "Open Quick Panel with ⇧⌘V, pick one or ten items, press Enter, and paste directly into Excel, VS Code, or any app. Encrypted locally with SQLCipher.",
-    "hero.download": "Download DMG v0.1.5",
-    "hero.explore": "See it in action",
+      "Open Quick Panel with ⇧⌘V on macOS or Ctrl+Shift+V on Windows, pick one or ten items, press Enter, and paste directly into Excel, VS Code, or any app. Encrypted locally with SQLCipher.",
+    "hero.downloadMac": "Download macOS (6.9 MB)",
+    "hero.downloadWin": "Download Windows (5.5 MB)",
     "metric.search": "FTS5 trigram search",
     "metric.sleep": "Adaptive background sleep",
     "metric.lang": "Languages + RTL",
@@ -42,9 +42,10 @@ const DICT = {
     "priv.f3t": "27 languages built in",
     "priv.f3d":
       "Instant lazy-loaded localization including full RTL support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.5",
-    "dl.sub": "macOS 13 Ventura or later, Apple Silicon (arm64), 6.9 MB DMG",
-    "dl.btn": "Download Asterisk-Paste-0.1.5-arm64.dmg",
+    "dl.title": "Download Asterisk Paste 0.1.6",
+    "dl.sub": "macOS 13+ Apple Silicon (6.9 MB DMG) & Windows 10/11 x64 (5.5 MB EXE)",
+    "dl.btnMac": "macOS Apple Silicon (.dmg)",
+    "dl.btnWin": "Windows 10/11 x64 (.exe)",
     "dl.notes": "Release notes",
     "dl.copy": "Copy",
     "dl.copied": "Copied",
@@ -59,13 +60,13 @@ const DICT = {
     "nav.library": "Library",
     "nav.privacy": "Privasi",
     "nav.download": "Unduh",
-    "nav.get": "Unduh macOS",
-    "hero.badge": "macOS 13+ Apple Silicon, 6,9 MB native",
-    "hero.title": "Clipboard macOS Anda, siap dalam satu tombol.",
+    "nav.get": "Unduh",
+    "hero.badge": "macOS 13+ Apple Silicon & Windows 10/11 x64",
+    "hero.title": "Clipboard Anda, siap dalam satu tombol.",
     "hero.lead":
-      "Buka Quick Panel lewat ⇧⌘V, pilih satu atau sepuluh kartu, tekan Enter, lalu langsung tertempel ke Excel, VS Code, atau aplikasi apa pun. Terenkripsi lokal dengan SQLCipher.",
-    "hero.download": "Unduh DMG v0.1.5",
-    "hero.explore": "Lihat fiturnya",
+      "Buka Quick Panel lewat ⇧⌘V di macOS atau Ctrl+Shift+V di Windows, pilih satu atau sepuluh kartu, tekan Enter, lalu langsung tertempel ke Excel, VS Code, atau aplikasi apa pun. Terenkripsi lokal dengan SQLCipher.",
+    "hero.downloadMac": "Unduh macOS (6,9 MB)",
+    "hero.downloadWin": "Unduh Windows (5,5 MB)",
     "metric.search": "Pencarian trigram FTS5",
     "metric.sleep": "Adaptive sleep di background",
     "metric.lang": "Bahasa + RTL",
@@ -96,9 +97,10 @@ const DICT = {
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d":
       "Lokalisasi lazy-loaded instan termasuk dukungan penuh RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.5",
-    "dl.sub": "macOS 13 Ventura atau lebih baru, Apple Silicon (arm64), 6,9 MB DMG",
-    "dl.btn": "Unduh Asterisk-Paste-0.1.5-arm64.dmg",
+    "dl.title": "Unduh Asterisk Paste 0.1.6",
+    "dl.sub": "macOS 13+ Apple Silicon (6,9 MB DMG) & Windows 10/11 x64 (5,5 MB EXE)",
+    "dl.btnMac": "macOS Apple Silicon (.dmg)",
+    "dl.btnWin": "Windows 10/11 x64 (.exe)",
     "dl.notes": "Catatan rilis",
     "dl.copy": "Salin",
     "dl.copied": "Disalin",
@@ -220,9 +222,34 @@ for (const btn of document.querySelectorAll("#delim-pills .delim-btn")) {
   });
 }
 
-// Copy SHA-256
+// Checksum platform switcher & OS highlight
+const SHA_BY_OS = {
+  mac: "2786b1fa5d26b165aad5bbc74f691fae812adfe477bc5d49afa0d21c0f0a8c19",
+  win: "9b5ddb66394f946bcef54a4b2d64bd0a762ca89409bebc02a9225375725376d7",
+};
 const copyBtn = document.getElementById("copy-sha");
 const shaText = document.getElementById("sha-text");
+function selectShaOs(os) {
+  const key = os === "win" ? "win" : "mac";
+  if (shaText) shaText.textContent = SHA_BY_OS[key];
+  for (const btn of document.querySelectorAll("[data-sha-os]")) {
+    btn.classList.toggle("is-active", btn.getAttribute("data-sha-os") === key);
+  }
+}
+for (const btn of document.querySelectorAll("[data-sha-os]")) {
+  btn.addEventListener("click", () => selectShaOs(btn.getAttribute("data-sha-os")));
+}
+if (/Windows/i.test(navigator.userAgent)) {
+  selectShaOs("win");
+  for (const [m, w] of [["hero-dl-mac", "hero-dl-win"], ["dl-mac", "dl-win"]]) {
+    const macEl = document.getElementById(m);
+    const winEl = document.getElementById(w);
+    if (macEl && winEl) {
+      macEl.classList.replace("btn-primary", "btn-ghost");
+      winEl.classList.replace("btn-ghost", "btn-primary");
+    }
+  }
+}
 copyBtn?.addEventListener("click", async () => {
   if (!shaText) return;
   try {
