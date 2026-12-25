@@ -109,7 +109,7 @@ const DICT = {
     "priv.f2d": "Respects macOS concealed markers and Windows privacy formats to ignore password managers and one-time codes.",
     "priv.f3t": "27 languages built in",
     "priv.f3d": "Instant lazy-loaded localization including full RTL layout support for Arabic, Hebrew, Urdu, and Persian.",
-    "dl.title": "Download Asterisk Paste 0.1.7",
+    "dl.title": "Download Asterisk Paste 0.1.8",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -234,7 +234,7 @@ const DICT = {
     "priv.f2d": "Menghormati penanda privasi macOS dan Windows agar password manager dan kode OTP tidak pernah tersimpan.",
     "priv.f3t": "27 bahasa bawaan",
     "priv.f3d": "Lokalisasi lazy-loaded instan termasuk dukungan penuh tata letak RTL untuk Arab, Ibrani, Urdu, dan Persia.",
-    "dl.title": "Unduh Asterisk Paste 0.1.7",
+    "dl.title": "Unduh Asterisk Paste 0.1.8",
     "dl.sub": "macOS 13+ Apple Silicon (DMG) & Windows 10/11 x64 (Setup EXE)",
     "dl.btnMac": "macOS Apple Silicon (.dmg)",
     "dl.btnWin": "Windows 10/11 x64 (.exe)",
@@ -385,8 +385,8 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
 
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
-  mac: "42ab485adb74d88817f9c12df139f5f1b41b3e6a83582c1e9d5dd372706de775",
-  win: "860fe02427b7f86ccb1274af47fa2df37892ac0179f5e22d97df541e24dad6bf",
+  mac: "d6554aa0633d8f4286df6977d555872d6e7754b00657359f3ba9c21a562658d7",
+  win: "4d44cec259054a6a2af5651d89219516d0ed10634f31c591939dea5a2578245f",
 };
 const copyBtn = document.getElementById("copy-sha");
 const shaText = document.getElementById("sha-text");
