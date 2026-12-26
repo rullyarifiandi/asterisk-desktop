@@ -579,7 +579,9 @@ a {
 
 .hero-backdrop {
   position: absolute;
-  inset: -6% 0 -10%;
+  /* Both the poster and loop are 16:9. Keep the glass edges in frame. */
+  inset: 0 0 auto;
+  aspect-ratio: 16 / 9;
   z-index: 0;
   pointer-events: none;
   will-change: transform;
@@ -659,9 +661,7 @@ a {
 .hero-backdrop-vignette {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 90% 72% at 50% 24%, transparent 32%, color-mix(in oklab, var(--background) 88%, transparent) 92%),
-    linear-gradient(180deg, transparent 48%, var(--background) 98%);
+  background: linear-gradient(180deg, transparent 55%, var(--background) 100%);
 }
 
 .hero-content {
