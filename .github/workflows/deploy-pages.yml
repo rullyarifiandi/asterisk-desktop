@@ -61,6 +61,11 @@ jobs:
           const image = new URL('images/og-preview.jpg', base);
           const html = readFileSync('landing/index.html', 'utf8');
           writeFileSync('landing/index.html', html.replaceAll('./images/og-preview.jpg', image.href));
+          const paste = 'landing/paste/index.html';
+          const pasteUrl = new URL('paste/', base);
+          writeFileSync(paste, readFileSync(paste, 'utf8').replaceAll(
+            'https://rullyarifiandi.github.io/asterisk-desktop/paste/', pasteUrl.href
+          ));
           NODE
 
       - name: Upload landing directory artifact

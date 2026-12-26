@@ -1,9 +1,48 @@
 const DICT = {
   en: {
+    "motion.pause": "Pause motion",
+    "motion.play": "Play motion",
+    "multi.tryHint": "Select cards in the order you want to paste them.",
+    "lib.lockedTitle": "Locked pinboard",
+    "lib.lockedSub": "Preview a Touch ID unlock using sample clips.",
+    "lib.unlockBtn": "Simulate unlock",
+    "demo.zoom": "Enlarge",
+    "demo.close": "Close",
+    "demo.paste": "Paste",
+    "demo.chars": "chars",
+    "demo.star": "Favorite",
+    "demo.search": "Search…",
+    "prefs.nav": "Settings",
+    "prefs.storageInfo": "Set a history limit and choose how long clips from each app stay on your Mac.",
+    "prefs.storage": "Storage limits",
+    "prefs.privacyInfo": "Exclude selected apps or skip text that matches a pattern you define.",
+    "prefs.privacy": "Exclusions",
+    "prefs.rulesInfo": "Use plain text in WhatsApp, keep formatting in Word and ask for confirmation in Terminal.",
+    "prefs.rules": "Per-app rules",
+    "prefs.dragInfo": "Drop files into the panel or hold Option while dragging to extract text from an image.",
+    "prefs.drag": "Drag & drop",
+    "prefs.title": "Decide what Paste remembers.",
+    "wf.b5d": "Remove campaign tags from a copied URL. The search query stays intact so your reader lands on the same results.",
+    "wf.b5t": "Share a clean link.",
+    "wf.b5tag": "Research",
+    "wf.b4d": "Open a template, enter the customer’s name and choose an order status. Quick-Fill shows the complete message as you type.",
+    "wf.b4t": "Personalize a saved reply.",
+    "wf.b4tag": "Support",
+    "wf.b3d": "Select a color card and choose RGB, HSL or OKLCH. Check the result and paste it straight into your stylesheet.",
+    "wf.b3t": "From a Figma swatch to CSS.",
+    "wf.b3tag": "Design",
+    "wf.b2d": "Map the columns in Paste Stack, then press ⌘V in each field. The account number keeps both leading zeros.",
+    "wf.b2t": "Fill a form from one row.",
+    "wf.b2tag": "Spreadsheets",
+    "wf.b1d": "Select the response in Quick Panel and open Quick Actions. Preview the formatted JSON before pasting it into your editor.",
+    "wf.b1t": "Inspect a JSON response.",
+    "wf.b1tag": "Engineering",
+    "demo.empty": "No matches. Try another search or filter.",
+    "demo.all": "All",
     skip: "Skip to content",
     "rail.top": "Overview",
     "rail.notch": "Dynamic Island",
-    "rail.cards": "Visual Cards",
+    "rail.cards": "Live preview",
     "rail.multi": "Multi-Paste",
     "rail.pinboards": "Pinboards",
     "rail.workflows": "Workflows",
@@ -12,23 +51,29 @@ const DICT = {
     "rail.privacy": "Privacy",
     "rail.download": "Download",
     "nav.notch": "Dynamic Island",
-    "nav.cards": "Visual Cards",
+    "nav.cards": "Live preview",
     "nav.multi": "Multi-Paste",
     "nav.pinboards": "Pinboards",
     "nav.workflows": "Workflows",
     "nav.shortcuts": "Shortcuts",
     "nav.privacy": "Privacy",
     "nav.get": "Download",
-    "hero.badge": "v0.3.0 Native Swift 6 macOS (Drag & Drop · Floating Media · OCR) · Windows v0.1.11",
-    "hero.title": "The clipboard, as it should be.",
-    "hero.lead":
-      "Never lose a copied link, snippet, or file again. Press ⇧⌘V to summon Dynamic Island or Floating Media Liquid Glass, drag files straight into any app, preview with Space, or extract text via local OCR.",
-    "hero.downloadMac": "Download macOS v0.3.0 (.dmg)",
-    "hero.downloadWin": "Download Windows v0.1.11 (.exe)",
+    "hero.title": "Copy once.",
+    "hero.end": "Paste anytime.",
+    "hero.lead": "Find that link, image or snippet you copied earlier. Pin your favorites and paste several clips in order, all on your device.",
+    "hero.downloadMac": "Download for macOS",
+    "hero.downloadWin": "Download for Windows",
+    "hero.hint": "Pick a card to paste it into the note.",
+    "hero.clear": "Clear",
+    "hero.note": "Quick note",
+    "hero.text": "Text",
+    "hero.link": "Link",
+    "hero.color": "Color",
+    "hero.image": "Image",
+
     "notch.eyebrow": "New in v0.3.0 · macOS Native Swift",
-    "notch.title": "Born from your MacBook Notch. Try it live.",
-    "notch.desc":
-      "Click the Notch below to summon Asterisk Paste just like on your Mac. Smooth 2-stage spring morphing, notch-aligned controls, Pitch Black or Liquid Glass finish, and optional flipped bottom navbar.",
+    "notch.title": "Open your clipboard from the notch.",
+    "notch.desc": "Select the notch to open the panel. Search the cards, switch to Liquid Glass or move the panel to the bottom of the screen.",
     "notch.hoverCue": "Hover over the MacBook Notch to summon Dynamic Island",
     "notch.tabHistory": "History",
     "notch.tabFav": "★ Favorites",
@@ -46,17 +91,15 @@ const DICT = {
     "notch.h3d": "Press Space for a macOS speech-bubble preview with syntax-highlighted code, PDF, video, audio, live websites, arrow-key live switching, and instant inline text editing.",
     "notch.h4t": "On-Device Vision OCR & HIG Settings",
     "notch.h4d": "Extract text from images and scanned PDFs locally (⌘⇧O) ready to paste immediately, with redesigned macOS Settings, FileVault quota control, and 27 languages.",
-    "hero.scroll": "Scroll to explore",
     "hero.pause": "Pause",
     "hero.play": "Play",
     "hero.ch1": "1. ⇧⌘V Summon",
     "hero.ch2": "2. ⌘K Clean URL",
     "hero.ch3": "3. Multi-Paste",
     "hero.ch4": "4. Quick-Fill",
-    "cards.eyebrow": "Visual Clipboard History",
-    "cards.title": "Everything you copy, turned into visual cards.",
-    "cards.desc":
-      "Forget plain text lists. Asterisk Paste recognizes what you copied and renders rich, scannable cards with source app badges and timestamps.",
+    "cards.eyebrow": "Live preview · macOS",
+    "cards.title": "Try the Quick Panel.",
+    "cards.desc": "Search the sample clips, mark a favorite or switch to Library. Click a card to paste it into the note without touching your clipboard.",
     "cards.c1t": "Formatted or plain text",
     "cards.c1d": "Preserves structure and character counts. Press Shift+Enter anytime to paste clean plain text.",
     "cards.c2t": "Automatic URL banners",
@@ -70,7 +113,7 @@ const DICT = {
     "metric.lang": "Languages + RTL",
     "metric.enc": "SQLCipher local vault",
     "multi.eyebrow": "Direct Multi-Paste",
-    "multi.title": "Select multiple cards. Paste them in exact order.",
+    "multi.title": "Pick the order. Paste in one go.",
     "multi.desc":
       "Hold Shift with arrow keys or Cmd/Ctrl-click across cards to queue items with numbered badges. Press Enter once to paste directly into Excel, VS Code, or Slack using your chosen delimiter.",
     "multi.delimLabel": "Custom delimiter on Enter:",
@@ -81,7 +124,7 @@ const DICT = {
     "multi.s3t": "Press Enter once",
     "multi.s3d": "Focus returns to your previous app and pastes immediately with your delimiter.",
     "lib.eyebrow": "Pinboards & Library",
-    "lib.title": "Organize permanent snippets. Virtualized for thousands of clips.",
+    "lib.title": "Keep favorites on pinboards.",
     "lib.desc":
       "Keep templates, SQL queries, and brand assets in color-coded Pinboards. Powered by React Aria Virtualizer with 25-card auto-fetch so scrolling stays silky smooth at any history size.",
     "lib.f1t": "Per-pinboard Touch ID & Windows Hello",
@@ -91,39 +134,8 @@ const DICT = {
     "lib.f3t": "Smart storage retention",
     "lib.f3d": "Auto-clean history after 7, 30, 90, 120, 360 days, or keep forever with optional pinboard protection.",
     "wf.eyebrow": "Real-World Workflows",
-    "wf.title": "Built for how you actually work every day.",
-    "wf.desc":
-      "Whether you write code, ship designs, reconcile spreadsheets, or answer customers, Asterisk Paste removes repetitive context switching.",
-    "wf.b1tag": "Engineering",
-    "wf.b1t": "Format JSON, guard tokens, and prevent terminal pastejacking",
-    "wf.b1d": "Press ⌘K to pretty-print or minify JSON in place. Smart Secret Guard auto-masks copied Private Keys and API tokens (expiring in 60s), while Terminal rules block hidden control characters.",
-    "wf.p1a": "⌘K Quick Actions: JSON Pretty / Minify & URL Encode",
-    "wf.p1b": "Smart Secret Guard: Private Keys, AWS, GitHub & OpenAI tokens",
-    "wf.p1c": "Pastejacking Guard: blocks hidden \\r, ANSI & Unicode Bidi in Terminal",
-    "wf.b2tag": "Spreadsheets & Ops",
-    "wf.b2t": "Multi-paste cells & map Excel columns into forms",
-    "wf.b2d": "Select multiple cards with Shift+→ and paste with Tab or Newline delimiters, or map copied Excel rows into Paste Stack to fill web forms field by field without column drift.",
-    "wf.p2a": "Multi-Select Direct Paste with Tab, Pipe, Comma, or Newline",
-    "wf.p2b": "Paste Stack Excel Column Mapping preserves leading zeros",
-    "wf.p2c": "⌥⇧⌘V Paste Previous swaps your last two values without opening panel",
-    "wf.b3tag": "Design",
-    "wf.b3t": "Live color swatches & instant HEX / RGB / HSL / OKLCH conversion",
-    "wf.b3d": "Copy #RGB, #RRGGBB, or Figma frames freely. Convert any color card to HEX, RGB, HSL, or OKLCH via ⌘K, with automatic light/dark swatch contrast and crisp JPEG thumbnails.",
-    "wf.p3a": "Instant HEX ↔ RGB ↔ HSL ↔ OKLCH conversion in ⌘K",
-    "wf.p3b": "Adaptive contrast text on bright swatches (#FFF, #FF0)",
-    "wf.p3c": "Native drag-out of images & files straight into Figma or Keynote",
-    "wf.b4tag": "Support & Admin",
-    "wf.b4t": "Quick-Fill templates, WhatsApp jump & PDF paragraph cleaner",
-    "wf.b4d": "Press Enter on any template to fill variables like {name|title} in a compact popup. Copy a phone number to open WhatsApp directly, or fix broken PDF line breaks in one click.",
-    "wf.p4a": "Inline Quick-Fill templates with {var|upper}, {var:A|B}, {date}",
-    "wf.p4b": "Auto-detect phone numbers (08… → wa.me/628…) & email (mailto:)",
-    "wf.p4c": "One-click Clean PDF Paragraph reconnects hyphenated lines",
-    "wf.b5tag": "Research & Docs",
-    "wf.b5t": "Clean tracking URLs, instant filter chips & cached link previews",
-    "wf.b5d": "Strip utm_* and fbclid parameters via ⌘K before sharing. Filter thousands of clips in 1 click with Quick Filter Chips (⌥0–6), DateRangePicker, and encrypted local URL preview caching.",
-    "wf.p5a": "Clean URL removes tracking params while keeping ?v= and ?q=",
-    "wf.p5b": "1-Click Quick Filter Chips (⌥0–6) & HeroUI DateRangePicker",
-    "wf.p5c": "Local encrypted link_cache avoids re-fetching URLs from the web",
+    "wf.title": "Five ways to use Paste.",
+    "wf.desc": "Explore the macOS panels with sample data. Select an image to enlarge it.",
     "stack.eyebrow": "Instant Recall",
     "stack.title": "Sub-millisecond search & sequential Paste Stack.",
     "stack.desc":
@@ -135,7 +147,7 @@ const DICT = {
     "stack.m3t": "Encrypted Portable Backups",
     "stack.m3d": "Export password-protected AES-GCM + Argon2 backups manually or on an automatic schedule.",
     "keys.eyebrow": "Keyboard-First & Always Ready",
-    "keys.title": "Never reach for your mouse. Ready the moment you boot.",
+    "keys.title": "Keep your hands on the keyboard.",
     "keys.desc":
       "Asterisk Paste starts automatically at login by default (configurable in Settings) and stays persistent with near-zero CPU until you call it.",
     "keys.k1": "Open default view anywhere",
@@ -151,7 +163,7 @@ const DICT = {
     "keys.k11": "Toggle 1-click Favorite (with Undo)",
     "keys.k12": "Quick Filter Chips by type/favorite",
     "priv.eyebrow": "Privacy & Localization",
-    "priv.title": "Private by architecture. Silent in the background.",
+    "priv.title": "Your history stays on your device.",
     "priv.desc":
       "Zero cloud sync, zero telemetry, zero accounts. Your clipboard database is encrypted on disk with SQLCipher using a 256-bit key stored in macOS Keychain or Windows Credential Manager.",
     "priv.f1t": "Lazy Dialog WebView & Lite Mode",
@@ -177,10 +189,49 @@ const DICT = {
     "footer.top": "Back to top ↑",
   },
   id: {
+    "motion.pause": "Jeda animasi",
+    "motion.play": "Putar animasi",
+    "multi.tryHint": "Pilih kartu sesuai urutan yang ingin kamu tempel.",
+    "lib.lockedTitle": "Pinboard terkunci",
+    "lib.lockedSub": "Coba simulasi Touch ID dengan data contoh.",
+    "lib.unlockBtn": "Simulasikan buka kunci",
+    "demo.zoom": "Perbesar",
+    "demo.close": "Tutup",
+    "demo.paste": "Tempel",
+    "demo.chars": "karakter",
+    "demo.star": "Favorit",
+    "demo.search": "Cari…",
+    "prefs.nav": "Pengaturan",
+    "prefs.storageInfo": "Batasi ukuran riwayat dan tentukan masa simpan salinan dari setiap aplikasi di Mac.",
+    "prefs.storage": "Batas penyimpanan",
+    "prefs.privacyInfo": "Kecualikan aplikasi tertentu atau abaikan teks yang cocok dengan pola pilihanmu.",
+    "prefs.privacy": "Pengecualian",
+    "prefs.rulesInfo": "Gunakan teks polos di WhatsApp, pertahankan format di Word, dan minta konfirmasi di Terminal.",
+    "prefs.rules": "Aturan per aplikasi",
+    "prefs.dragInfo": "Lepas file di panel atau tahan Option saat menyeret gambar untuk mengambil teksnya.",
+    "prefs.drag": "Seret dan lepas",
+    "prefs.title": "Pilih yang ingin kamu simpan.",
+    "wf.b5d": "Hapus penanda kampanye dari tautan yang disalin. Kata kunci pencarian tetap ada agar penerima melihat hasil yang sama.",
+    "wf.b5t": "Bagikan tautan yang bersih.",
+    "wf.b5tag": "Riset",
+    "wf.b4d": "Buka templat, isi nama pelanggan, lalu pilih status pesanan. Quick-Fill menampilkan isi pesan saat kamu mengetik.",
+    "wf.b4t": "Sesuaikan balasan untuk pelanggan.",
+    "wf.b4tag": "Layanan pelanggan",
+    "wf.b3d": "Pilih kartu warna dan ubah ke RGB, HSL, atau OKLCH. Periksa hasilnya lalu tempel langsung ke berkas CSS.",
+    "wf.b3t": "Dari warna Figma ke CSS.",
+    "wf.b3tag": "Desain",
+    "wf.b2d": "Petakan kolom di Paste Stack, lalu tekan ⌘V di tiap kolom formulir. Dua angka nol di awal nomor akun tetap tersimpan.",
+    "wf.b2t": "Isi formulir dari satu baris.",
+    "wf.b2tag": "Spreadsheet",
+    "wf.b1d": "Pilih respons di Quick Panel dan buka Aksi Cepat. Periksa hasil format JSON sebelum menempelkannya ke editor.",
+    "wf.b1t": "Periksa respons JSON.",
+    "wf.b1tag": "Pemrograman",
+    "demo.empty": "Tidak ada hasil. Coba kata kunci atau filter lain.",
+    "demo.all": "Semua",
     skip: "Loncat ke konten",
     "rail.top": "Ringkasan",
     "rail.notch": "Dynamic Island",
-    "rail.cards": "Kartu Visual",
+    "rail.cards": "Coba langsung",
     "rail.multi": "Multi-Paste",
     "rail.pinboards": "Pinboard",
     "rail.workflows": "Alur Kerja",
@@ -189,23 +240,29 @@ const DICT = {
     "rail.privacy": "Privasi",
     "rail.download": "Unduh",
     "nav.notch": "Dynamic Island",
-    "nav.cards": "Kartu Visual",
+    "nav.cards": "Coba langsung",
     "nav.multi": "Multi-Paste",
     "nav.pinboards": "Pinboard",
     "nav.workflows": "Alur Kerja",
     "nav.shortcuts": "Pintasan",
     "nav.privacy": "Privasi",
     "nav.get": "Unduh",
-    "hero.badge": "v0.3.0 Native Swift 6 macOS (Seret & Lepas · Floating Media · OCR) · Windows v0.1.11",
-    "hero.title": "Clipboard, sebagaimana mestinya.",
-    "hero.lead":
-      "Tak pernah lagi kehilangan tautan, cuplikan, atau file yang disalin. Tekan ⇧⌘V untuk memunculkan Dynamic Island atau tema Floating Media Liquid Glass, seret file langsung ke aplikasi lain, pratinjau dengan Spasi, atau ekstrak teks via OCR lokal.",
-    "hero.downloadMac": "Unduh macOS v0.3.0 (.dmg)",
-    "hero.downloadWin": "Unduh Windows v0.1.11 (.exe)",
+    "hero.title": "Sekali salin.",
+    "hero.end": "Tempel kapan saja.",
+    "hero.lead": "Temukan lagi tautan, gambar, atau teks yang pernah disalin. Sematkan favorit dan tempel beberapa item sekaligus sesuai urutan. Semuanya tersimpan di perangkatmu.",
+    "hero.downloadMac": "Unduh untuk macOS",
+    "hero.downloadWin": "Unduh untuk Windows",
+    "hero.hint": "Pilih kartu untuk menempelkannya ke catatan.",
+    "hero.clear": "Kosongkan",
+    "hero.note": "Catatan singkat",
+    "hero.text": "Teks",
+    "hero.link": "Tautan",
+    "hero.color": "Warna",
+    "hero.image": "Gambar",
+
     "notch.eyebrow": "Baru di v0.3.0 · Native Swift macOS",
-    "notch.title": "Lahir dari Notch MacBook Anda. Coba langsung.",
-    "notch.desc":
-      "Klik Notch di bawah untuk memanggil Asterisk Paste persis seperti di Mac. Animasi spring 2-tahap super mulus, navbar sejajar notch, pilihan Hitam Pekat atau Liquid Glass, serta opsi flip navbar ke bawah.",
+    "notch.title": "Buka clipboard dari notch Mac.",
+    "notch.desc": "Pilih notch untuk membuka panel. Cari kartu, coba tampilan Liquid Glass, atau pindahkan panel ke bawah layar.",
     "notch.hoverCue": "Arahkan kursor ke Notch MacBook untuk memanggil Dynamic Island",
     "notch.tabHistory": "Riwayat",
     "notch.tabFav": "★ Favorit",
@@ -223,17 +280,15 @@ const DICT = {
     "notch.h3d": "Tekan Spasi untuk pratinjau bergaya tooltip macOS lengkap dengan syntax highlighting kode, PDF, video, audio, website live, navigasi panah live, dan edit teks langsung.",
     "notch.h4t": "OCR Lokal Apple Vision & Pengaturan macOS HIG",
     "notch.h4d": "Ekstrak teks dari gambar & PDF hasil scan secara lokal (⌘⇧O) siap langsung ditempel, dilengkapi halaman Pengaturan macOS HIG, kuota FileVault, dan 27 bahasa.",
-    "hero.scroll": "Gulir untuk menjelajah",
     "hero.pause": "Jeda",
     "hero.play": "Putar",
     "hero.ch1": "1. ⇧⌘V Buka Panel",
     "hero.ch2": "2. ⌘K Bersihkan URL",
     "hero.ch3": "3. Multi-Paste",
     "hero.ch4": "4. Quick-Fill",
-    "cards.eyebrow": "Riwayat Clipboard Visual",
-    "cards.title": "Semua yang Anda salin, hadir sebagai kartu visual.",
-    "cards.desc":
-      "Lupakan daftar teks polos. Asterisk Paste mengenali setiap salinan dan menampilkannya sebagai kartu yang mudah dipindai lengkap dengan aplikasi sumber dan waktu.",
+    "cards.eyebrow": "Coba langsung · macOS",
+    "cards.title": "Coba Quick Panel.",
+    "cards.desc": "Cari contoh salinan, tandai favorit, atau beralih ke Library. Klik kartu untuk menempelkannya ke catatan tanpa mengubah clipboard perangkatmu.",
     "cards.c1t": "Teks berformat atau polos",
     "cards.c1d": "Menjaga struktur dan jumlah karakter. Tekan Shift+Enter kapan saja untuk menempel sebagai teks polos bersih.",
     "cards.c2t": "Banner URL otomatis",
@@ -247,7 +302,7 @@ const DICT = {
     "metric.lang": "Bahasa + RTL",
     "metric.enc": "Brankas lokal SQLCipher",
     "multi.eyebrow": "Multi-Paste Langsung",
-    "multi.title": "Pilih banyak kartu. Tempel sesuai urutan.",
+    "multi.title": "Atur urutan, lalu tempel sekaligus.",
     "multi.desc":
       "Tahan Shift + tombol arah atau Cmd/Ctrl-klik beberapa kartu untuk mengantrekan pilihan bernomor. Tekan Enter sekali untuk langsung menempel ke Excel, VS Code, atau Slack dengan pemisah pilihan Anda.",
     "multi.delimLabel": "Pemisah kustom saat Enter:",
@@ -258,7 +313,7 @@ const DICT = {
     "multi.s3t": "Tekan Enter sekali",
     "multi.s3d": "Fokus kembali ke aplikasi sebelumnya lalu langsung menempel dengan pemisah pilihan Anda.",
     "lib.eyebrow": "Pinboard & Library",
-    "lib.title": "Rapikan cuplikan permanen. Tervirtualisasi untuk ribuan salinan.",
+    "lib.title": "Simpan favorit di pinboard.",
     "lib.desc":
       "Simpan template, query SQL, dan aset merek dalam Pinboard berwarna. Didukung React Aria Virtualizer dengan auto-fetch 25 kartu agar scroll selalu mulus.",
     "lib.f1t": "Touch ID & Windows Hello per pinboard",
@@ -268,39 +323,8 @@ const DICT = {
     "lib.f3t": "Retensi penyimpanan fleksibel",
     "lib.f3d": "Bersihkan otomatis setelah 7, 30, 90, 120, 360 hari, atau simpan selamanya dengan perlindungan pinboard.",
     "wf.eyebrow": "Alur Kerja Nyata",
-    "wf.title": "Dirancang untuk pekerjaan Anda sehari-hari.",
-    "wf.desc":
-      "Baik menulis kode, merancang UI, mengolah spreadsheet, maupun membalas pelanggan, Asterisk Paste memangkas perpindahan jendela berulang.",
-    "wf.b1tag": "Engineering",
-    "wf.b1t": "Format JSON, jaga token rahasia, dan tangkal pastejacking Terminal",
-    "wf.b1d": "Tekan ⌘K untuk memformat atau minify JSON langsung. Smart Secret Guard otomatis menyamarkan Private Key & API token (hapus otomatis 60 detik), sementara aturan Terminal menahan karakter kontrol tersembunyi.",
-    "wf.p1a": "⌘K Aksi Cepat: Format JSON Rapi / Minify & URL Encode",
-    "wf.p1b": "Smart Secret Guard: Private Key, token AWS, GitHub & OpenAI",
-    "wf.p1c": "Pastejacking Guard: tahan \\r, ANSI & Unicode Bidi di Terminal",
-    "wf.b2tag": "Spreadsheet & Operasional",
-    "wf.b2t": "Multi-paste sel & petakan kolom Excel ke formulir",
-    "wf.b2d": "Pilih banyak kartu dengan Shift+→ lalu tempel dengan pemisah Tab/Baris Baru, atau petakan baris Excel ke Paste Stack untuk mengisi formulir kolom per kolom tanpa bergeser.",
-    "wf.p2a": "Multi-Select Direct Paste dengan pemisah Tab, Pipa, Koma, atau Baris Baru",
-    "wf.p2b": "Pemetaan Kolom Excel di Paste Stack menjaga angka nol di depan",
-    "wf.p2c": "⌥⇧⌘V Tempel Sebelumnya menukar 2 nilai terakhir tanpa buka panel",
-    "wf.b3tag": "Desain",
-    "wf.b3t": "Swatch warna langsung & konversi HEX / RGB / HSL / OKLCH instan",
-    "wf.b3d": "Salin #RGB, #RRGGBB, atau frame Figma dengan bebas. Ubah kartu warna ke HEX, RGB, HSL, atau OKLCH lewat ⌘K dengan kontras otomatis dan thumbnail JPEG tajam.",
-    "wf.p3a": "Konversi instan HEX ↔ RGB ↔ HSL ↔ OKLCH lewat ⌘K",
-    "wf.p3b": "Kontras teks adaptif otomatis pada warna terang (#FFF, #FF0)",
-    "wf.p3c": "Seret gambar & file native langsung ke Figma atau Keynote",
-    "wf.b4tag": "Support & Admin",
-    "wf.b4t": "Template Quick-Fill, buka WhatsApp langsung & rapikan paragraf PDF",
-    "wf.b4d": "Tekan Enter pada template untuk mengisi variabel seperti {nama|title} di popup ringkas. Salin nomor HP untuk langsung buka WhatsApp, atau rapikan baris patah hasil salinan PDF dalam 1 klik.",
-    "wf.p4a": "Inline Quick-Fill template mendukung {var|upper}, {var:A|B}, {date}",
-    "wf.p4b": "Deteksi otomatis nomor HP (08… → wa.me/628…) & email (mailto:)",
-    "wf.p4c": "Rapikan Paragraf PDF 1-klik menyambung kata terpotong tanda hubung",
-    "wf.b5tag": "Riset & Dokumentasi",
-    "wf.b5t": "Bersihkan tracking URL, chip filter 1-klik & cache pratinjau lokal",
-    "wf.b5d": "Hapus parameter utm_* dan fbclid lewat ⌘K sebelum dibagikan. Saring ribuan salinan dalam 1 klik dengan Quick Filter Chips (⌥0–6), DateRangePicker, dan cache pratinjau URL lokal terenkripsi.",
-    "wf.p5a": "Bersihkan URL menghapus tracking sambil menjaga ?v= dan ?q=",
-    "wf.p5b": "Quick Filter Chips 1-Klik (⌥0–6) & HeroUI DateRangePicker",
-    "wf.p5c": "Cache lokal terenkripsi link_cache mencegah muat ulang dari internet",
+    "wf.title": "Lima cara memakai Paste.",
+    "wf.desc": "Jelajahi panel macOS dengan data contoh. Pilih gambar untuk memperbesarnya.",
     "stack.eyebrow": "Akses Instan",
     "stack.title": "Pencarian sub-milidetik & antrean Paste Stack.",
     "stack.desc":
@@ -312,7 +336,7 @@ const DICT = {
     "stack.m3t": "Cadangan Terenkripsi Portabel",
     "stack.m3d": "Ekspor cadangan berpassword AES-GCM + Argon2 secara manual maupun terjadwal otomatis.",
     "keys.eyebrow": "Keyboard-First & Siap Saat Startup",
-    "keys.title": "Tanpa perlu menyentuh mouse. Aktif sejak perangkat menyala.",
+    "keys.title": "Akses clipboard lewat keyboard.",
     "keys.desc":
       "Asterisk Paste aktif otomatis saat perangkat menyala secara default (dapat diubah di Pengaturan) dan berjalan hening dengan konsumsi CPU mendekati nol.",
     "keys.k1": "Buka tampilan default di mana saja",
@@ -328,7 +352,7 @@ const DICT = {
     "keys.k11": "Toggle Favorit 1-klik (dengan Undo)",
     "keys.k12": "Quick Filter Chips per jenis/favorit",
     "priv.eyebrow": "Privasi & Lokalisasi",
-    "priv.title": "Privat sejak arsitektur. Hening di latar belakang.",
+    "priv.title": "Riwayat tetap di perangkatmu.",
     "priv.desc":
       "Tanpa cloud sync, tanpa telemetri, tanpa akun. Database clipboard terenkripsi di disk dengan SQLCipher menggunakan kunci 256-bit di Keychain macOS atau Windows Credential Manager.",
     "priv.f1t": "Lazy Dialog WebView & Mode Ringan",
@@ -369,6 +393,7 @@ function applyLang(lang) {
   for (const btn of document.querySelectorAll("[data-set-lang]")) {
     btn.classList.toggle("is-active", btn.getAttribute("data-set-lang") === code);
   }
+  document.dispatchEvent(new Event("languagechange"));
 }
 
 applyLang(document.documentElement.dataset.lang || "en");
@@ -487,6 +512,10 @@ for (const btn of document.querySelectorAll("[data-key-os]")) {
   btn.addEventListener("click", () => selectKeyOs(btn.getAttribute("data-key-os")));
 }
 
+for (const link of document.querySelectorAll("[data-shortcut]")) {
+  link.addEventListener("click", () => selectKeyOs(link.dataset.shortcut));
+}
+
 // Checksum platform switcher & OS highlight
 const SHA_BY_OS = {
   mac: "d7e0f9b2e480091ea039c8049be9cd5048bb7049da2ba5bd27e07b6800fbd4b1",
@@ -528,23 +557,77 @@ copyBtn?.addEventListener("click", async () => {
   } catch {}
 });
 
+// The decorative loop is independent of the product film and its chapter controls.
+function initBackdrop() {
+  const film = document.getElementById("ambient-film");
+  const control = document.getElementById("motion-control");
+  const preference = matchMedia("(prefers-reduced-motion: reduce)");
+  let enabled = !preference.matches && !navigator.connection?.saveData;
+  let visible = false;
+  function update() {
+    const label = DICT[document.documentElement.lang][enabled ? "motion.pause" : "motion.play"];
+    control.setAttribute("aria-label", label);
+    control.querySelector("span").textContent = label;
+    control.closest(".hero").classList.toggle("has-motion", enabled);
+    if (!visible || document.hidden || !enabled) {
+      film.pause();
+      return;
+    }
+    if (!film.src) film.src = film.dataset.src;
+    film.play().catch(error => {
+      if (error.name === "AbortError") return;
+      enabled = false;
+      update();
+    });
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(film);
+  control.addEventListener("click", () => {
+    enabled = !enabled;
+    update();
+  });
+  preference.addEventListener("change", () => {
+    enabled = !preference.matches && !navigator.connection?.saveData;
+    update();
+  });
+  document.addEventListener("visibilitychange", update);
+  document.addEventListener("languagechange", update);
+  update();
+  control.hidden = false;
+}
+initBackdrop();
+
 // Hero hands-on video controls & chapter sync
 const heroVideo = document.getElementById("hero-video");
 const heroToggle = document.getElementById("hero-video-toggle");
 const heroToggleLbl = document.getElementById("hero-video-toggle-label");
 const heroChapters = [...document.querySelectorAll("#hero-chapters .v-chap")];
 if (heroVideo) {
-  if (reduced) heroVideo.pause();
   const syncToggle = () => {
     const lang = document.documentElement.dataset.lang === "id" ? "id" : "en";
     if (heroToggleLbl)
       heroToggleLbl.textContent = DICT[lang][heroVideo.paused ? "hero.play" : "hero.pause"];
+    heroToggle.setAttribute("aria-label", heroToggleLbl.textContent);
   };
+  syncToggle();
+  document.addEventListener("languagechange", syncToggle);
   heroToggle?.addEventListener("click", () => {
-    if (heroVideo.paused) void heroVideo.play();
+    if (heroVideo.paused) heroVideo.play().catch(syncToggle);
     else heroVideo.pause();
     syncToggle();
   });
+  let resumeVideo = !reduced;
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      if (resumeVideo) heroVideo.play().catch(syncToggle);
+    } else {
+      resumeVideo = !heroVideo.paused;
+      heroVideo.pause();
+    }
+  });
+  visibility.observe(heroVideo);
   heroVideo.addEventListener("play", syncToggle);
   heroVideo.addEventListener("pause", syncToggle);
   heroVideo.addEventListener("timeupdate", () => {
@@ -558,68 +641,9 @@ if (heroVideo) {
   for (const btn of heroChapters) {
     btn.addEventListener("click", () => {
       heroVideo.currentTime = Number(btn.dataset.seek || 0);
-      if (heroVideo.paused) void heroVideo.play();
+      if (heroVideo.paused) heroVideo.play().catch(syncToggle);
     });
   }
-}
-
-// Auto-tab interactive Use-Case Carousel
-const ucCarousel = document.getElementById("uc-carousel");
-const ucTabs = [...document.querySelectorAll(".uc-tab")];
-const ucSlides = [...document.querySelectorAll(".uc-slide")];
-if (ucCarousel && ucTabs.length) {
-  let ucIndex = 0;
-  let ucPaused = false;
-  let ucTimer = null;
-  const DURATION = 5500;
-
-  function showUc(idx) {
-    ucIndex = ((idx % ucTabs.length) + ucTabs.length) % ucTabs.length;
-    ucTabs.forEach((tab, i) => {
-      const on = i === ucIndex;
-      tab.classList.toggle("is-active", on);
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-      const bar = tab.querySelector(".uc-progress i");
-      if (bar) {
-        bar.style.animation = "none";
-        if (on && !reduced && !ucPaused) {
-          void bar.offsetWidth;
-          bar.style.animation = `ucFill ${DURATION}ms linear forwards`;
-        }
-      }
-    });
-    ucSlides.forEach((slide, i) => {
-      const on = i === ucIndex;
-      slide.classList.toggle("is-active", on);
-      slide.hidden = !on;
-    });
-  }
-
-  function startUc() {
-    clearInterval(ucTimer);
-    if (reduced || ucPaused) return;
-    ucTimer = setInterval(() => showUc(ucIndex + 1), DURATION);
-  }
-
-  ucTabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => {
-      showUc(i);
-      startUc();
-    });
-  });
-  ucCarousel.addEventListener("mouseenter", () => {
-    ucPaused = true;
-    clearInterval(ucTimer);
-    const bar = ucTabs[ucIndex]?.querySelector(".uc-progress i");
-    if (bar) bar.style.animationPlayState = "paused";
-  });
-  ucCarousel.addEventListener("mouseleave", () => {
-    ucPaused = false;
-    showUc(ucIndex);
-    startUc();
-  });
-  showUc(0);
-  startUc();
 }
 
 // Interactive Dynamic Island / Notch Showcase (Hover-to-open like Boring.Notch)
@@ -741,9 +765,7 @@ if (notchDemo) {
   }
   cardsWrap?.addEventListener("scroll", syncDemoScrollShadow, { passive: true });
   window.addEventListener("resize", syncDemoScrollShadow);
-  for (const btn of document.querySelectorAll("[data-set-lang]")) {
-    btn.addEventListener("click", () => setTimeout(syncNotchLabels, 0));
-  }
+  document.addEventListener("languagechange", syncNotchLabels);
   syncNotchLabels();
 }
 
@@ -844,3 +866,163 @@ if (settingsDemo) {
     });
   });
 }
+
+// Quick Panel sandbox. Only sample data goes into the note.
+function initQuickPanel() {
+  const panel = document.getElementById("live-panel");
+  const strip = document.getElementById("demo-clips");
+  const search = document.getElementById("demo-query");
+  const layout = document.getElementById("demo-layout");
+  const note = document.getElementById("note-content");
+  const hint = note.firstElementChild;
+  const clear = document.getElementById("clear-note");
+  const samples = [
+    { kind: "text", app: "Notes", text: "Release notes\nAsterisk Paste 0.3.0", work: true },
+    { kind: "link", app: "Safari", text: "https://rullyarifiandi.github.io/asterisk-desktop/paste/", image: "./images/og-preview.jpg", fav: true, work: true },
+    { kind: "color", app: "Figma", text: "#7770ED" },
+    { kind: "image", app: "Finder", text: "Asterisk Desktop", image: "../images/og-preview.jpg", fav: true },
+    { kind: "text", app: "Excel", text: "SUL-0042\n00819273\nVerified", work: true },
+    { kind: "text", app: "Xcode", text: 'let version = "0.3.0"\nprint(version)', work: true },
+  ];
+  const translate = key => DICT[document.documentElement.lang][key];
+  let selected = samples[0];
+  function paste(item) {
+    hint.hidden = true;
+    const entry = document.createElement(item.kind === "image" ? "img" : "div");
+    if (item.kind === "image") {
+      entry.src = item.image;
+      entry.alt = item.text;
+    } else entry.textContent = item.text;
+    note.append(entry);
+    note.scrollTop = note.scrollHeight;
+    clear.disabled = false;
+    selected = item;
+    samples.forEach(clip => clip.card.classList.toggle("selected", clip === selected));
+  }
+  function filter() {
+    const kind = panel.querySelector('[data-kind][aria-pressed="true"]').dataset.kind;
+    const scope = panel.querySelector('[data-scope][aria-pressed="true"]').dataset.scope;
+    const query = search.value.trim().toLowerCase();
+    for (const clip of samples) {
+      const content = [clip.app, clip.text, translate("hero." + clip.kind)].join(" ");
+      clip.card.hidden = (kind !== "all" && kind !== clip.kind) ||
+        (scope !== "all" && !clip[scope]) || !content.toLowerCase().includes(query);
+    }
+    const first = samples.find(clip => !clip.card.hidden);
+    document.getElementById("demo-empty").hidden = Boolean(first);
+    if (first && selected.card.hidden) selected = first;
+    samples.forEach(clip => clip.card.classList.toggle("selected", clip === selected));
+  }
+  for (const item of samples) {
+    const card = document.createElement("article");
+    item.card = card;
+    card.className = "demo-clip " + item.kind;
+    card.dataset.app = item.app;
+    card.innerHTML = `
+      <button type="button" class="clip-paste">
+        <span class="clip-header"><b data-i18n="hero.${item.kind}"></b><small>${item.app}</small><i aria-hidden="true">${item.app[0]}</i></span>
+        <span class="clip-preview">${item.image ? '<img alt="" src="' + item.image + '">' : ""}
+          ${item.kind === "image" ? "" : "<strong>" + (item.kind === "link" ? "Asterisk Paste" : item.text) + "</strong>"}
+        </span>
+        <span class="clip-meta">${item.image ? (item.kind === "image" ? "1200 × 630" : "rullyarifiandi.github.io") : item.text.length + ' <span data-i18n="demo.chars"></span>'}</span>
+      </button>
+      <button type="button" class="clip-star"></button>`;
+    card.querySelector(".clip-paste").addEventListener("click", () => paste(item));
+    const star = card.querySelector(".clip-star");
+    function syncStar() {
+      star.setAttribute("aria-pressed", String(Boolean(item.fav)));
+      star.textContent = item.fav ? "★" : "☆";
+    }
+    syncStar();
+    star.addEventListener("click", () => {
+      item.fav = !item.fav;
+      syncStar();
+      filter();
+      if (card.hidden) panel.querySelector('[data-scope="fav"]').focus();
+    });
+    strip.append(card);
+  }
+  for (const attr of ["data-scope", "data-kind"]) {
+    const buttons = panel.querySelectorAll("[" + attr + "]");
+    for (const button of buttons) button.addEventListener("click", () => {
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      strip.scrollLeft = 0;
+      filter();
+    });
+  }
+  strip.addEventListener("keydown", event => {
+    if (!event.target.matches(".clip-paste")) return;
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const visible = [...strip.querySelectorAll(".demo-clip:not([hidden]) .clip-paste")];
+    visible[visible.indexOf(event.target) + direction]?.focus();
+  });
+  strip.addEventListener("focusin", event => {
+    if (!event.target.matches(".clip-paste")) return;
+    selected = samples.find(clip => clip.card.contains(event.target));
+    samples.forEach(clip => clip.card.classList.toggle("selected", clip === selected));
+  });
+  layout.addEventListener("change", () => strip.classList.toggle("library", layout.selectedIndex === 1));
+  clear.addEventListener("click", () => {
+    note.replaceChildren(hint);
+    hint.hidden = false;
+    clear.disabled = true;
+  });
+  search.addEventListener("input", filter);
+  search.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !selected.card.hidden) paste(selected);
+  });
+  function localize() {
+    search.placeholder = translate("demo.search");
+    search.setAttribute("aria-label", search.placeholder);
+    strip.querySelectorAll("[data-i18n]").forEach(el => el.textContent = translate(el.dataset.i18n));
+    for (const item of samples) {
+      item.card.querySelector(".clip-paste").title = translate("demo.paste") + " · " + item.app;
+      item.card.querySelector(".clip-star").setAttribute("aria-label", translate("demo.star") + " · " + item.app);
+    }
+    filter();
+  }
+  document.addEventListener("languagechange", localize);
+  localize();
+}
+initQuickPanel();
+
+// SwiftUI showcases stay on the selected example until the visitor switches.
+function initShowcases() {
+  for (const [buttons, views] of [["[data-uc]", "[data-uc-panel]"], ["[data-pref]", ".prefs-stage .native-shot"]]) {
+    const controls = document.querySelectorAll(buttons);
+    const panels = document.querySelectorAll(views);
+    controls.forEach((control, index) => control.addEventListener("click", () => {
+      controls.forEach(button => button.setAttribute("aria-pressed", String(button === control)));
+      panels.forEach((panel, i) => panel.hidden = i !== index);
+    }));
+  }
+  const viewer = document.getElementById("shot-viewer");
+  const close = viewer.querySelector("button");
+  const shots = document.querySelectorAll("[data-shot]");
+  function localize() {
+    const lang = document.documentElement.lang;
+    close.setAttribute("aria-label", DICT[lang]["demo.close"]);
+    for (const shot of shots) {
+      const image = shot.querySelector("img");
+      image.src = "./images/native/" + shot.dataset.shot + "-" + lang + ".webp";
+      const title = shot.closest(".uc-slide")?.querySelector("h3") ||
+        document.querySelector('[data-pref="' + shot.dataset.shot + '"] strong');
+      image.alt = title.textContent;
+      shot.setAttribute("aria-label", DICT[lang]["demo.zoom"] + " · " + image.alt);
+    }
+  }
+  document.addEventListener("languagechange", localize);
+  localize();
+  for (const shot of shots) shot.addEventListener("click", () => {
+    viewer.querySelector("img").replaceWith(shot.querySelector("img").cloneNode());
+    viewer.showModal();
+    viewer.scrollTo(0, 0);
+  });
+  close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", event => {
+    if (event.target === viewer) viewer.close();
+  });
+}
+initShowcases();
